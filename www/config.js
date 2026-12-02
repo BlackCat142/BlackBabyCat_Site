@@ -43,7 +43,7 @@ const CONFIG = {
   },
   "hero": {
     "avatar": "images/avatar2-jpg-mw1wscu6.jpg",
-    "badge": "НОВЫЙ ТРЕК: \"Любовь как яд 27.11.2026\"",
+    "badge": "НОВЫЙ ТРЕК: \"Баламут 18.12.2026\"",
     "shareImage": "images/og-card.jpg"
   },
   "images": {
@@ -481,25 +481,11 @@ const CONFIG = {
   ],
   "events": [
     {
-      "date": "15 июня 2025",
-      "venue": "Клуб Aurora",
-      "description": "Живой сет с новыми треками",
+      "date": "05 Декабря 2026",
+      "venue": "Башня",
+      "description": "МомуентУм. Антиконференция",
       "city": "Норильск, Россия",
-      "ticketsLink": "https://vk.com/TheWitcheryCat"
-    },
-    {
-      "date": "22 июля 2025",
-      "venue": "Фестиваль \"Северный Ритм\"",
-      "description": "Специальное выступление с визуальным сопровождением",
-      "city": "Красноярск, Россия",
-      "ticketsLink": "https://vk.com/TheWitcheryCat"
-    },
-    {
-      "date": "10 августа 2025",
-      "venue": "Клуб Techno Factory",
-      "description": "Коллаборация с местными артистами",
-      "city": "Москва, Россия",
-      "ticketsLink": "https://vk.com/TheWitcheryCat"
+      "ticketsLink": "https://arctictower.timepad.ru/event/4329158/"
     }
   ],
   "videos": [
@@ -513,11 +499,11 @@ const CONFIG = {
     "msaCalendar": {
       "rustore": "https://www.rustore.ru/catalog/app/ru.thewitcherycat.msacalendar",
       "windows": "https://github.com/BlackCat142/BlackBabyCat_Site/releases/download/msa-smart-calendar-v1.3.0/MSA-Smart-Calendar-Setup-1.3.0.exe",
+      "googlePlay": "",
+      "version": "1.3.0",
       "windowsSize": "79 МБ",
       "releaseDate": "2026-12-05",
-      "checksums": "MSA-Smart-Calendar-Setup-1.3.0.exe: 0263B8CE6B053B05CF563A1C7908802136E7FD53C1D47D6F759D7DD3791C5E06",
-      "googlePlay": "",
-      "version": "1.3.0"
+      "checksums": "MSA-Smart-Calendar-Setup-1.3.0.exe: 0263B8CE6B053B05CF563A1C7908802136E7FD53C1D47D6F759D7DD3791C5E06"
     },
     "msaRecorder": {
       "rustore": "https://www.rustore.ru/catalog/app/com.MsaRecorder",
