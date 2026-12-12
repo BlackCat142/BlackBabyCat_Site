@@ -8,7 +8,7 @@
 //
 // VERSION обновляется админкой при каждом сохранении — так посетители получают новую версию.
 
-const VERSION = '2026-12-04T10:07:22.361Z';
+const VERSION = '2026-12-12T06:51:48.106Z';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
