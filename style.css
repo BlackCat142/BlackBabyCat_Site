@@ -5,6 +5,23 @@
 Версия: 3.0 (улучшенная версия с рабочим видео и обновленными фото)
 ══════════════════════════════════════════════════════════════════════════════
 */
+/* Шрифты сайта. Лицензии SIL OFL лежат рядом с файлами в fonts/. */
+@font-face {
+  font-family: 'Witchery Ink';
+  src: url('fonts/Witchery-Ink.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  /* Выравниваем высоту строчных букв с системным шрифтом. */
+  size-adjust: 116%;
+}
+@font-face {
+  font-family: 'Witchery Fracture';
+  src: url('fonts/Witchery-Fracture.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 /* 
 ┌───────────────────────────────────────────────────────────────────────────┐
 │ ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ЦВЕТОВ - Основная цветовая схема сайта              │
@@ -68,13 +85,16 @@
   padding: 0;
   box-sizing: border-box;
 }
+button, input, textarea, select, optgroup, option, pre, code {
+  font-family: inherit;
+}
 html {
   scroll-behavior: smooth; /* Плавная прокрутка по якорям */
 }
 body {
   background-color: var(--bg); /* Основной фон */
   color: var(--text);          /* Основной цвет текста */
-  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; /* Современный шрифт */
+  font-family: 'Witchery Ink', Georgia, 'Times New Roman', serif;
   line-height: 1.6;            /* Читаемость текста */
   overflow-x: hidden;          /* Скрыть горизонтальный скролл */
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -120,9 +140,16 @@ body.theme-transition {
 │ Стили для заголовков h2 в каждой секции                                   │
 └───────────────────────────────────────────────────────────────────────────┘
 */
+/* Fracture рисует только прописные. Имя артиста остаётся в Witchery Ink. */
+h1:not(.hero-title), .section-title {
+  font-family: 'Witchery Fracture', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
 .section-title {
   font-size: 2.5rem;           /* Размер заголовка */
-  font-weight: 700;            /* Жирность шрифта */
   text-align: center;          /* Центрирование текста */
   margin-bottom: 1rem;         /* Отступ снизу */
   background: var(--gradient-primary); /* Градиентный текст */
@@ -190,16 +217,6 @@ body.theme-transition {
   align-items: center;
   padding: 1rem 20px;          /* Отступы внутри контейнера */
 }
-/* Увеличиваем расстояние между логотипом и меню на ПК */
-@media (min-width: 769px) {
-  .header .container {
-    justify-content: flex-start;
-    gap: 3rem;
-  }
-  .logo {
-    margin-right: auto;
-  }
-}
 /* 
 ┌───────────────────────────────────────────────────────────────────────────┐
 │ ЛОГОТИП                                                                   │
@@ -240,7 +257,8 @@ body.theme-transition {
 */
 .nav ul {
   display: flex;               /* Горизонтальное расположение */
-  gap: 1.5rem;                 /* Увеличенное расстояние между пунктами для лучшей читаемости */
+  align-items: center;
+  gap: 1rem;
   list-style: none;            /* Убрать маркеры списка */
 }
 .nav a {
@@ -276,7 +294,7 @@ body.theme-transition {
 }
 /* Стили для кнопки переключения темы в меню */
 .theme-toggle-li {
-  margin-left: 1rem;           /* Небольшой отступ слева для кнопки темы */
+  margin-left: 0.25rem;           /* Небольшой отступ слева для кнопки темы */
 }
 
 /* Выпадающее меню */
@@ -342,13 +360,6 @@ body.theme-transition {
   display: block;
 }
 
-/* Показываем меню при наведении на ПК */
-@media (min-width: 769px) {
-  .dropdown-menu-item:hover .dropdown-content {
-    display: block;
-  }
-}
-
 .dropdown-content a {
   display: block;
   padding: 0.75rem 1rem;
@@ -409,20 +420,29 @@ body.theme-transition {
 }
 .mobile-menu {
   display: none;               /* Скрыто по умолчанию */
-  position: fixed;
-  top: 72px;                   /* Ниже шапки */
+  position: absolute;
+  top: 100%;                   /* Ниже шапки */
   left: 0;
   right: 0;
   background: rgba(10, 10, 10, 0.95);
   backdrop-filter: blur(10px);
   padding: 1rem 0;
   border-top: 1px solid var(--border);
-  max-height: calc(100vh - 72px);
+  max-height: calc(100vh - 78px);
+  max-height: calc(100dvh - 78px);
   overflow-y: auto;
   z-index: 999;
 }
-.mobile-menu.active {
-  display: block;              /* Показать при активации */
+/* На планшетах длинные названия разделов не помещаются в одну строку. */
+@media (max-width: 60rem) {
+  .nav { display: none; }
+  .mobile-menu-toggle {
+    display: block;
+    min-width: 44px;
+    min-height: 44px;
+    line-height: 1;
+  }
+  .mobile-menu.active { display: block; }
 }
 .mobile-menu ul {
   display: flex;
@@ -552,7 +572,7 @@ body.theme-transition {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  letter-spacing: -0.5px;      /* Компактное расположение букв */
+  font-weight: 400;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 .hero-tagline {
@@ -572,8 +592,10 @@ body.theme-transition {
   padding: 0.5rem 1.5rem;
   border-radius: 20px;
   display: inline-block;
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 1rem;
+  max-width: 100%;
+  text-wrap: balance;
   animation: pulseBadge 2s infinite;
   box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
 }
@@ -833,6 +855,7 @@ body.theme-transition {
   transition: var(--transition-normal);
   z-index: 10;
 }
+.portfolio-item:focus-within .portfolio-overlay,
 .portfolio-item:hover .portfolio-overlay {
   opacity: 1;                  /* Показать оверлей при наведении */
 }
@@ -1392,7 +1415,6 @@ body.theme-transition {
   font-size: 5rem;
   color: var(--purple);
   opacity: 0.2;
-  font-family: Georgia, serif;
   line-height: 1;
 }
 .press-item p {
@@ -1413,7 +1435,6 @@ body.theme-transition {
   color: var(--pink);
   opacity: 0.7;
   font-size: 2rem;
-  font-family: Georgia, serif;
 }
 .press-item p::after {
   content: '"';
@@ -1423,7 +1444,6 @@ body.theme-transition {
   color: var(--pink);
   opacity: 0.7;
   font-size: 2rem;
-  font-family: Georgia, serif;
 }
 .press-source {
   color: var(--purple);
@@ -1587,7 +1607,7 @@ body.theme-transition {
 .footer-text {
   text-align: center;
   flex: 1;
-  min-width: 300px;
+  min-width: min(300px, 100%);
 }
 .footer-text p {
   color: var(--text-light);
@@ -1675,12 +1695,6 @@ body.theme-transition {
 }
 /* Мобильные устройства */
 @media (max-width: 768px) {
-  .nav {
-    display: none;          /* Скрыть десктопное меню */
-  }
-  .mobile-menu-toggle {
-    display: block;         /* Показать мобильное меню */
-  }
   .section-title {
     font-size: 1.8rem;
     margin-top: 10px;       /* Добавить отступ сверху для мобильных устройств */
@@ -1730,14 +1744,6 @@ body.theme-transition {
   .btn-large {
     font-size: 1.1rem;
   }
-  /* Скрываем обычную кнопку переключения темы на мобильных */
-  .theme-toggle-li {
-    display: none;
-  }
-  /* Показываем кнопку переключения темы в мобильном меню */
-  .mobile-menu .theme-toggle-li {
-    display: block;
-  }
   .video-player-header {
     flex-direction: column;
     gap: 1rem;
@@ -1767,11 +1773,17 @@ body.theme-transition {
   .hero-title {
     font-size: 1.8rem;
   }
+  .hero-badge { padding-inline: 0.9rem; }
+  .social-links { gap: 1rem; max-width: 100%; }
+  .contact-card { gap: 0.75rem; padding: 1rem; overflow-wrap: anywhere; }
   .hero-tagline {
     font-size: 1.1rem;
   }
   .section-title {
     font-size: 1.8rem;
+  }
+  h1.section-title, .sky.app-page h1 {
+    font-size: min(1.8rem, 8.3vw);
   }
   .section-subtitle {
     font-size: 1rem;
@@ -2206,7 +2218,10 @@ body.theme-transition {
   border-top: 2px solid var(--purple);
   box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
   padding: 1.5rem 2rem;
-  z-index: 9999;
+  z-index: 10001; /* Выше плавающей кнопки чата */
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
   transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -2755,7 +2770,12 @@ img.logo-icon {
 }
 @media (max-width: 768px) {
   .cookie-notice-buttons { width: 100%; }
-  .cookie-notice-buttons button { flex: 1; justify-content: center; }
+  .cookie-notice-buttons button {
+    flex: 1;
+    padding-inline: 0.75rem;
+    justify-content: center;
+    white-space: normal;
+  }
 }
 [data-theme="light"] .cookie-decline-btn { color: #444; }
 
@@ -2795,7 +2815,7 @@ img.logo-icon {
 
 /* Подвал страницы политики */
 .footer-logo { display: flex; align-items: center; gap: 0.75rem; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; min-width: 0; overflow-wrap: anywhere; }
 .footer-links a { color: var(--text-light); text-decoration: none; transition: var(--transition-fast); }
 .footer-links a:hover { color: var(--purple-light); }
 .footer-bottom { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); text-align: center; color: var(--text-light); font-size: 0.9rem; }
@@ -2841,6 +2861,39 @@ header.header + section:not(.hero) {
 /* Мобильное меню: без маркеров списка и с отступами от краёв */
 .mobile-menu ul { list-style: none; }
 @media (max-width: 768px) {
-  .mobile-menu-toggle { min-width: 44px; min-height: 44px; }
   .contact-card a { display: inline-block; padding: 0.5rem 0; }
+}
+
+
+/* Доступ к действиям на карточках с клавиатуры и сенсорного экрана. */
+.hero-badge a { color: inherit; text-decoration: none; }
+.hero-badge a:hover { text-decoration: underline; }
+.hero-badge:empty { display: none; }
+.video-thumbnail, .about-image img { height: auto; }
+.video-preview:focus-visible .video-overlay { opacity: 1; }
+.video-preview:focus-visible, .portfolio-content a:focus-visible,
+.chat-window button:focus-visible, .hero-badge a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.portfolio-overlay { overflow-y: auto; justify-content: safe flex-end; }
+.chat-window.hidden { visibility: hidden; }
+.chat-window a { color: var(--purple-light); text-decoration: underline; }
+@media (hover: none), (pointer: coarse), (max-width: 768px) {
+  .portfolio-item .portfolio-overlay {
+    position: static;
+    opacity: 1;
+    height: auto;
+    padding: 1rem;
+    flex: 1;
+    background: #171322;
+    justify-content: flex-start;
+  }
+  .portfolio-content p { color: #ddd6ef; font-size: .95rem; }
+  .portfolio-content p:empty { display: none; }
+  .portfolio-content .btn { margin: .3rem .25rem .15rem 0; }
+  .video-preview .video-overlay { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

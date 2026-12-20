@@ -42,7 +42,20 @@
   <!-- Безопасность -->
   <meta name="referrer" content="no-referrer">
   <!-- VK Bridge для мини-приложений ВКонтакте -->
-  <script src="https://unpkg.com/@vkontakte/vk-bridge@2/dist/browser.min.js" defer></script>
+  <script>
+    // Загружаем мост только при запуске мини-приложения.
+    if (new URLSearchParams(location.search).has('vk_app_id')) {
+      const bridge = document.createElement('script');
+      bridge.src = 'https://unpkg.com/@vkontakte/vk-bridge@2/dist/browser.min.js';
+      bridge.onload = () => {
+        if (!window.vkBridge) return;
+        vkBridge.send('VKWebAppInit').then(() => vkBridge.send('VKWebAppSetViewSettings', {
+          status_bar_style: 'dark', action_bar_color: '#0f0f0f'
+        })).catch(error => console.warn('VK Bridge', error));
+      };
+      document.head.appendChild(bridge);
+    }
+  </script>
   <!-- Конфигурационный файл со всеми ссылками -->
   <script src="config.js"></script>
   <!-- Умный чат-бот (загружается асинхронно) -->
@@ -138,7 +151,7 @@
       </div>
       <div class="hero-badge">
 <!-- ADMIN:hero-badge -->
-        <i class="fas fa-fire"></i> НОВЫЙ ТРЕК: &quot;Баламут 18.12.2026&quot;
+        <a href="/releases/balamut"><i class="fas fa-fire"></i> НОВЫЙ ТРЕК: &quot;Баламут 18.12.2026&quot;</a>
       <!-- /ADMIN:hero-badge -->
 </div>
       <div class="hero-donate">
@@ -195,7 +208,7 @@
         </div>
         <div class="about-image">
 <!-- ADMIN:about-photo -->
-          <img src="images/photo-mw1xg5g2.jpg" alt="Студийная сессия TheWitcheryCat" loading="lazy" />
+          <img src="images/photo-mw1xg5g2.jpg" alt="Студийная сессия TheWitcheryCat" width="1000" height="1000" loading="lazy" />
         <!-- /ADMIN:about-photo -->
 </div>
       </div>
@@ -209,7 +222,19 @@
       <div class="portfolio-grid">
 <!-- ADMIN:portfolio -->
         <div class="portfolio-item">
-          <img src="images/love-mw1wtsi1.jpg" alt="TheWitcheryCat, MIKKY - Любовь как яд" loading="lazy" />
+          <img src="images/ym-45276203.jpg" alt="TheWitcheryCat - Баламут" width="600" height="600" loading="lazy" />
+          <div class="portfolio-overlay">
+            <div class="portfolio-content">
+              <span class="portfolio-year">2026</span>
+              <h3>TheWitcheryCat - Баламут</h3>
+              <p></p>
+              <a href="https://music.yandex.ru/album/45276203" target="_blank" rel="noopener" class="btn">Слушать</a>
+              <a href="/releases/balamut" class="btn btn-outline">Подробнее</a>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="images/love-mw1wtsi1.jpg" alt="TheWitcheryCat, MIKKY - Любовь как яд" width="600" height="600" loading="lazy" />
           <div class="portfolio-overlay">
             <div class="portfolio-content">
               <span class="portfolio-year">2026</span>
@@ -221,7 +246,7 @@
           </div>
         </div>
         <div class="portfolio-item">
-          <img src="images/photo-mw1x4uj4.jpg" alt="TheWitcheryCat - Психолог" loading="lazy" />
+          <img src="images/photo-mw1x4uj4.jpg" alt="TheWitcheryCat - Психолог" width="600" height="600" loading="lazy" />
           <div class="portfolio-overlay">
             <div class="portfolio-content">
               <span class="portfolio-year">2026</span>
@@ -233,7 +258,7 @@
           </div>
         </div>
         <div class="portfolio-item">
-          <img src="images/thewitcherycat-mw1x6g31.jpg" alt="TheWitcheryCat - Норильск" loading="lazy" />
+          <img src="images/thewitcherycat-mw1x6g31.jpg" alt="TheWitcheryCat - Норильск" width="600" height="600" loading="lazy" />
           <div class="portfolio-overlay">
             <div class="portfolio-content">
               <span class="portfolio-year">2026</span>
@@ -245,7 +270,7 @@
           </div>
         </div>
         <div class="portfolio-item">
-          <img src="images/ym-43264629.jpg" alt="TheWitcheryCat - Любовь" loading="lazy" />
+          <img src="images/ym-43264629.jpg" alt="TheWitcheryCat - Любовь" width="600" height="600" loading="lazy" />
           <div class="portfolio-overlay">
             <div class="portfolio-content">
               <span class="portfolio-year">2026</span>
@@ -257,7 +282,7 @@
           </div>
         </div>
         <div class="portfolio-item">
-          <img src="images/ym-41813077.jpg" alt="TheWitcheryCat - Мечта" loading="lazy" />
+          <img src="images/ym-41813077.jpg" alt="TheWitcheryCat - Мечта" width="600" height="600" loading="lazy" />
           <div class="portfolio-overlay">
             <div class="portfolio-content">
               <span class="portfolio-year">2026</span>
@@ -269,7 +294,7 @@
           </div>
         </div>
         <div class="portfolio-item">
-          <img src="images/ym-40318352.jpg" alt="TheWitcheryCat - АНТИ-ТРЕНД" loading="lazy" />
+          <img src="images/ym-40318352.jpg" alt="TheWitcheryCat - АНТИ-ТРЕНД" width="600" height="600" loading="lazy" />
           <div class="portfolio-overlay">
             <div class="portfolio-content">
               <span class="portfolio-year">2026</span>
@@ -281,7 +306,7 @@
           </div>
         </div>
         <div class="portfolio-item">
-          <img src="images/ym-38183079.jpg" alt="TheWitcheryCat - Крик в никуда" loading="lazy" />
+          <img src="images/ym-38183079.jpg" alt="TheWitcheryCat - Крик в никуда" width="600" height="600" loading="lazy" />
           <div class="portfolio-overlay">
             <div class="portfolio-content">
               <span class="portfolio-year">2025</span>
@@ -318,21 +343,9 @@
   <section id="события" class="section">
     <div class="container">
       <h2 class="section-title">Предстоящие выступления</h2>
-      <p class="section-subtitle">Присоединяйтесь к TheWitcheryCat на этих предстоящих живых мероприятиях</p>
       <div class="events-list">
 <!-- ADMIN:events -->
-        <div class="event-item">
-          <div class="event-icon"><i class="fas fa-calendar"></i></div>
-          <div class="event-info">
-            <div class="event-date">05 Декабря 2026</div>
-            <div class="event-venue">Башня</div>
-            <div class="event-desc">МомуентУм. Антиконференция</div>
-            <div class="event-city">Норильск, Россия</div>
-          </div>
-          <a href="https://arctictower.timepad.ru/event/4329158/" target="_blank" rel="noopener" class="btn btn-gradient tickets-btn">
-            <i class="fas fa-ticket-alt"></i> Билеты
-          </a>
-        </div>
+        <p class="section-subtitle">Новые даты скоро появятся — следите за анонсами в VK.</p>
 <!-- /ADMIN:events -->
 
       </div>
@@ -360,6 +373,10 @@
           <div class="tab-pane active" id="audio">
             <div class="media-list">
 <!-- ADMIN:audio -->
+              <div class="media-item">
+                <i class="fas fa-play-circle"></i>
+                <a href="https://music.yandex.ru/album/45276203" target="_blank" rel="noopener" class="media-link">TheWitcheryCat - Баламут — 1:50</a>
+              </div>
               <div class="media-item">
                 <i class="fas fa-play-circle"></i>
                 <a href="https://band.link/lv6bP" target="_blank" rel="noopener" class="media-link">TheWitcheryCat, MIKKY - Любовь как яд — 3:00</a>
@@ -401,8 +418,8 @@
             <div class="video-container">
 <!-- ADMIN:videos -->
               <div class="video-item">
-                <div class="video-preview" data-video-id="gxgsn3TbuGM">
-                  <img src="https://i.ytimg.com/vi/gxgsn3TbuGM/hqdefault.jpg" alt="TheWitcheryCat - Психолог" loading="lazy" class="video-thumbnail" />
+                <div class="video-preview" data-video-id="gxgsn3TbuGM" role="button" tabindex="0" aria-label="Смотреть видео TheWitcheryCat - Психолог">
+                  <img src="https://i.ytimg.com/vi/gxgsn3TbuGM/hqdefault.jpg" alt="TheWitcheryCat - Психолог" width="480" height="360" loading="lazy" class="video-thumbnail" />
                   <div class="video-overlay">
                     <i class="fas fa-play-circle"></i>
                   </div>
@@ -424,8 +441,8 @@
           <div class="tab-pane" id="photos">
             <div class="photo-grid">
 <!-- ADMIN:photos -->
-              <img src="images/jpg-mw1xguv4.jpg" alt="Живой сет TheWitcheryCat" loading="lazy" />
-              <img src="images/1-mw1xjws3.jpg" alt="Студийная работа" loading="lazy" />
+              <img src="images/jpg-mw1xguv4.jpg" alt="Живой сет TheWitcheryCat" width="800" height="800" loading="lazy" />
+              <img src="images/1-mw1xjws3.jpg" alt="Студийная работа" width="800" height="800" loading="lazy" />
 <!-- /ADMIN:photos -->
 
             </div>
@@ -517,7 +534,7 @@
         </details>
         <details class="faq-item">
           <summary>Какие последние треки у TheWitcheryCat?</summary>
-          <div class="faq-answer"><p>«Психолог» (октябрь 2026), «Любовь» (август 2026), «Норильск» (июль 2026), «Мечта» (май 2026) и «АНТИ-ТРЕНД» (февраль 2026). 27 ноября 2026 выходит «Любовь как яд» совместно с MIKKY.</p></div>
+          <div class="faq-answer"><p>Последние релизы — «Баламут» (18 декабря 2026), «Любовь как яд» с MIKKY (27 ноября 2026) и «Психолог» (23 октября 2026). Все треки собраны в дискографии.</p></div>
         </details>
         <details class="faq-item">
           <summary>С кем TheWitcheryCat записывал совместные треки?</summary>
@@ -702,6 +719,15 @@
       "track": [
         {
           "@type": "MusicRecording",
+          "name": "TheWitcheryCat - Баламут",
+          "url": "https://music.yandex.ru/album/45276203",
+          "byArtist": {
+            "@id": "https://thewitcherycat.ru/#artist"
+          },
+          "duration": "PT1M50S"
+        },
+        {
+          "@type": "MusicRecording",
           "name": "TheWitcheryCat, MIKKY - Любовь как яд",
           "url": "https://band.link/lv6bP",
           "byArtist": {
@@ -854,7 +880,7 @@
           "name": "Какие последние треки у TheWitcheryCat?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "«Психолог» (октябрь 2026), «Любовь» (август 2026), «Норильск» (июль 2026), «Мечта» (май 2026) и «АНТИ-ТРЕНД» (февраль 2026). 27 ноября 2026 выходит «Любовь как яд» совместно с MIKKY."
+            "text": "Последние релизы — «Баламут» (18 декабря 2026), «Любовь как яд» с MIKKY (27 ноября 2026) и «Психолог» (23 октября 2026). Все треки собраны в дискографии."
           }
         },
         {
@@ -891,31 +917,6 @@
   <script src="metrika.js"></script>
 
   <!-- Инициализация VK Bridge для мини-приложений ВКонтакте -->
-  <script>
-    // Инициализация VK Bridge (скрипт подключён с defer, поэтому ждём DOMContentLoaded)
-    document.addEventListener("DOMContentLoaded", function() {
-    if (!window.vkBridge) return;
-    {
-      vkBridge.send('VKWebAppInit');
-      
-      // Отправка информации о клиенте
-      vkBridge.subscribe(function(event) {
-        console.log('VK Bridge событие:', event);
-      });
-      
-      // Установка цветов темы в соответствии с темой ВКонтакте
-      vkBridge.send('VKWebAppSetViewSettings', {
-        status_bar_style: 'dark',
-        action_bar_color: '#0f0f0f'
-      }).then(function(data) {
-        console.log('Настройки темы установлены:', data);
-      }).catch(function(error) {
-        console.log('Ошибка установки темы:', error);
-      });
-    }
-    });
-  </script>
-
   <!-- Уведомление о cookies (логика — в metrika.js) -->
   <div id="cookieNotice" class="cookie-notice" role="dialog" aria-live="polite" aria-label="Согласие на cookie">
     <div class="cookie-notice-content">

@@ -73,7 +73,9 @@ htmlcov/
 
 # Локальные настройки (не публикуются)
 .claude/
-android/local.properties
+/android/
+/ios/
+/www/
 *.keystore
 *.jks
 

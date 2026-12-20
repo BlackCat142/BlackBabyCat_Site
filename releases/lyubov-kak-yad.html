@@ -183,6 +183,10 @@
     <section class="release-others container">
       <h2>Другие треки</h2>
       <div class="release-mini-list">
+          <a class="release-mini" href="/releases/balamut">
+            <img src="/images/ym-45276203.jpg" alt="TheWitcheryCat - Баламут" loading="lazy" width="96" height="96">
+            <span>Баламут</span>
+          </a>
           <a class="release-mini" href="/releases/psiholog">
             <img src="/images/photo-mw1x4uj4.jpg" alt="TheWitcheryCat - Психолог" loading="lazy" width="96" height="96">
             <span>Психолог</span>
@@ -202,10 +206,6 @@
           <a class="release-mini" href="/releases/anti-trend">
             <img src="/images/ym-40318352.jpg" alt="TheWitcheryCat - АНТИ-ТРЕНД" loading="lazy" width="96" height="96">
             <span>АНТИ-ТРЕНД</span>
-          </a>
-          <a class="release-mini" href="/releases/krik-v-nikuda">
-            <img src="/images/ym-38183079.jpg" alt="TheWitcheryCat - Крик в никуда" loading="lazy" width="96" height="96">
-            <span>Крик в никуда</span>
           </a>
       </div>
     </section>
@@ -241,10 +241,11 @@
       var btn = document.getElementById('copyLyricsBtn');
       if (!btn) return;
       btn.addEventListener('click', function () {
-        navigator.clipboard.writeText(document.getElementById('lyricsText').innerText).then(function () {
+        Promise.resolve().then(function () { return navigator.clipboard.writeText(document.getElementById('lyricsText').innerText); }).then(function () {
+          if (window.TWCGoal) window.TWCGoal('lyrics_copy');
           btn.innerHTML = '<i class="fas fa-check"></i> Скопировано';
           setTimeout(function () { btn.innerHTML = '<i class="fas fa-copy"></i> Скопировать'; }, 2000);
-        });
+        }).catch(function () { btn.textContent = 'Выделите текст и скопируйте вручную'; });
       });
     })();
   </script>

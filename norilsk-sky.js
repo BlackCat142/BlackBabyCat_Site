@@ -132,11 +132,12 @@
 
     // Прогноз Kp: 3-часовые интервалы
     var rows = (Array.isArray(forecast) ? forecast : []).map(function (r) {
-      if (Array.isArray(r)) return { t: r[0], kp: +r[1], kind: r[2] };        // старый формат: массив строк
-      return { t: r.time_tag, kp: +r.kp, kind: r.observed };
-    }).filter(function (r) { return r.t && !isNaN(r.kp) && r.t !== 'time_tag'; });
+      if (Array.isArray(r)) return { t: r[0], kp: r[1], kind: r[2] };        // старый формат: массив строк
+      return { t: r.time_tag, kp: r.kp, kind: r.observed };
+    }).filter(function (r) { return r.t && validKp(r.kp) && r.t !== 'time_tag'; });
     var start = Date.now() - 3 * 3600000, end = Date.now() + 72 * 3600000;
     var slots = rows.map(function (r) {
+      r.kp = Number(r.kp);
       var from = new Date(r.t.replace(' ', 'T') + (/[zZ]$/.test(r.t) ? '' : 'Z'));
       var mid = new Date(from.getTime() + 90 * 60000);
       var cl = [0, 1, 2].map(function (h) { return cloudAt(new Date(from.getTime() + h * 3600000)); }).filter(function (v) { return v != null; });
@@ -146,18 +147,23 @@
     }).filter(function (s) { return s.from.getTime() >= start && s.from.getTime() <= end; });
 
     // Сейчас
-    var latestKp = kpNow.length ? +(kpNow[kpNow.length - 1].estimated_kp || kpNow[kpNow.length - 1].kp_index) : null;
+    function validKp(v) {
+      return (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) &&
+        Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 9;
+    }
+    var last = kpNow[kpNow.length - 1] || {};
+    var latestKp = validKp(last.estimated_kp) ? +last.estimated_kp : (validKp(last.kp_index) ? +last.kp_index : null);
     var nowD = new Date();
     var cur = slots.filter(function (s) { return s.from <= nowD && nowD < new Date(s.from.getTime() + 3 * 3600000); })[0];
-    var kpCur = latestKp != null ? latestKp : (cur ? cur.kp : 0);
+    var kpCur = latestKp != null ? latestKp : (cur ? cur.kp : null);
     var cloudCur = cloudAt(new Date(Math.floor(nowD.getTime() / 3600000) * 3600000));
     var darkCur = isDark(nowD);
-    var vNow = verdict(kpCur, cloudCur, darkCur);
+    var vNow = kpCur === null ? { level: 0, why: 'Нет текущих данных Kp. Обновите страницу позже.' } : verdict(kpCur, cloudCur, darkCur);
     var vb = document.getElementById('auroraVerdict');
     vb.className = 'aurora-verdict ' + LEVELS[vNow.level].cls;
-    set('auroraValue', LEVELS[vNow.level].name);
+    set('auroraValue', kpCur === null ? 'Нет данных' : LEVELS[vNow.level].name);
     set('auroraHint', vNow.why);
-    set('kpNow', kpCur.toFixed(1));
+    set('kpNow', kpCur === null ? 'нет данных' : kpCur.toFixed(1));
     set('cloudNow', cloudCur == null ? 'нет данных' : Math.round(cloudCur) + '%');
     set('darkNow', darkCur ? 'тёмное' : (S.sunElevation(nowD) > 0 ? 'день' : 'сумерки'));
 
@@ -215,7 +221,7 @@
       bars.appendChild(b);
     });
 
-    if (window.TWCGoal) window.TWCGoal('aurora_view', { level: LEVELS[vNow.level].name });
+    if (kpCur !== null && window.TWCGoal) window.TWCGoal('aurora_view', { level: LEVELS[vNow.level].name });
   }).catch(function () {
     set('auroraValue', 'Не удалось загрузить');
     set('auroraHint', 'Источник данных временно недоступен. Обновите страницу через пару минут.');

@@ -16,6 +16,7 @@ class WitcheryBot {
         title: r.shortTitle || r.title,
         feat: r.feat || '',
         link: r.link,
+        slug: r.slug,
         duration: r.duration
       })),
       social: {
@@ -75,8 +76,11 @@ class WitcheryBot {
   }
 
   // Генерация ответа
-  async generateResponse(message) {
-    const intent = await this.analyzeIntent(message);
+  async generateResponse(message, selectedTopic) {
+    const intent = selectedTopic || await this.analyzeIntent(message);
+    const esc = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const link = (url, title) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a>`;
+
     
     let response = '';
     
@@ -93,26 +97,23 @@ class WitcheryBot {
         break;
         
       case 'tracks':
-        const trackList = this.knowledgeBase.tracks.map((t, i) => 
-          `${i+1}. "${t.title}"${t.feat ? ` feat. ${t.feat}` : ''} (${t.duration})`
-        ).join('\n');
-        
-        response = `🎵 Вот основные треки TheWitcheryCat:\n\n${trackList}\n\n` +
-                   `Нажми на название трека в меню выше, чтобы послушать! Или я могу дать ссылку на конкретный трек. Какой тебя интересует?`;
+        const trackList = this.knowledgeBase.tracks.map((t, i) => {
+          const url = '/releases/' + encodeURIComponent(t.slug);
+          return `${i+1}. <a href="${url}">${esc(t.title.trim())}</a>${t.feat ? ' feat. ' + esc(t.feat) : ''}${t.duration ? ' (' + esc(t.duration) + ')' : ''}`;
+        }).join('\n');
+        response = `🎵 Выбери трек, чтобы открыть его страницу и послушать:\n\n${trackList}`;
         break;
-        
+
       case 'social':
-        response = `📱 Подписывайся на TheWitcheryCat в соцсетях:\n\n` +
-                   `• ВКонтакте: ${this.knowledgeBase.social.vk}\n` +
-                   `• Telegram: ${this.knowledgeBase.social.telegram}\n` +
-                   `• YouTube: ${this.knowledgeBase.social.youtube}\n` +
-                   `• Яндекс.Музыка: ${this.knowledgeBase.social.yandexMusic}\n\n` +
-                   `Буду рад видеть тебя среди подписчиков! 😊`;
+        const labels = { vk: 'ВКонтакте', telegram: 'Telegram', youtube: 'YouTube', yandexMusic: 'Яндекс Музыка' };
+        response = '📱 TheWitcheryCat на площадках:\n\n' +
+          Object.entries(this.knowledgeBase.social).filter(([,url]) => /^https?:\/\//i.test(url))
+            .map(([key,url]) => '• ' + link(url, labels[key])).join('\n');
         break;
-        
+
       case 'moon':
         response = `🌙 На сайте есть крутой лунный календарь с рекомендациями!\n\n` +
-                   `Там можно узнать фазу луны и получить музыкальные рекомендации под настроение.\n\n` +
+                   `Там можно узнать фазу Луны, знак зодиака и рекомендации на день.\n\n` +
                    `Перейти к календарю: <a href="${this.knowledgeBase.moonCalendar}" style="color: #8b5cf6; text-decoration: underline;">Лунный календарь</a>`;
         break;
         
@@ -188,11 +189,11 @@ function initChatWidget() {
   // Создаём HTML виджета
   const widgetHTML = `
     <div id="witchery-chat-widget" class="chat-widget">
-      <button id="chat-toggle-btn" class="chat-toggle-btn" aria-label="Открыть чат">
+      <button id="chat-toggle-btn" class="chat-toggle-btn" aria-controls="chat-window" aria-expanded="false" aria-label="Открыть чат">
         <i class="fas fa-comment-dots"></i>
       </button>
       
-      <div id="chat-window" class="chat-window hidden">
+      <div id="chat-window" class="chat-window hidden" inert>
         <div class="chat-header">
           <div class="chat-title">
             <i class="fas fa-robot"></i>
@@ -254,25 +255,26 @@ function initChatWidget() {
   const optionBtns = document.querySelectorAll('.chat-option-btn');
   
   // Открытие/закрытие чата
-  toggleBtn.addEventListener('click', () => {
-    chatWindow.classList.toggle('hidden');
+  function openChat(open) {
+    chatWindow.classList.toggle('hidden', !open);
+    chatWindow.inert = !open;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Свернуть чат' : 'Открыть чат');
+    if (open) {
+      if (window.TWCGoal) window.TWCGoal('chat_open');
+      closeBtn.focus();
+    } else toggleBtn.focus();
+  }
+  toggleBtn.addEventListener('click', () => openChat(chatWindow.classList.contains('hidden')));
+  closeBtn.addEventListener('click', () => openChat(false));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !chatWindow.classList.contains('hidden')) openChat(false);
   });
-  
-  closeBtn.addEventListener('click', () => {
-    chatWindow.classList.add('hidden');
-  });
-  
+
   // Обработчик кнопок с темами
   optionBtns.forEach(btn => {
     btn.addEventListener('click', async () => {
       const topic = btn.getAttribute('data-topic');
-      const topicMessages = {
-        about: 'расскажи о творчестве',
-        tracks: 'расскажи про треки',
-        social: 'расскажи про соцсети',
-        moon: 'расскажи про лунный календарь'
-      };
-      
       // Добавляем сообщение от имени пользователя
       const userMsg = btn.querySelector('span').textContent;
       addMessage(userMsg, 'user');
@@ -282,7 +284,7 @@ function initChatWidget() {
       messagesContainer.scrollTop = messagesContainer.scrollHeight;
       
       // Получаем ответ от бота
-      const response = await bot.generateResponse(topicMessages[topic]);
+      const response = await bot.generateResponse(userMsg, topic);
       
       // Скрываем индикатор и показываем ответ
       loadingIndicator.classList.add('hidden');

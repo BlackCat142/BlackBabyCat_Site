@@ -44,7 +44,8 @@ const CONFIG = {
   "hero": {
     "avatar": "images/avatar2-jpg-mw1wscu6.jpg",
     "badge": "НОВЫЙ ТРЕК: \"Баламут 18.12.2026\"",
-    "shareImage": "images/og-card.jpg"
+    "shareImage": "images/og-card.jpg",
+    "badgeRelease": "balamut"
   },
   "images": {
     "aboutPhoto": "images/photo-mw1xg5g2.jpg",
@@ -60,6 +61,19 @@ const CONFIG = {
     ]
   },
   "releases": [
+    {
+      "title": "TheWitcheryCat - Баламут",
+      "shortTitle": "Баламут",
+      "artistName": "TheWitcheryCat",
+      "year": "2026",
+      "link": "https://music.yandex.ru/album/45276203",
+      "image": "images/ym-45276203.jpg",
+      "duration": "1:50",
+      "releaseDate": "2026-12-18",
+      "slug": "balamut",
+      "yandexAlbumId": "45276203",
+      "showOnHome": true
+    },
     {
       "title": "TheWitcheryCat, MIKKY - Любовь как яд",
       "shortTitle": " Любовь как яд",
@@ -481,7 +495,7 @@ const CONFIG = {
   ],
   "events": [
     {
-      "date": "05 Декабря 2026",
+      "date": "2026-12-05",
       "venue": "Башня",
       "description": "МомуентУм. Антиконференция",
       "city": "Норильск, Россия",
@@ -503,7 +517,8 @@ const CONFIG = {
       "version": "1.3.0",
       "windowsSize": "85.8 MB",
       "releaseDate": "2026-12-05",
-      "checksums": "MSA-Smart-Calendar-Setup-2.0.1.exe\nSHA-256: b4f397ebcda3cd422ad0abb37d432e34f9f6f943d94f5ab4bf4afd48c58c4995"
+      "checksums": "MSA-Smart-Calendar-Setup-2.0.1.exe\nSHA-256: b4f397ebcda3cd422ad0abb37d432e34f9f6f943d94f5ab4bf4afd48c58c4995",
+      "windowsVersion": "2.0.1"
     },
     "msaRecorder": {
       "rustore": "https://www.rustore.ru/catalog/app/com.MsaRecorder",
@@ -612,7 +627,7 @@ const CONFIG = {
     },
     {
       "q": "Какие последние треки у TheWitcheryCat?",
-      "a": "«Психолог» (октябрь 2026), «Любовь» (август 2026), «Норильск» (июль 2026), «Мечта» (май 2026) и «АНТИ-ТРЕНД» (февраль 2026). 27 ноября 2026 выходит «Любовь как яд» совместно с MIKKY."
+      "a": "Последние релизы — «Баламут» (18 декабря 2026), «Любовь как яд» с MIKKY (27 ноября 2026) и «Психолог» (23 октября 2026). Все треки собраны в дискографии."
     },
     {
       "q": "С кем TheWitcheryCat записывал совместные треки?",

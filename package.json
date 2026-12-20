@@ -1,28 +1,16 @@
 {
-  "name": "thewitcherycat-app",
+  "name": "thewitcherycat-site",
   "version": "1.0.0",
-  "description": "TheWitcheryCat - официальное мобильное приложение музыканта",
-  "main": "moon-calendar.js",
+  "private": true,
+  "description": "Официальный сайт TheWitcheryCat",
   "scripts": {
     "admin": "node admin/server.js",
-    "build": "node admin/build.js",
-    "build:android": "cd android && ./gradlew assembleDebug",
-    "build:ios": "cd ios/App && xcodebuild -workspace App.xcworkspace -scheme App build",
-    "sync": "npx cap sync",
-    "open:android": "npx cap open android",
-    "open:ios": "npx cap open ios"
+    "build": "node admin/build.js"
   },
   "keywords": [
     "music",
-    "mobile-app",
-    "capacitor"
+    "TheWitcheryCat"
   ],
   "author": "TheWitcheryCat",
-  "license": "ISC",
-  "dependencies": {
-    "@capacitor/android": "^8.3.0",
-    "@capacitor/cli": "^8.6.0",
-    "@capacitor/core": "^8.3.0",
-    "@capacitor/ios": "^8.3.0"
-  }
+  "license": "ISC"
 }

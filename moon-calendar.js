@@ -9,7 +9,15 @@
           getMoonSign, renderMoonSvg, dateKey } = window.MoonAstro;
 
   // === ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ===
-  let currentDate = new Date();
+  // Как на страницах дней, граница суток и фаза в сетке определяются по Москве.
+  function moscowDate(now = new Date()) {
+    const d = new Date(+now + 3 * 3600000);
+    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12);
+  }
+  function phaseForDay(d) {
+    return getDayPhase(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), -3)));
+  }
+  let currentDate = moscowDate();
 
   // === ИНИЦИАЛИЗАЦИЯ ===
   document.addEventListener('DOMContentLoaded', function() {
@@ -20,7 +28,8 @@
   // === ОТОБРАЖЕНИЕ ТЕКУЩЕЙ ФАЗЫ ЛУНЫ ===
   function initMoonDisplay() {
     const today = new Date();
-    const phase = getDayPhase(new Date(today.getFullYear(), today.getMonth(), today.getDate()));
+    const day = moscowDate(today);
+    const phase = phaseForDay(day);
     const phaseData = MOON_PHASES[phase];
     
     // Обновление визуализации
@@ -42,7 +51,7 @@
     const dateEl = document.getElementById('currentDate');
     if (dateEl) {
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      dateEl.textContent = today.toLocaleDateString('ru-RU', options);
+      dateEl.textContent = day.toLocaleDateString('ru-RU', options) + ' · МСК';
     }
     
     // Обновление деталей
@@ -64,7 +73,7 @@
     // Обновление рекомендаций
     const recommendationEl = document.getElementById('moonRecommendation');
     if (recommendationEl) {
-      recommendationEl.innerHTML = generateDailyRecommendation(today, phase);
+      recommendationEl.innerHTML = generateDailyRecommendation(day, phase);
     }
   }
 
@@ -170,21 +179,21 @@
     
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        currentDate.setMonth(currentDate.getMonth() - 1);
+        currentDate.setMonth(currentDate.getMonth() - 1, 1);
         renderCalendar(currentDate);
       });
     }
     
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        currentDate.setMonth(currentDate.getMonth() + 1);
+        currentDate.setMonth(currentDate.getMonth() + 1, 1);
         renderCalendar(currentDate);
       });
     }
     
     if (todayBtn) {
       todayBtn.addEventListener('click', () => {
-        currentDate = new Date();
+        currentDate = moscowDate();
         renderCalendar(currentDate);
         initMoonDisplay();
       });
@@ -193,10 +202,10 @@
 
   function scheduleDailyMoonUpdate() {
     const now = new Date();
-    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
-    const msUntilMidnight = tomorrow.getTime() - now.getTime();
-    
+    const day = moscowDate(now);
+    const msUntilMidnight = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()+1, -3, 0, 1) - now;
     setTimeout(() => {
+      if (currentDate.getFullYear() === day.getFullYear() && currentDate.getMonth() === day.getMonth()) currentDate = moscowDate();
       initMoonDisplay();
       renderCalendar(currentDate);
       scheduleDailyMoonUpdate();
@@ -243,7 +252,7 @@
       grid.appendChild(dayEl);
     }
     
-    const today = new Date();
+    const today = moscowDate();
     for (let day = 1; day <= lastDay.getDate(); day++) {
       const currentDay = new Date(year, month, day);
       const dayEl = createDayElement(currentDay, false);
@@ -266,13 +275,12 @@
 
   // Страницы отдельных дней генерируются сборкой на текущий и следующий год (папка /moon/)
   function hasDayPage(date) {
-    if (window.Capacitor) return false;   // в мобильном приложении страниц дней нет
-    const y = new Date().getFullYear();
-    return date.getFullYear() >= y && date.getFullYear() <= y + 1;
+    const { firstYear, lastYear } = document.documentElement.dataset;
+    return date.getFullYear() >= Number(firstYear) && date.getFullYear() <= Number(lastYear);
   }
 
   function createDayElement(date, isOtherMonth) {
-    const phase = getDayPhase(new Date(date.getFullYear(), date.getMonth(), date.getDate()));
+    const phase = phaseForDay(date);
     const phaseData = MOON_PHASES[phase];
     const linked = hasDayPage(date);
     const dayEl = document.createElement(linked ? 'a' : 'div');

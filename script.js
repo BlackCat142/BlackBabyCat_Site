@@ -13,7 +13,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Инициализация темы
-    const savedTheme = localStorage.getItem('theme') || 'dark';
+    let savedTheme = 'dark';
+    try { if (localStorage.getItem('theme') === 'light') savedTheme = 'light'; } catch { /* приватный режим */ }
     document.body.setAttribute('data-theme', savedTheme);
     updateThemeIcon(savedTheme);
     
@@ -27,73 +28,61 @@ document.addEventListener('DOMContentLoaded', function() {
         mobileThemeToggle.addEventListener('click', toggleTheme);
     }
     
-    // Мобильное меню
-    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileMenuToggle && mobileMenu) {
-        mobileMenuToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-            // Изменяем иконку бургер-меню
-            const icon = mobileMenuToggle.querySelector('i');
-            if (mobileMenu.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-        
-        // Закрытие мобильного меню при клике на ссылку
-        document.querySelectorAll('.mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-                const icon = mobileMenuToggle.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
+    const today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+    document.querySelectorAll('[data-sun-date]').forEach(row => {
+        row.classList.toggle('today', row.dataset.sunDate === today);
+    });
+    const events = document.querySelectorAll('[data-event-date]');
+    events.forEach(item => { item.hidden = item.dataset.eventDate < today; });
+    if (events.length && !document.querySelector('[data-event-date]:not([hidden])')) {
+        const note = document.createElement('p');
+        note.className = 'section-subtitle';
+        note.textContent = 'Новые даты скоро появятся — следите за анонсами в VK.';
+        document.querySelector('.events-list').append(note);
+    }
+
+    function initMenu(buttonId, panelId, mobile) {
+        const button = document.getElementById(buttonId);
+        const panel = document.getElementById(panelId);
+        if (!button || !panel) return;
+        button.setAttribute('aria-controls', panelId);
+        function toggle(open) {
+            button.setAttribute('aria-expanded', String(open));
+            panel.classList.toggle('active', open);
+            if (mobile) {
+                button.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+                const icon = button.querySelector('i');
+                icon?.classList.toggle('fa-bars', !open);
+                icon?.classList.toggle('fa-times', open);
+            } else button.classList.toggle('active', open);
+        }
+        toggle(false);
+        if (!mobile) {
+            const parent = button.closest('.dropdown-menu-item');
+            parent?.addEventListener('pointerenter', e => {
+                if (e.pointerType === 'mouse') toggle(true);
             });
+            parent?.addEventListener('pointerleave', () => {
+                if (!panel.contains(document.activeElement)) toggle(false);
+            });
+        }
+        button.addEventListener('click', e => {
+            if (!mobile && e.detail && button.matches(':hover') && matchMedia('(hover: hover)').matches) toggle(true);
+            else toggle(!panel.classList.contains('active'));
         });
-        
-        // Закрытие меню при клике вне его области
-        document.addEventListener('click', (e) => {
-            if (mobileMenu.classList.contains('active') && 
-                !mobileMenu.contains(e.target) && 
-                !mobileMenuToggle.contains(e.target)) {
-                mobileMenu.classList.remove('active');
-                const icon = mobileMenuToggle.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
+        document.addEventListener('click', e => {
+            if (!button.contains(e.target) && (!panel.contains(e.target) || e.target.closest('a'))) toggle(false);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && panel.classList.contains('active')) {
+                toggle(false);
+                button.focus();
             }
         });
     }
-    
-    // Выпадающее меню
-    const dropdownToggle = document.getElementById('dropdownToggle');
-    const dropdownContent = document.getElementById('dropdownContent');
-    if (dropdownToggle && dropdownContent) {
-        dropdownToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            dropdownToggle.classList.toggle('active');
-            dropdownContent.classList.toggle('active');
-        });
-        
-        // Закрытие выпадающего меню при клике вне его
-        document.addEventListener('click', (e) => {
-            if (!dropdownToggle.contains(e.target) && !dropdownContent.contains(e.target)) {
-                dropdownToggle.classList.remove('active');
-                dropdownContent.classList.remove('active');
-            }
-        });
-        
-        // Закрытие выпадающего меню при выборе пункта
-        dropdownContent.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                dropdownToggle.classList.remove('active');
-                dropdownContent.classList.remove('active');
-            });
-        });
-    }
-    
+    initMenu('mobileMenuToggle', 'mobileMenu', true);
+    initMenu('dropdownToggle', 'dropdownContent', false);
+
     // Вкладки "Медиа"
     const tabButtons = document.querySelectorAll('.tab-btn');
     const tabPanes = document.querySelectorAll('.tab-pane');
@@ -147,14 +136,6 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                // Закрываем мобильное меню если оно открыто
-                if (mobileMenu && mobileMenu.classList.contains('active')) {
-                    mobileMenu.classList.remove('active');
-                    const icon = mobileMenuToggle.querySelector('i');
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                }
-                
                 window.scrollTo({
                     top: targetElement.offsetTop - 80,
                     behavior: 'smooth'
@@ -193,6 +174,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 thumb.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
             }
 
+            preview.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); preview.click(); }
+            });
             preview.addEventListener('click', function() {
                 const title = this.querySelector('h3').textContent;
 
@@ -251,9 +235,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function initLazyLoading() {
         if ('loading' in HTMLImageElement.prototype) {
             // Браузер поддерживает нативную ленивую загрузку
-            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
-                img.src = img.src;
-            });
+            return;
         } else {
             // Полифил для браузеров без поддержки
             const lazyImages = document.querySelectorAll('img[loading="lazy"]');
@@ -282,7 +264,7 @@ function toggleTheme() {
     const currentTheme = document.body.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     document.body.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
+    try { localStorage.setItem('theme', newTheme); } catch { /* тема действует до перезагрузки */ }
     updateThemeIcon(newTheme);
     updateMetaThemeColor(newTheme);
     
@@ -326,8 +308,7 @@ function openTickets(url) {
 
 
 // Service worker: офлайн-режим и установка сайта как приложения (PWA).
-// Не включаем внутри мобильного приложения (Capacitor) — там файлы и так лежат на устройстве.
-if ('serviceWorker' in navigator && !window.Capacitor &&
+if ('serviceWorker' in navigator &&
     (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/service-worker.js').catch(error => {

@@ -102,12 +102,11 @@
             <i class="fas fa-bell"></i> Пре-сейв — сохранить заранее
           </a>
           <a class="btn btn-gradient btn-large release-listen" href="https://music.yandex.ru/album/43264629" target="_blank" rel="noopener" >
-            <i class="fas fa-headphones"></i> Слушать на всех площадках
+            <i class="fas fa-headphones"></i> Слушать на Яндекс Музыке
           </a>
           
         </div>
         <div class="release-platforms" >
-            <a class="btn" href="https://music.yandex.ru/album/43264629" target="_blank" rel="noopener"><i class="fas fa-music"></i> Яндекс.Музыка</a>
             <a class="btn" href="https://vk.com/artist/thewitcherycat" target="_blank" rel="noopener"><i class="fab fa-vk"></i> VK Музыка</a>
             <a class="btn" href="https://www.youtube.com/@TheWitcheryCat" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
         </div>
@@ -134,13 +133,13 @@
             <img src="/images/ym-41813077.jpg" alt="TheWitcheryCat - Мечта" loading="lazy" width="96" height="96">
             <span>Мечта</span>
           </a>
+          <a class="release-mini" href="/releases/balamut">
+            <img src="/images/ym-45276203.jpg" alt="TheWitcheryCat - Баламут" loading="lazy" width="96" height="96">
+            <span>Баламут</span>
+          </a>
           <a class="release-mini" href="/releases/anti-trend">
             <img src="/images/ym-40318352.jpg" alt="TheWitcheryCat - АНТИ-ТРЕНД" loading="lazy" width="96" height="96">
             <span>АНТИ-ТРЕНД</span>
-          </a>
-          <a class="release-mini" href="/releases/krik-v-nikuda">
-            <img src="/images/ym-38183079.jpg" alt="TheWitcheryCat - Крик в никуда" loading="lazy" width="96" height="96">
-            <span>Крик в никуда</span>
           </a>
       </div>
     </section>
@@ -176,10 +175,11 @@
       var btn = document.getElementById('copyLyricsBtn');
       if (!btn) return;
       btn.addEventListener('click', function () {
-        navigator.clipboard.writeText(document.getElementById('lyricsText').innerText).then(function () {
+        Promise.resolve().then(function () { return navigator.clipboard.writeText(document.getElementById('lyricsText').innerText); }).then(function () {
+          if (window.TWCGoal) window.TWCGoal('lyrics_copy');
           btn.innerHTML = '<i class="fas fa-check"></i> Скопировано';
           setTimeout(function () { btn.innerHTML = '<i class="fas fa-copy"></i> Скопировать'; }, 2000);
-        });
+        }).catch(function () { btn.textContent = 'Выделите текст и скопируйте вручную'; });
       });
     })();
   </script>

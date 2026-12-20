@@ -56,9 +56,7 @@
     ['donate', 'a[href*="tips.yandex"]'],
     ['app_download', 'a.app-btn'],
     ['presave', '.release-presave'],
-    ['lyrics_copy', '#copyLyricsBtn'],
     ['tickets', '.tickets-btn'],
-    ['chat_open', '.chat-toggle-btn, #chat-toggle-btn'],
     ['email', 'a[href^="mailto:"]'],
     ['listen', '.release-listen, .release-platforms a, .portfolio-content a[target="_blank"], .media-link, .streaming-btn,' +
                ' a[href*="band.link"], a[href*="music.yandex"], a[href*="vk.com/artist"], a[href*="vk.cc"]'],
@@ -120,14 +118,16 @@
   }
 
   function hideBanner(banner) {
+    banner.inert = true;
     banner.classList.remove('cookie-notice-visible');
-    setTimeout(function () { banner.style.display = 'none'; }, 300);
+    setTimeout(function () { if (banner.inert) banner.hidden = true; }, 400);
   }
 
   function showBanner() {
     var banner = document.getElementById('cookieNotice');
     if (!banner) return;
-    banner.style.display = '';
+    banner.hidden = false;
+    banner.inert = false;
     setTimeout(function () { banner.classList.add('cookie-notice-visible'); }, 50);
   }
 
@@ -148,7 +148,9 @@
       hideBanner(banner);
     });
 
-    if (!readConsent()) setTimeout(showBanner, 1000);
+    banner.inert = true;
+    banner.hidden = true;
+    if (!readConsent()) setTimeout(function () { if (!readConsent()) showBanner(); }, 1000);
   }
 
   // Публичные функции: для кнопки «Изменить настройки cookie» в политике конфиденциальности
