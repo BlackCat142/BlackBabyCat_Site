@@ -8,7 +8,7 @@
 //
 // VERSION зависит от содержимого сборки — так посетители получают новую версию.
 
-const VERSION = 'be35e6f3f8a0aff8e3ad';
+const VERSION = '82d3a2726ff64ce60b2e';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
@@ -18,7 +18,7 @@ const PRECACHE = [
   '/config.js', '/script.js', '/metrika.js', '/chatbot.js', '/moon-astro.js', '/moon-calendar.js', '/recommendations-engine.js',
   '/manifest.json', '/icons/logo.png', '/icons/favicon-32x32.png', '/icons/android-chrome-192x192.png'
 ];
-const CDN_CACHEABLE = ['https://cdnjs.cloudflare.com/'];
+
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -63,20 +63,12 @@ async function staleWhileRevalidate(request, event) {
   return update;
 }
 
-async function cacheFirst(request, event) {
-  const cache = await caches.open(CACHE);
-  const cached = await cache.match(request);
-  if (cached) return cached;
-  const response = await fetch(request);
-  if (response.ok || response.type === 'opaque') event.waitUntil(cache.put(request, response.clone()).catch(() => {}));
-  return response;
-}
-
 self.addEventListener('fetch', event => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
 
+  if (url.search || /^(?:\/admin|\/api)(?:\/|$)/i.test(url.pathname)) return;
   if (url.origin === self.location.origin) {
     if (request.mode === 'navigate' || request.destination === 'document') {
       event.respondWith(networkFirst(request, true, event));
@@ -88,8 +80,5 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (CDN_CACHEABLE.some(prefix => request.url.startsWith(prefix))) {
-    event.respondWith(cacheFirst(request, event));
-  }
   // всё остальное (Метрика, YouTube, VK, band.link) — как обычно, без кэша
 });

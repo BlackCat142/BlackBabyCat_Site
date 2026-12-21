@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-+eYDYsjDW/cjG8Yptcy4loLocjmh3i4iqlcDoohewPQ=' 'sha256-d/s9GiWA1XgbZay4ISCu9EfGkiw8Mp8QHe8avWcv8/s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex">
   <meta name="description" content="Нет подключения к интернету. Сохранённые страницы сайта TheWitcheryCat откроются, как только связь появится.">
@@ -24,10 +26,12 @@
     <h1>Нет подключения к интернету</h1>
     <p>Эта страница ещё не сохранена на вашем устройстве. Проверьте подключение и попробуйте снова — или откройте страницы, которые уже доступны без интернета.</p>
     <nav>
-      <button class="btn" onclick="location.reload()">Попробовать снова</button>
+      <button class="btn" id="retryPage">Попробовать снова</button>
       <a class="btn" href="/">Главная</a>
       <a class="btn" href="/moon/">Лунный календарь</a>
     </nav>
+    <p><a href="/privacy-policy">Политика обработки персональных данных</a></p>
   </main>
+  <script>document.getElementById('retryPage').addEventListener('click', () => location.reload());</script>
 </body>
 </html>

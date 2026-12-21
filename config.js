@@ -529,6 +529,7 @@ const CONFIG = {
   },
   "analytics": {
     "yandexMetrika": {
+      "enabled": true,
       "counterId": "108204562"
     }
   },

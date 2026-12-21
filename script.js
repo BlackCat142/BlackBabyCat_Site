@@ -169,11 +169,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             validCount++;
 
-            const thumb = preview.querySelector('.video-thumbnail');
-            if (thumb && !/^https?:/.test(thumb.getAttribute('src') || '')) {
-                thumb.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-            }
-
             preview.addEventListener('keydown', e => {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); preview.click(); }
             });
@@ -190,9 +185,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 closeBtn.addEventListener('click', () => { videoPlayerContainer.innerHTML = placeholderHTML; });
 
                 const iframe = document.createElement('iframe');
-                iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+                iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
                 iframe.title = title;
-                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.referrerPolicy = 'strict-origin';
+                iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
                 iframe.allowFullscreen = true;
                 iframe.frameBorder = '0';
 
@@ -299,11 +295,7 @@ function updateMetaThemeColor(theme) {
 
 // Функция для кнопок билетов
 function openTickets(url) {
-    window.open(url, '_blank');
-    // Отправляем событие в Яндекс.Метрику
-    if (typeof ym !== 'undefined' && typeof CONFIG !== 'undefined') {
-        ym(Number(CONFIG.analytics.yandexMetrika.counterId), 'reachGoal', 'tickets_click');
-    }
+    window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 

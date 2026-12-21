@@ -1,43 +1,53 @@
-// metrika.js — согласие на cookie и Яндекс.Метрика для всех страниц сайта.
-//
-// Как это работает (152-ФЗ):
-// • пока посетитель не нажал «Принять», Метрика НЕ загружается и cookie аналитики не ставятся;
-// • «Только необходимые» — Метрика не загружается вообще;
-// • выбор хранится в localStorage (ключ twc-consent) и его можно изменить
-//   на странице политики конфиденциальности (кнопка «Изменить настройки cookie»).
-//
-// Номер счётчика задаётся в config.js (analytics.yandexMetrika.counterId) или в админке.
-// config.js должен быть подключён раньше этого файла.
-
+// Статистика посещений и фиксированные цели. Никаких запросов до согласия.
 (function () {
-  var KEY = 'twc-consent';          // 'all' — аналитика разрешена, 'necessary' — только необходимые
-  var CONSENT_VERSION = 1;          // увеличьте, если поменяется состав cookie — у всех спросят заново
+  'use strict';
+  const KEY = 'twc-consent';
+  const VERSION = 2;
+  const TERM = 180 * 86400000;
+  const cfg = typeof CONFIG === 'undefined' ? null : CONFIG.analytics?.yandexMetrika;
+  const id = Number(cfg?.counterId);
+  const enabled = cfg?.enabled === true && Number.isSafeInteger(id) && id > 0 && id !== 99999999;
+  const live = location.origin === 'https://thewitcherycat.ru';
+  const sensitive = [location.search, location.hash.slice(1)].some(part =>
+    [...new URLSearchParams(part).keys()].some(key =>
+      /^(?:vk_|sign$|code$|access_token$|token$|email$|phone$|password$|auth)/i.test(key)));
+  const allowed = enabled && live && !sensitive && window.top === window.self;
+  let started = false, timer;
+  let banner;
 
-  function readConsent() {
+  function read() {
     try {
-      var raw = localStorage.getItem(KEY);
-      if (raw) {
-        var data = JSON.parse(raw);
-        if (data && data.v === CONSENT_VERSION) return data.choice;
-      }
-      // Старая версия баннера: кнопка «Принять» уже была нажата
-      if (localStorage.getItem('cookiesAccepted') === 'true') {
-        saveConsent('all');
-        localStorage.removeItem('cookiesAccepted');
-        return 'all';
-      }
-    } catch (e) { /* localStorage недоступен — считаем, что выбора нет */ }
+      const data = JSON.parse(localStorage.getItem(KEY));
+      const age = Date.now() - Date.parse(data?.date);
+      if (data?.v === VERSION && data.counter === id && age >= 0 && age < TERM &&
+          ['all','necessary'].includes(data.choice)) return data;
+      if (data) localStorage.removeItem(KEY);
+    } catch {}
     return null;
   }
+  // Никогда не переносим старое разрешение на новые условия.
+  try { localStorage.removeItem('cookiesAccepted'); } catch {}
 
-  function saveConsent(choice) {
-    try {
-      localStorage.setItem(KEY, JSON.stringify({ choice: choice, v: CONSENT_VERSION, date: new Date().toISOString() }));
-    } catch (e) { /* ignore */ }
+  function clearMetrikaData() {
+    for (const type of ['localStorage','sessionStorage']) {
+      try {
+        const storage = window[type];
+        Object.keys(storage).filter(key=>/^_ym/.test(key)).forEach(key=>storage.removeItem(key));
+      } catch {}
+    }
+    try { deleteMetrikaCookies(); } catch {}
   }
 
-  var metrikaStarted = false;
-  var counterId = 0;
+  function deleteMetrikaCookies() {
+    var host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (name.indexOf('_ym') !== 0) return;
+      ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
 
   // ── Цели Метрики ──
   // В кабинете Метрики: Цели → Добавить цель → «JavaScript-событие» с идентификатором из списка:
@@ -62,34 +72,37 @@
                ' a[href*="band.link"], a[href*="music.yandex"], a[href*="vk.com/artist"], a[href*="vk.cc"]'],
     ['social', '.social-links a, .footer-social a, a[href*="vk.com/"], a[href*="t.me/"], a[href*="youtube.com"], a[href*="genius.com"]']
   ];
-  function reachGoal(name, params) {
-    if (metrikaStarted && counterId && typeof window.ym === 'function') window.ym(counterId, 'reachGoal', name, params);
+
+  function reachGoal(name) {
+    if (started && read()?.choice === 'all' && typeof window.ym === 'function' &&
+        (GOALS.some(([key]) => key === name) || ['chat_open','lyrics_copy','aurora_view','tickets_click'].includes(name)))
+      window.ym(id, 'reachGoal', name);
   }
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    for (var i = 0; i < GOALS.length; i++) {
-      var hit = t.closest(GOALS[i][1]);
-      if (hit) {
-        reachGoal(GOALS[i][0], { page: location.pathname, link: hit.href || hit.id || hit.className });
-        return;   // одна цель на клик — первая подходящая по списку
-      }
+  window.TWCGoal = reachGoal;
+  document.addEventListener('click', e => {
+    if (!started || !e.target.closest) return;
+    const hit = GOALS.find(([,selector]) => e.target.closest(selector));
+    if (hit) {
+      reachGoal(hit[0]);
+      if (hit[0] === 'tickets') reachGoal('tickets_click');
     }
   }, true);
-  window.TWCGoal = reachGoal;   // для ручного вызова из других скриптов
-  function startMetrika() {
-    if (metrikaStarted) return;
-    // CONFIG объявлен через const, поэтому его нет в window — проверяем через typeof
-    var id = typeof CONFIG !== 'undefined' && CONFIG.analytics && CONFIG.analytics.yandexMetrika
-      ? Number(CONFIG.analytics.yandexMetrika.counterId)
-      : 0;
-    if (!id || id === 99999999) {
-      console.warn('Яндекс.Метрика не подключена: укажите номер счётчика в config.js');
-      return;
-    }
-    metrikaStarted = true;
-    counterId = id;
 
+  function start() {
+    if (started || !allowed || read()?.choice !== 'all') return;
+    // Даже с defer библиотека читает текущий URL для служебных запросов.
+    // Сохраняем якоря разделов, параметры URL для работы статического сайта не нужны.
+    try {
+      const anchor = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))) ? location.hash : '';
+      if (location.search || anchor !== location.hash) {
+        const clean = new URL(location.href);
+        clean.search = '';
+        clean.hash = anchor;
+        history.replaceState(history.state,'',clean);
+        if (location.search || location.hash !== anchor) return;
+      }
+    } catch { return; }
+    started = true;
     (function (m, e, t, r, i, k, a) {
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
       m[i].l = 1 * new Date();
@@ -97,79 +110,104 @@
       k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a);
     })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
 
-    ym(id, 'init', {
-      clickmap: true,
-      trackLinks: true,
-      accurateTrackBounce: true,
-      webvisor: true
+    window.ym(id, 'init', {
+      defer: true, disableYtm: true, ecommerce: false, webvisor: false, clickmap: false, trackLinks: false,
+      trackHash: false, accurateTrackBounce: false, sendTitle: false
     });
+    let referer = '';
+    try { const u = new URL(document.referrer); if (u.protocol === 'https:') referer = u.origin + '/'; } catch {}
+    window.ym(id, 'hit', location.origin + location.pathname, { referer });
   }
 
-  // Удаляет cookie Метрики (_ym_*), если посетитель отказался или отозвал согласие
-  function deleteMetrikaCookies() {
-    var host = location.hostname.replace(/^www\./, '');
-    document.cookie.split(';').forEach(function (c) {
-      var name = c.split('=')[0].trim();
-      if (name.indexOf('_ym') !== 0) return;
-      ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
-        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
-      });
-    });
-  }
-
-  function hideBanner(banner) {
-    banner.inert = true;
-    banner.classList.remove('cookie-notice-visible');
-    setTimeout(function () { if (banner.inert) banner.hidden = true; }, 400);
-  }
-
-  function showBanner() {
-    var banner = document.getElementById('cookieNotice');
-    if (!banner) return;
-    banner.hidden = false;
-    banner.inert = false;
-    setTimeout(function () { banner.classList.add('cookie-notice-visible'); }, 50);
-  }
-
-  function initBanner() {
-    var banner = document.getElementById('cookieNotice');
-    if (!banner) return;
-    var accept = document.getElementById('cookieAcceptBtn');
-    var decline = document.getElementById('cookieDeclineBtn');
-
-    if (accept) accept.addEventListener('click', function () {
-      saveConsent('all');
-      hideBanner(banner);
-      startMetrika();
-    });
-    if (decline) decline.addEventListener('click', function () {
-      saveConsent('necessary');
-      deleteMetrikaCookies();
-      hideBanner(banner);
-    });
-
-    banner.inert = true;
-    banner.hidden = true;
-    if (!readConsent()) setTimeout(function () { if (!readConsent()) showBanner(); }, 1000);
-  }
-
-  // Публичные функции: для кнопки «Изменить настройки cookie» в политике конфиденциальности
-  window.TWCConsent = {
-    get: readConsent,
-    reset: function () {
-      try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-      deleteMetrikaCookies();
-      if (metrikaStarted) {
-        // Уже загруженную Метрику на этой странице не выгрузить — перезагружаем страницу без неё
-        location.reload();
-        return;
-      }
-      showBanner();
+  function stop() {
+    if (started && window.ym) {
+      try { window.ym(id, 'destruct'); } catch {}
     }
-  };
+    clearMetrikaData();
+    if (started) location.reload();
+  }
 
-  if (readConsent() === 'all') startMetrika();
+  function status() {
+    const node = document.getElementById('analyticsStatus');
+    if (node) node.textContent = !enabled ? 'Счётчик отключён владельцем.' :
+      !allowed ? 'На этой странице счётчик не запускается.' :
+      read()?.choice === 'all' ? 'Вы разрешили аналитику.' :
+      read()?.choice === 'necessary' ? 'Вы отказались от аналитики.' : 'Вы ещё не выбрали настройки.';
+  }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBanner);
-  else initBanner();
+  function save(choice) {
+    const data = { v: VERSION, date: new Date().toISOString(), counter: id, choice };
+    try {
+      localStorage.removeItem(KEY);
+      localStorage.setItem(KEY,JSON.stringify(data));
+    } catch {}
+    banner.hidden = true;
+    status();
+    if (choice === 'all' && read()?.choice === 'all') {
+      start();
+      schedule();
+    } else {
+      stop();
+      if (choice === 'all') {
+        banner.hidden = false;
+        banner.querySelector('p').textContent = 'Браузер не сохранил ваш выбор. Аналитика останется отключённой.';
+      }
+    }
+  }
+
+  function open(manual) {
+    if (!banner) {
+      banner = document.createElement('section');
+      banner.className = 'cookie-notice cookie-notice-visible';
+      banner.id = 'cookieNotice';
+      banner.setAttribute('role','region');
+      banner.setAttribute('aria-label','Настройки аналитики');
+      banner.innerHTML = `<div class="cookie-notice-content">
+        <p class="cookie-notice-text"><span>Разрешить Епанчину Данилу Владимировичу использовать Яндекс.Метрику на 180 дней для статистики посещений и действий? ООО «ЯНДЕКС» получит IP-адрес, идентификаторы cookie, сведения о браузере, страницах и действиях. Без Вебвизора. Сайт работает и при отказе.
+        <a class="cookie-notice-link" href="/privacy-policy#consent">Условия согласия</a> · <a class="cookie-notice-link" href="/privacy-policy">Политика</a></span></p>
+        <div class="cookie-notice-buttons">
+          <button id="cookieDeclineBtn" type="button" class="cookie-decline-btn">Без аналитики</button>
+          <button id="cookieAcceptBtn" type="button" class="cookie-accept-btn">Разрешить Метрику</button>
+        </div></div>`;
+      document.body.appendChild(banner);
+      banner.querySelector('#cookieAcceptBtn').addEventListener('click',()=>save('all'));
+      banner.querySelector('#cookieDeclineBtn').addEventListener('click',()=>save('necessary'));
+      banner.addEventListener('keydown',e=>{if(e.key==='Escape') banner.hidden=true;});
+    }
+    banner.hidden = false;
+    if (manual) banner.querySelector('button').focus({preventScroll:true});
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    const saved = read();
+    if (saved) timer = setTimeout(sync, Math.min(86400000, Math.max(1, Date.parse(saved.date)+TERM-Date.now())));
+  }
+  function sync() {
+    const choice = read()?.choice;
+    status();
+    if (choice && banner) banner.hidden = true;
+    if (!enabled || choice !== 'all') stop();
+    else start();
+    schedule();
+  }
+
+  document.querySelectorAll('[data-privacy-settings]').forEach(node => {
+    node.addEventListener('click',e=>{
+      if (!enabled && node.tagName === 'A') return;
+      e.preventDefault();
+      if (enabled) open(true);
+    });
+  });
+  const revoke = document.getElementById('revokeAnalytics');
+  if (revoke) revoke.addEventListener('click',()=>{
+    try { localStorage.removeItem(KEY); } catch {}
+    if (banner) banner.hidden = true;
+    status(); stop();
+  });
+  window.addEventListener('storage',e=>{ if (e.key === KEY || e.key === null) sync(); });
+  window.addEventListener('pageshow',e=>{if (e.persisted) sync();});
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden && started) sync(); });
+  sync();
+  if (allowed && !read() && !location.pathname.includes('privacy-policy')) open(false);
 })();

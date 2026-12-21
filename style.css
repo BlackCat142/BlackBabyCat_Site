@@ -2897,3 +2897,23 @@ header.header + section:not(.hero) {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Постоянный доступ к политике и управлению аналитикой. */
+.privacy-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4rem 1.5rem; margin-top:1.6rem; }
+.privacy-links a, .privacy-section a { color:var(--purple-light); text-underline-offset:.22em; }
+.privacy-links a { padding:.45rem 0; text-align:center; }
+.privacy-section[id] { scroll-margin-top:6rem; }
+.privacy-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
+.video-notice { margin:0 0 1rem; line-height:1.5; color:var(--text-light); }
+#loadAurora { margin-top:1rem; }
+.cookie-notice-buttons { flex-shrink:0; }
+.cookie-notice-buttons button { font-weight:500; }
+.cookie-notice-text { font-size:1rem; line-height:1.4; }
+@media (max-width: 960px) {
+  .cookie-notice-content { flex-direction: column; gap: .85rem; }
+  .cookie-notice-buttons { justify-content:center; }
+  .cookie-notice-text { font-size:.95rem; }
+}
+@media (max-width: 768px) {
+  .cookie-notice-buttons button { width:auto; padding:.65rem; min-height:44px; }
+}

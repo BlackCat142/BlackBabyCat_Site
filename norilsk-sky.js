@@ -105,7 +105,7 @@
   function getJSON(url) {
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
-    return fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    return fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: ctl ? ctl.signal : undefined })
       .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error(r.status); return r.json(); },
             function (e) { clearTimeout(timer); throw e; });
   }
@@ -115,115 +115,124 @@
   var CLOUDS = 'https://api.open-meteo.com/v1/forecast?latitude=' + P.lat + '&longitude=' + P.lon +
                '&hourly=cloud_cover&timezone=UTC&forecast_days=4&past_days=1';
 
-  Promise.all([
-    getJSON(KP_FORECAST),
-    getJSON(KP_NOW).catch(function () { return []; }),
-    getJSON(CLOUDS).catch(function () { return null; })
-  ]).then(function (res) {
-    var forecast = res[0], kpNow = res[1], clouds = res[2];
+  var load = document.getElementById('loadAurora');
+  if (!load) return;
+  load.addEventListener('click', function () {
+    load.disabled = true;
+    set('auroraValue', 'Загружаю прогноз…');
+    Promise.all([
+      getJSON(KP_FORECAST),
+      getJSON(KP_NOW).catch(function () { return []; }),
+      getJSON(CLOUDS).catch(function () { return null; })
+    ]).then(function (res) {
+      var forecast = res[0], kpNow = res[1], clouds = res[2];
 
-    // Облачность по часам (UTC) → функция «облачность в момент»
-    var cloudAt = function () { return null; };
-    if (clouds && clouds.hourly) {
-      var map = {};
-      clouds.hourly.time.forEach(function (tm, i) { map[tm.slice(0, 13)] = clouds.hourly.cloud_cover[i]; });
-      cloudAt = function (d) { var v = map[d.toISOString().slice(0, 13)]; return v == null ? null : v; };
-    }
+      // Облачность по часам (UTC) → функция «облачность в момент»
+      var cloudAt = function () { return null; };
+      if (clouds && clouds.hourly) {
+        var map = {};
+        clouds.hourly.time.forEach(function (tm, i) { map[tm.slice(0, 13)] = clouds.hourly.cloud_cover[i]; });
+        cloudAt = function (d) { var v = map[d.toISOString().slice(0, 13)]; return v == null ? null : v; };
+      }
 
-    // Прогноз Kp: 3-часовые интервалы
-    var rows = (Array.isArray(forecast) ? forecast : []).map(function (r) {
-      if (Array.isArray(r)) return { t: r[0], kp: r[1], kind: r[2] };        // старый формат: массив строк
-      return { t: r.time_tag, kp: r.kp, kind: r.observed };
-    }).filter(function (r) { return r.t && validKp(r.kp) && r.t !== 'time_tag'; });
-    var start = Date.now() - 3 * 3600000, end = Date.now() + 72 * 3600000;
-    var slots = rows.map(function (r) {
-      r.kp = Number(r.kp);
-      var from = new Date(r.t.replace(' ', 'T') + (/[zZ]$/.test(r.t) ? '' : 'Z'));
-      var mid = new Date(from.getTime() + 90 * 60000);
-      var cl = [0, 1, 2].map(function (h) { return cloudAt(new Date(from.getTime() + h * 3600000)); }).filter(function (v) { return v != null; });
-      var cloud = cl.length ? cl.reduce(function (a, b) { return a + b; }, 0) / cl.length : null;
-      var dark = isDark(mid);
-      return { from: from, kp: r.kp, kind: r.kind, cloud: cloud, dark: dark, v: verdict(r.kp, cloud, dark) };
-    }).filter(function (s) { return s.from.getTime() >= start && s.from.getTime() <= end; });
+      // Прогноз Kp: 3-часовые интервалы
+      var rows = (Array.isArray(forecast) ? forecast : []).map(function (r) {
+        if (Array.isArray(r)) return { t: r[0], kp: r[1], kind: r[2] };        // старый формат: массив строк
+        return { t: r.time_tag, kp: r.kp, kind: r.observed };
+      }).filter(function (r) { return r.t && validKp(r.kp) && r.t !== 'time_tag'; });
+      var start = Date.now() - 3 * 3600000, end = Date.now() + 72 * 3600000;
+      var slots = rows.map(function (r) {
+        r.kp = Number(r.kp);
+        var from = new Date(r.t.replace(' ', 'T') + (/[zZ]$/.test(r.t) ? '' : 'Z'));
+        var mid = new Date(from.getTime() + 90 * 60000);
+        var cl = [0, 1, 2].map(function (h) { return cloudAt(new Date(from.getTime() + h * 3600000)); }).filter(function (v) { return v != null; });
+        var cloud = cl.length ? cl.reduce(function (a, b) { return a + b; }, 0) / cl.length : null;
+        var dark = isDark(mid);
+        return { from: from, kp: r.kp, kind: r.kind, cloud: cloud, dark: dark, v: verdict(r.kp, cloud, dark) };
+      }).filter(function (s) { return s.from.getTime() >= start && s.from.getTime() <= end; });
 
-    // Сейчас
-    function validKp(v) {
-      return (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) &&
-        Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 9;
-    }
-    var last = kpNow[kpNow.length - 1] || {};
-    var latestKp = validKp(last.estimated_kp) ? +last.estimated_kp : (validKp(last.kp_index) ? +last.kp_index : null);
-    var nowD = new Date();
-    var cur = slots.filter(function (s) { return s.from <= nowD && nowD < new Date(s.from.getTime() + 3 * 3600000); })[0];
-    var kpCur = latestKp != null ? latestKp : (cur ? cur.kp : null);
-    var cloudCur = cloudAt(new Date(Math.floor(nowD.getTime() / 3600000) * 3600000));
-    var darkCur = isDark(nowD);
-    var vNow = kpCur === null ? { level: 0, why: 'Нет текущих данных Kp. Обновите страницу позже.' } : verdict(kpCur, cloudCur, darkCur);
-    var vb = document.getElementById('auroraVerdict');
-    vb.className = 'aurora-verdict ' + LEVELS[vNow.level].cls;
-    set('auroraValue', kpCur === null ? 'Нет данных' : LEVELS[vNow.level].name);
-    set('auroraHint', vNow.why);
-    set('kpNow', kpCur === null ? 'нет данных' : kpCur.toFixed(1));
-    set('cloudNow', cloudCur == null ? 'нет данных' : Math.round(cloudCur) + '%');
-    set('darkNow', darkCur ? 'тёмное' : (S.sunElevation(nowD) > 0 ? 'день' : 'сумерки'));
+      // Сейчас
+      function validKp(v) {
+        return (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) &&
+          Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 9;
+      }
+      var last = kpNow[kpNow.length - 1] || {};
+      var latestKp = validKp(last.estimated_kp) ? +last.estimated_kp : (validKp(last.kp_index) ? +last.kp_index : null);
+      var nowD = new Date();
+      var cur = slots.filter(function (s) { return s.from <= nowD && nowD < new Date(s.from.getTime() + 3 * 3600000); })[0];
+      var kpCur = latestKp != null ? latestKp : (cur ? cur.kp : null);
+      var cloudCur = cloudAt(new Date(Math.floor(nowD.getTime() / 3600000) * 3600000));
+      var darkCur = isDark(nowD);
+      var vNow = kpCur === null ? { level: 0, why: 'Нет текущих данных Kp. Обновите страницу позже.' } : verdict(kpCur, cloudCur, darkCur);
+      var vb = document.getElementById('auroraVerdict');
+      vb.className = 'aurora-verdict ' + LEVELS[vNow.level].cls;
+      set('auroraValue', kpCur === null ? 'Нет данных' : LEVELS[vNow.level].name);
+      set('auroraHint', vNow.why);
+      set('kpNow', kpCur === null ? 'нет данных' : kpCur.toFixed(1));
+      set('cloudNow', cloudCur == null ? 'нет данных' : Math.round(cloudCur) + '%');
+      set('darkNow', darkCur ? 'тёмное' : (S.sunElevation(nowD) > 0 ? 'день' : 'сумерки'));
 
-    // Лучшее время
-    var future = slots.filter(function (s) { return s.from.getTime() + 3 * 3600000 > nowD.getTime(); });
-    var best = future.slice().sort(function (a, b) { return b.v.level - a.v.level || b.kp - a.kp; })[0];
-    if (vNow.level > 0 && (!best || vNow.level >= best.v.level)) {
-      set('bestTime', 'прямо сейчас');
-    } else if (best && best.v.level > 0) {
-      var bl = nl(best.from);
-      set('bestTime', WD[bl.getUTCDay()] + ' ' + bl.getUTCDate() + ' ' + MONTHS_GEN[bl.getUTCMonth()] + ', ' + hm(best.from) + '–' + hm(new Date(best.from.getTime() + 3 * 3600000)));
-    } else set('bestTime', 'шансов мало');
+      // Лучшее время
+      var future = slots.filter(function (s) { return s.from.getTime() + 3 * 3600000 > nowD.getTime(); });
+      var best = future.slice().sort(function (a, b) { return b.v.level - a.v.level || b.kp - a.kp; })[0];
+      if (vNow.level > 0 && (!best || vNow.level >= best.v.level)) {
+        set('bestTime', 'прямо сейчас');
+      } else if (best && best.v.level > 0) {
+        var bl = nl(best.from);
+        set('bestTime', WD[bl.getUTCDay()] + ' ' + bl.getUTCDate() + ' ' + MONTHS_GEN[bl.getUTCMonth()] + ', ' + hm(best.from) + '–' + hm(new Date(best.from.getTime() + 3 * 3600000)));
+      } else set('bestTime', 'шансов мало');
 
-    // По «ночам»: группируем по местной дате вечера (слоты с 12:00 до 12:00 следующего дня)
-    var nightsMap = {};
-    future.forEach(function (s) {
-      var l = nl(new Date(s.from.getTime() - 12 * 3600000));
-      var k = l.toISOString().slice(0, 10);
-      (nightsMap[k] = nightsMap[k] || []).push(s);
+      // По «ночам»: группируем по местной дате вечера (слоты с 12:00 до 12:00 следующего дня)
+      var nightsMap = {};
+      future.forEach(function (s) {
+        var l = nl(new Date(s.from.getTime() - 12 * 3600000));
+        var k = l.toISOString().slice(0, 10);
+        (nightsMap[k] = nightsMap[k] || []).push(s);
+      });
+      var nightsEl = document.getElementById('auroraNights');
+      nightsEl.innerHTML = '';
+      Object.keys(nightsMap).slice(0, 4).forEach(function (k) {
+        var list = nightsMap[k];
+        var top = list.slice().sort(function (a, b) { return b.v.level - a.v.level || b.kp - a.kp; })[0];
+        var maxKp = Math.max.apply(null, list.map(function (s) { return s.kp; }));
+        var darkCl = list.filter(function (s) { return s.dark && s.cloud != null; }).map(function (s) { return s.cloud; });
+        var avgCl = darkCl.length ? Math.round(darkCl.reduce(function (a, b) { return a + b; }, 0) / darkCl.length) : null;
+        var d = keyDate(k);
+        var card = document.createElement('div');
+        card.className = 'aurora-night ' + LEVELS[top.v.level].cls;
+        card.innerHTML = '<p class="an-date"></p><p class="an-level"></p><p class="an-meta"></p>';
+        var nx = new Date(d.getTime() + 86400000);
+        card.querySelector('.an-date').textContent = 'Ночь с ' + d.getUTCDate() + (d.getUTCMonth() === nx.getUTCMonth() ? '' : ' ' + MONTHS_GEN[d.getUTCMonth()]) +
+          ' на ' + nx.getUTCDate() + ' ' + MONTHS_GEN[nx.getUTCMonth()];
+        card.querySelector('.an-level').textContent = LEVELS[top.v.level].name;
+        card.querySelector('.an-meta').textContent = 'Kp до ' + maxKp.toFixed(1) + (avgCl == null ? '' : ' · облачность ' + avgCl + '%') +
+          (top.v.level > 0 ? ' · лучше всего ' + hm(top.from) + '–' + hm(new Date(top.from.getTime() + 3 * 3600000)) : '');
+        nightsEl.appendChild(card);
+      });
+      if (!nightsEl.children.length) nightsEl.innerHTML = '<p class="sky-note">Нет данных прогноза.</p>';
+
+      // Столбики Kp
+      var bars = document.getElementById('auroraBars');
+      bars.innerHTML = '';
+      future.forEach(function (s) {
+        var b = document.createElement('div');
+        b.className = 'ab ' + LEVELS[s.v.level].cls + (s.dark ? '' : ' light');
+        b.style.setProperty('--h', Math.max(6, Math.min(100, s.kp / 9 * 100)) + '%');
+        var l = nl(s.from);
+        b.title = WD[l.getUTCDay()] + ' ' + hm(s.from) + ' · Kp ' + s.kp.toFixed(1) + (s.cloud == null ? '' : ' · облака ' + Math.round(s.cloud) + '%') + (s.dark ? '' : ' · светло');
+        b.innerHTML = '<span class="ab-kp"></span><span class="ab-bar"></span><span class="ab-time"></span>';
+        b.querySelector('.ab-kp').textContent = s.kp.toFixed(0);
+        b.querySelector('.ab-time').textContent = (l.getUTCHours() === 0 || s === future[0] ? WD[l.getUTCDay()] + ' ' : '') + hm(s.from).slice(0, 2);
+        bars.appendChild(b);
+      });
+
+      if (kpCur !== null && window.TWCGoal) window.TWCGoal('aurora_view', { level: LEVELS[vNow.level].name });
+    }).catch(function () {
+      set('auroraValue', 'Не удалось загрузить');
+      set('auroraHint', 'Источник данных временно недоступен. Попробуйте снова через пару минут.');
+    }).finally(function () {
+      load.disabled = false;
+      load.textContent = 'Обновить прогноз';
     });
-    var nightsEl = document.getElementById('auroraNights');
-    nightsEl.innerHTML = '';
-    Object.keys(nightsMap).slice(0, 4).forEach(function (k) {
-      var list = nightsMap[k];
-      var top = list.slice().sort(function (a, b) { return b.v.level - a.v.level || b.kp - a.kp; })[0];
-      var maxKp = Math.max.apply(null, list.map(function (s) { return s.kp; }));
-      var darkCl = list.filter(function (s) { return s.dark && s.cloud != null; }).map(function (s) { return s.cloud; });
-      var avgCl = darkCl.length ? Math.round(darkCl.reduce(function (a, b) { return a + b; }, 0) / darkCl.length) : null;
-      var d = keyDate(k);
-      var card = document.createElement('div');
-      card.className = 'aurora-night ' + LEVELS[top.v.level].cls;
-      card.innerHTML = '<p class="an-date"></p><p class="an-level"></p><p class="an-meta"></p>';
-      var nx = new Date(d.getTime() + 86400000);
-      card.querySelector('.an-date').textContent = 'Ночь с ' + d.getUTCDate() + (d.getUTCMonth() === nx.getUTCMonth() ? '' : ' ' + MONTHS_GEN[d.getUTCMonth()]) +
-        ' на ' + nx.getUTCDate() + ' ' + MONTHS_GEN[nx.getUTCMonth()];
-      card.querySelector('.an-level').textContent = LEVELS[top.v.level].name;
-      card.querySelector('.an-meta').textContent = 'Kp до ' + maxKp.toFixed(1) + (avgCl == null ? '' : ' · облачность ' + avgCl + '%') +
-        (top.v.level > 0 ? ' · лучше всего ' + hm(top.from) + '–' + hm(new Date(top.from.getTime() + 3 * 3600000)) : '');
-      nightsEl.appendChild(card);
-    });
-    if (!nightsEl.children.length) nightsEl.innerHTML = '<p class="sky-note">Нет данных прогноза.</p>';
-
-    // Столбики Kp
-    var bars = document.getElementById('auroraBars');
-    bars.innerHTML = '';
-    future.forEach(function (s) {
-      var b = document.createElement('div');
-      b.className = 'ab ' + LEVELS[s.v.level].cls + (s.dark ? '' : ' light');
-      b.style.setProperty('--h', Math.max(6, Math.min(100, s.kp / 9 * 100)) + '%');
-      var l = nl(s.from);
-      b.title = WD[l.getUTCDay()] + ' ' + hm(s.from) + ' · Kp ' + s.kp.toFixed(1) + (s.cloud == null ? '' : ' · облака ' + Math.round(s.cloud) + '%') + (s.dark ? '' : ' · светло');
-      b.innerHTML = '<span class="ab-kp"></span><span class="ab-bar"></span><span class="ab-time"></span>';
-      b.querySelector('.ab-kp').textContent = s.kp.toFixed(0);
-      b.querySelector('.ab-time').textContent = (l.getUTCHours() === 0 || s === future[0] ? WD[l.getUTCDay()] + ' ' : '') + hm(s.from).slice(0, 2);
-      bars.appendChild(b);
-    });
-
-    if (kpCur !== null && window.TWCGoal) window.TWCGoal('aurora_view', { level: LEVELS[vNow.level].name });
-  }).catch(function () {
-    set('auroraValue', 'Не удалось загрузить');
-    set('auroraHint', 'Источник данных временно недоступен. Обновите страницу через пару минут.');
   });
 })();

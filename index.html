@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-OQD2iDSmM0Js+eyURzMSDumxE6uA9w5hrk51xlT2t6o=' https://mc.yandex.ru; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mc.yandex.ru; connect-src 'self' https://mc.yandex.ru; frame-src https://www.youtube-nocookie.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#8b5cf6" id="themeColorMeta">
@@ -28,8 +30,6 @@
   <!-- Верификация для Google Search Console -->
   <meta name="google-site-verification" content="qsA6Z21Z5kgi3PDUkFSWiWTIUa_R27Tj9m3a5OVs2N4" />
   <!-- Предзагрузка ресурсов -->
-  <link rel="preconnect" href="https://www.youtube.com">
-  <link rel="preconnect" href="https://i.ytimg.com">
   <!-- Favicon -->
   <link rel="icon" href="icons/favicon.ico" sizes="any">
   <link rel="icon" href="icons/favicon-32x32.png" type="image/png" sizes="32x32">
@@ -40,13 +40,13 @@
   <link rel="stylesheet" href="icons.css" />
   <link rel="stylesheet" href="pages.css" />
   <!-- Безопасность -->
-  <meta name="referrer" content="no-referrer">
   <!-- VK Bridge для мини-приложений ВКонтакте -->
   <script>
     // Загружаем мост только при запуске мини-приложения.
-    if (new URLSearchParams(location.search).has('vk_app_id')) {
+    if (/^\d+$/.test(new URLSearchParams(location.search).get('vk_app_id') || '')) {
       const bridge = document.createElement('script');
-      bridge.src = 'https://unpkg.com/@vkontakte/vk-bridge@2/dist/browser.min.js';
+      bridge.src = '/vendor/vk-bridge-2.15.0.min.js';
+      bridge.integrity = 'sha384-nqzuCvwiHMyMT+oYuJ1HNjtuSqgk2j62UK90nVZd/7D4i5E8RvxttLsZq81tcpyC';
       bridge.onload = () => {
         if (!window.vkBridge) return;
         vkBridge.send('VKWebAppInit').then(() => vkBridge.send('VKWebAppSetViewSettings', {
@@ -414,12 +414,13 @@
             </div>
           </div>
           <div class="tab-pane" id="video">
+            <p class="video-notice">При запуске ролика плеер YouTube получит ваш IP-адрес и сведения о браузере.</p>
             <!-- Чтобы видео появилось, впишите в data-video-id 11-значный ID ролика YouTube (из ссылки youtube.com/watch?v=ID). Обложка подставится сама. -->
             <div class="video-container">
 <!-- ADMIN:videos -->
               <div class="video-item">
                 <div class="video-preview" data-video-id="gxgsn3TbuGM" role="button" tabindex="0" aria-label="Смотреть видео TheWitcheryCat - Психолог">
-                  <img src="https://i.ytimg.com/vi/gxgsn3TbuGM/hqdefault.jpg" alt="TheWitcheryCat - Психолог" width="480" height="360" loading="lazy" class="video-thumbnail" />
+                  <img src="images/photo-mw1x4uj4.jpg" alt="TheWitcheryCat - Психолог" width="480" height="360" loading="lazy" class="video-thumbnail" />
                   <div class="video-overlay">
                     <i class="fas fa-play-circle"></i>
                   </div>
@@ -658,6 +659,11 @@
         </a>
       </div>
     </div>
+    <nav class="privacy-links container" aria-label="Конфиденциальность">
+      <a href="/privacy-policy#owner">Владелец и контакты</a>
+      <a href="/privacy-policy">Политика обработки персональных данных</a>
+      <a href="/privacy-policy#analytics" data-privacy-settings>Настройки аналитики</a>
+    </nav>
   </footer>
   <script src="script.js"></script>
 <!-- ADMIN:jsonld -->
@@ -917,22 +923,5 @@
   <script src="metrika.js"></script>
 
   <!-- Инициализация VK Bridge для мини-приложений ВКонтакте -->
-  <!-- Уведомление о cookies (логика — в metrika.js) -->
-  <div id="cookieNotice" class="cookie-notice" role="dialog" aria-live="polite" aria-label="Согласие на cookie">
-    <div class="cookie-notice-content">
-      <p class="cookie-notice-text">
-        <i class="fas fa-cookie-bite"></i>
-        <span>Мы используем cookie и сервис Яндекс.Метрика, чтобы понимать, как посетители пользуются сайтом.
-        Аналитика включится только с вашего согласия. Подробнее — в
-        <a href="/privacy-policy" class="cookie-notice-link">политике конфиденциальности</a>.</span>
-      </p>
-      <div class="cookie-notice-buttons">
-        <button id="cookieDeclineBtn" class="cookie-decline-btn" type="button">Только необходимые</button>
-        <button id="cookieAcceptBtn" class="cookie-accept-btn" type="button">
-          <i class="fas fa-check"></i> Принять
-        </button>
-      </div>
-    </div>
-  </div>
 </body>
 </html>

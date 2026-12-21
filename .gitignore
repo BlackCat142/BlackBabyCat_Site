@@ -89,3 +89,17 @@ images/_originals/
 
 # Картинки для соцсетей (не часть сайта)
 promo/
+
+# Закрытые ключи и локальные хранилища учётных данных
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*.ovpn
+.netrc
+.npmrc
+credentials.json
+secrets.json
+id_rsa
+id_ed25519
