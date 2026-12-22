@@ -72,6 +72,100 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     initEvents();
 
+    // Без JS обычные ссылки открывают сами файлы. В диалоге листаем только текущее событие.
+    function initEventViewer() {
+        const host = document.getElementById('события');
+        if (!host?.querySelector('.report-tile[data-kind]') || !window.HTMLDialogElement) return;
+        const dialog = document.createElement('dialog');
+        dialog.className = 'report-viewer';
+        dialog.setAttribute('aria-label', 'Фото и видео события');
+        dialog.innerHTML = `
+          <header>
+            <span class="report-position"></span>
+            <button type="button" class="report-close" aria-label="Закрыть" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+          </header>
+          <div class="report-screen"></div>
+          <footer>
+            <button type="button" class="report-prev" aria-label="Предыдущий материал"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <p class="report-caption" aria-live="polite"></p>
+            <button type="button" class="report-next" aria-label="Следующий материал"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </footer>`;
+        document.body.append(dialog);
+        const screen = dialog.querySelector('.report-screen');
+        const caption = dialog.querySelector('.report-caption');
+        const prev = dialog.querySelector('.report-prev');
+        const next = dialog.querySelector('.report-next');
+        let tiles = [], index = 0, touch = null;
+
+        function clearScreen() {
+            const video = screen.querySelector('video');
+            if (video) {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            }
+            screen.replaceChildren();
+        }
+        function show(n) {
+            clearScreen();
+            index = (n + tiles.length) % tiles.length;
+            const tile = tiles[index];
+            const isVideo = tile.dataset.kind === 'video';
+            const media = document.createElement(isVideo ? 'video' : 'img');
+            const title = tile.getAttribute('aria-label');
+            caption.textContent = title;
+            dialog.querySelector('.report-position').textContent = (isVideo ? 'Видео' : 'Фото') + ' · ' + (index+1) + ' из ' + tiles.length;
+            prev.hidden = next.hidden = tiles.length < 2;
+            if (isVideo) {
+                media.controls = true;
+                media.playsInline = true;
+                media.poster = tile.querySelector('img').src;
+                media.setAttribute('aria-label', title);
+            } else media.alt = title;
+            media.addEventListener('error', () => {
+                if (!screen.contains(media)) return;
+                const fallback = document.createElement('a');
+                fallback.textContent = 'Открыть файл отдельно';
+                fallback.href = tile.href;
+                screen.replaceChildren(fallback);
+            });
+            media.src = tile.href;
+            screen.append(media);
+            if (isVideo) media.play().catch(() => {});
+        }
+        host.addEventListener('click', event => {
+            const tile = event.target.closest('.report-tile[data-kind]');
+            if (!tile || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            tiles = Array.from(tile.closest('.report-grid').querySelectorAll('[data-kind]'));
+            dialog.showModal();
+            show(tiles.indexOf(tile));
+        });
+        prev.onclick = () => show(index-1);
+        next.onclick = () => show(index+1);
+        dialog.querySelector('.report-close').onclick = () => dialog.close();
+        dialog.addEventListener('close', clearScreen);
+        dialog.addEventListener('click', e => {
+            if (e.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('keydown', e => {
+            if (e.target.tagName === 'VIDEO' || tiles.length < 2) return;
+            if (e.key === 'ArrowLeft') show(index-1);
+            if (e.key === 'ArrowRight') show(index+1);
+        });
+        screen.addEventListener('touchstart', e => {
+            touch = e.touches.length === 1 && !screen.querySelector('video') ? e.touches[0] : null;
+        }, {passive:true});
+        screen.addEventListener('touchend', e => {
+            if (!touch || tiles.length < 2) return;
+            const dx = e.changedTouches[0].clientX - touch.clientX;
+            const dy = e.changedTouches[0].clientY - touch.clientY;
+            touch = null;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.5) show(index + (dx < 0 ? 1 : -1));
+        });
+    }
+    initEventViewer();
+
     // Обе версии навигации используют одни и те же разделы, иконки и обложку.
     function initNavigation() {
         const mobile = matchMedia('(max-width: 60rem)');

@@ -499,7 +499,39 @@ const CONFIG = {
       "venue": "Башня",
       "description": "МомуентУм. Антиконференция",
       "city": "Норильск, Россия",
-      "ticketsLink": "https://arctictower.timepad.ru/event/4329158/"
+      "ticketsLink": "https://arctictower.timepad.ru/event/4329158/",
+      "media": [
+        {
+          "type": "photo",
+          "src": "images/upload-13960755-be1a-43da-ba35-37330e863e6e.jpg",
+          "caption": ""
+        },
+        {
+          "type": "photo",
+          "src": "images/upload-29b4117a-9f5a-4306-ba95-c0981f8642fb.jpg",
+          "caption": ""
+        },
+        {
+          "type": "photo",
+          "src": "images/upload-04f9aab4-eb08-435f-ae4e-09806b58fbbb.jpg",
+          "caption": ""
+        },
+        {
+          "type": "photo",
+          "src": "images/upload-bcd89f9c-55e9-4dc4-b51e-3cdba3f54dc9.jpg",
+          "caption": ""
+        },
+        {
+          "type": "photo",
+          "src": "images/upload-cbc87b63-33aa-422b-9c2a-8337a29e405c.jpg",
+          "caption": ""
+        },
+        {
+          "type": "photo",
+          "src": "images/upload-ea2a4ccf-ba8d-4cd9-a1f1-23afe2590e3c.jpg",
+          "caption": ""
+        }
+      ]
     }
   ],
   "videos": [

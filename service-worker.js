@@ -8,7 +8,7 @@
 //
 // VERSION зависит от содержимого сборки — так посетители получают новую версию.
 
-const VERSION = '4cf78f67a39fc612d61b';
+const VERSION = '0bbe71b042918fc5203e';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
@@ -65,7 +65,8 @@ async function staleWhileRevalidate(request, event) {
 
 self.addEventListener('fetch', event => {
   const { request } = event;
-  if (request.method !== 'GET') return;
+  // Перемотка видео использует частичные ответы. Не сохраняем ролики в кэше страниц.
+  if (request.method !== 'GET' || request.destination === 'video' || request.headers.has('range')) return;
   const url = new URL(request.url);
 
   if (url.search || /^(?:\/admin|\/api)(?:\/|$)/i.test(url.pathname)) return;
