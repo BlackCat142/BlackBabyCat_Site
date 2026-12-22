@@ -27,18 +27,50 @@ document.addEventListener('DOMContentLoaded', function() {
         mobileThemeToggle.addEventListener('click', toggleTheme);
     }
     
-    const today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+    // Норильск (UTC+7), независимо от часового пояса посетителя.
+    const norilskTime = () => Date.now() + 7 * 3600000;
+    const dateKey = time => new Date(time).toISOString().slice(0, 10);
+    const today = dateKey(norilskTime());
     document.querySelectorAll('[data-sun-date]').forEach(row => {
         row.classList.toggle('today', row.dataset.sunDate === today);
     });
-    const events = document.querySelectorAll('[data-event-date]');
-    events.forEach(item => { item.hidden = item.dataset.eventDate < today; });
-    if (events.length && !document.querySelector('[data-event-date]:not([hidden])')) {
-        const note = document.createElement('p');
-        note.className = 'section-subtitle';
-        note.textContent = 'Новые даты скоро появятся — следите за анонсами в VK.';
-        document.querySelector('.events-list').append(note);
+
+    function initEvents() {
+        const upcoming = document.getElementById('upcomingEvents');
+        const past = document.getElementById('pastEvents');
+        if (!upcoming || !past || upcoming.hidden) return;
+        const schedule = upcoming.querySelector('.events-list');
+        const archive = past.querySelector('.events-list');
+        const dayMs = 86400000;
+        let timer;
+
+        function refresh() {
+            clearTimeout(timer);
+            const now = norilskTime();
+            const day = dateKey(now);
+            // Вкладка могла быть закрыта или приостановлена на несколько дней.
+            const expired = Array.from(schedule.children).filter(card => card.dataset.eventDate < day);
+            if (expired.length) {
+                expired.sort((a, b) => b.dataset.eventDate.localeCompare(a.dataset.eventDate));
+                for (const card of expired) card.querySelector('.tickets-btn')?.remove();
+                archive.prepend(...expired);
+                past.hidden = false;
+            }
+            if (!schedule.childElementCount) {
+                upcoming.hidden = true;
+                document.getElementById('eventsEmpty').hidden = false;
+                return;
+            }
+            timer = setTimeout(refresh, dayMs - now % dayMs);
+        }
+
+        refresh();
+        window.addEventListener('pageshow', refresh);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) refresh();
+        });
     }
+    initEvents();
 
     // Обе версии навигации используют одни и те же разделы, иконки и обложку.
     function initNavigation() {

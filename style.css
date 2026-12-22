@@ -1076,9 +1076,15 @@ dialog.mobile-menu {
   .disco-more { max-width: 34%; }
 }
 
-/* Афиша и медиатека */
-.events-list { display: grid; gap: 14px; margin-top: 20px; }
-.events-list .section-subtitle { margin: 0; }
+/* Афиша и архив выступлений */
+.events-group { margin-top: 30px; scroll-margin-top: 96px; }
+.events-group h3 {
+  display: flex; align-items: center; gap: 12px;
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem); font-weight: 400; line-height: 1.3;
+}
+.events-group h3 i, .events-group h3 svg { color: var(--purple-light); font-size: 1.18rem; }
+.events-group h3 svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.events-list { display: grid; gap: 14px; margin-top: 16px; }
 .event-item, .event-subscribe, .press-item, .contact-card, .article-item, .video-player-container, .genius-card {
   padding: clamp(18px, 2.5vw, 30px);
   background: var(--card-bg);
@@ -1087,19 +1093,48 @@ dialog.mobile-menu {
   overflow-wrap: anywhere;
 }
 .event-item, .article-item, .contact-card { display: flex; align-items: center; gap: 18px; }
-.event-icon, .article-icon, .contact-card > i, .genius-icon {
+.article-icon, .contact-card > i, .genius-icon {
   display: grid; place-items: center; flex-shrink: 0;
   width: 48px; height: 48px; font-size: 1.25rem;
   background: var(--accent-bg); color: var(--purple-light);
   border-radius: 50%; border: 1px solid var(--accent-border);
 }
-.event-info { flex: 1; }
+.event-item { position: relative; isolation: isolate; gap: clamp(16px, 2vw, 26px); }
+.event-date {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex: 0 0 128px;
+  padding: 14px 6px; gap: 6px;
+  color: var(--purple-light); background: var(--accent-bg); border: 1px solid var(--accent-border);
+  border-radius: 16px; font-size: .95rem; line-height: 1.3; text-align: center;
+}
+.event-date span { font: 400 2.4rem/1 var(--display); color: var(--text); }
+.event-info { flex: 1; min-width: 0; }
+.event-info .event-venue { font-size: clamp(1.3rem,2.2vw,1.7rem); font-weight: 400; }
+.event-city { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; font-size: .94rem; }
+.event-city i { font-size: .84rem; }
 .tickets-btn { flex-shrink: 0; }
+#pastEvents .event-item { padding-right: 28%; }
+#pastEvents .event-item::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto; width: 38%;
+  border-radius: inherit;
+  background: url("icons/northern-night.svg") 80% 57% / cover no-repeat;
+  mask-image: linear-gradient(to right,transparent,#000 72%);
+  opacity: .75;
+}
+[data-theme="light"] #pastEvents .event-item::before { opacity: .55; }
+@media (max-width: 760px) {
+  #pastEvents .event-item { padding-right: 18px; background: var(--panel); }
+  #pastEvents .event-item::before { display: none; }
+  .event-date { flex-basis: 96px; font-size: .9rem; }
+  .event-date span { font-size: 2rem; }
+}
 @media (max-width: 620px) {
   .event-item { flex-wrap: wrap; }
+  .event-date { flex-basis: 82px; padding-block: 12px; }
+  .event-city { margin-top: 6px; }
   .tickets-btn { width: 100%; }
 }
-.event-date, .press-source { color: var(--purple-light); }
+.press-source { color: var(--purple-light); }
 .event-venue, .article-content h4, .contact-card h3 { font-size: 1.17rem; line-height: 1.3; margin-bottom: 4px; }
 .event-desc, .article-content p, .contact-card p, .event-subscribe p, .photo-gallery-info p { color: var(--text-light); }
 .contact-card .fa-heart, .event-city { color: var(--pink); }
@@ -1111,6 +1146,8 @@ dialog.mobile-menu {
   background: radial-gradient(ellipse at 90% 160%, #b842a23d, transparent 70%), var(--panel);
 }
 .event-subscribe .btn { grid-area: 1 / 2 / 3; justify-self: end; }
+
+/* Медиатека */
 .media-tabs {
   display: inline-flex; max-width: 100%; gap: 2px; padding: 4px;
   background: var(--card-bg); border: 1px solid var(--border);

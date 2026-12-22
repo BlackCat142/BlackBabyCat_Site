@@ -318,13 +318,28 @@
   <!-- События -->
   <section id="события" class="section">
     <div class="container">
-      <h2 class="section-title">Предстоящие выступления</h2>
-      <div class="events-list">
+      <h2 class="section-title">Выступления и события</h2>
 <!-- ADMIN:events -->
-        <p class="section-subtitle">Новые даты скоро появятся — следите за анонсами в VK.</p>
-<!-- /ADMIN:events -->
-
+      <p class="section-subtitle" id="eventsEmpty">Новые даты скоро появятся — следите за анонсами в VK.</p>
+      <div class="events-group" id="upcomingEvents" hidden>
+        <h3><i class="fas fa-calendar" aria-hidden="true"></i> Ближайшие события</h3>
+        <div class="events-list">
+        </div>
       </div>
+      <div class="events-group" id="pastEvents">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></svg> Прошедшие события</h3>
+        <div class="events-list">
+          <article class="event-item" data-event-date="2026-12-05">
+            <time class="event-date" datetime="2026-12-05"><span>5</span> декабря 2026</time>
+            <div class="event-info">
+              <h4 class="event-venue">Башня</h4>
+              <p class="event-desc">МомуентУм. Антиконференция</p>
+              <p class="event-city"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Норильск, Россия</p>
+            </div>
+          </article>
+        </div>
+      </div>
+<!-- /ADMIN:events -->
       <div class="event-subscribe">
         <h3>Хотите быть в курсе всех выступлений?</h3>
         <p>Подпишитесь на обновления и первыми узнавайте о новых концертах</p>
