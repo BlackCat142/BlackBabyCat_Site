@@ -42,7 +42,7 @@ const CONFIG = {
     "youtube": "https://www.youtube.com/@TheWitcheryCat"
   },
   "hero": {
-    "avatar": "images/avatar2-jpg-mw1wscu6.jpg",
+    "avatar": "images/upload-9d35bc7e-2c3d-4633-b632-6b0a2e9f587b.jpg",
     "badge": "НОВЫЙ ТРЕК: \"Баламут 18.12.2026\"",
     "shareImage": "images/og-card.jpg",
     "badgeRelease": "balamut"
