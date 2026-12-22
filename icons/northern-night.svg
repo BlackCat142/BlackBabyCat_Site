@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 196" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#100d1c"/>
+      <stop offset=".35" stop-color="#21173c"/>
+      <stop offset=".65" stop-color="#673e9e"/>
+      <stop offset=".85" stop-color="#ed87b5"/>
+      <stop offset="1" stop-color="#a15694"/>
+    </linearGradient>
+    <radialGradient id="dusk">
+      <stop stop-color="#ffb89e"/>
+      <stop offset=".46" stop-color="#fa86be" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#f76ac1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fff4e2"/>
+      <stop offset=".44" stop-color="#ffe1df" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#ffbded" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x2="0" y2="1">
+      <stop stop-color="#fffce7"/>
+      <stop offset="1" stop-color="#ffc7c5"/>
+    </linearGradient>
+    <linearGradient id="veil" x2=".96" y2=".18">
+      <stop stop-color="#100d1c"/>
+      <stop offset=".28" stop-color="#100d1c" stop-opacity=".83"/>
+      <stop offset=".61" stop-color="#150f26" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lights" x2=".35" y2=".91">
+      <stop stop-color="#6a64ff" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#9565ff" stop-opacity=".05"/>
+      <stop offset=".82" stop-color="#9584ff" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#eebaff" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#100d1c" stop-opacity=".94"/>
+      <stop offset=".44" stop-color="#100d1c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#100d1c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#100d1c"/>
+    </linearGradient>
+    <path id="spark" d="M0 -6Q.4 -.35 4.2 0Q.4 .35 0 6Q-.4 .35 -4.2 0Q-.4 -.35 0 -6" fill="#fff4ff"/>
+    <path id="fir" d="M0 0-1-6-2-5-4-10-3-8-6-13-4-12-8-19-6-18-9-25-7-23-10-30-4-29-1-30V-35H1V-30L8-31 5-25 9-26 6-21 7-21 4-15 6-16 3-10 4-11 1-5Z" transform="scale(1 -1)"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h420v196H0z"/>
+  <ellipse cx="309" cy="151" rx="155" ry="90" fill="url(#dusk)"/>
+  <!-- Полосы сияния -->
+  <path d="M0 125L103 116C193 89 195 12 277 63S342 75 427 6V-20H0Z" fill="url(#lights)"/>
+  <path d="M0 128L134 114C211 85 210 33 275 68S364 71 424 24V-45H0Z" fill="url(#lights)" opacity=".7"/>
+  <path d="M154 108C207 80 217 41 270 67S348 89 432 15" stroke="#c6acff" stroke-opacity=".23" stroke-width="1.3"/>
+  <path d="M0 120L88 115C164 99 165 74 202 66S243 87 284 77S362 35 423 88V-62H0Z" fill="url(#lights)" opacity=".67"/>
+  <ellipse cx="309" cy="103" rx="72" ry="72" fill="url(#halo)"/>
+  <circle cx="309" cy="103" r="32" fill="url(#moon)"/>
+  <g fill="#fff" opacity=".56">
+    <path d="M204 100h85l-33 1zm47 11h101l-55 1zm87-19h50l-31 1zm-82 34h37l-10 1z"/>
+  </g>
+  <!-- Дальние хребты -->
+  <path fill="#935597" d="m0 100 129 10 20 8 15-3 32 9 26-12 9 3 14-4 27 12 8-1 21 9 35-16 12 2 24-10 10 4 22-7 16-15v108H0Z"/>
+  <path fill="#593771" d="m0 118 127-5 29 12 17 2 33 11 30-13 10 2 15-6 19 6 19 11 28-5 14-10 14 1 23-7 13 2 29-17v94H0Z"/>
+  <path fill="#352355" d="m0 95 72 39 49-1 31 9 19-9 8 2 10-2 18 9 23 3 28-6 46 9 32-15 18-1 35-8 31-14v86H0Z"/>
+  <path fill="#211735" d="m0 135 96 3 60-1 20 13 53 6 20-5 38 8 31-2 60-21 42-10v71H0Z"/>
+  <g fill="#211735">
+    <use href="#fir" transform="translate(190 123) scale(.95)"/>
+    <use href="#fir" transform="translate(200 133) scale(.7)"/>
+    <use href="#fir" transform="translate(214 141) scale(.48)"/>
+    <use href="#fir" transform="translate(246 137) scale(.5)"/>
+    <use href="#fir" transform="translate(253 131) scale(.72)"/>
+    <use href="#fir" transform="translate(266 145) scale(.4)"/>
+    <use href="#fir" transform="translate(393 101) scale(1)"/>
+    <use href="#fir" transform="translate(403 91) scale(1.3)"/>
+    <use href="#fir" transform="translate(417 79) scale(1.6)"/>
+  </g>
+  <path fill="url(#veil)" d="M0 0h420v196H0z"/>
+  <path fill="#100d1c" d="m0 145 73-2 44 14 25-3 41 7 29-2 19 7 24-2 22-6 11-7 13-1 7-4 14 2 7-2 17 4 16-4 14-3 17-6 27-1v60H0Z"/>
+  <g fill="#100d1c">
+    <use href="#fir" transform="translate(168 122) scale(1.3)"/>
+    <use href="#fir" transform="translate(181 132) scale(1.04)"/>
+    <use href="#fir" transform="translate(211 142) scale(.72)"/>
+    <use href="#fir" transform="translate(223 152) scale(.48)"/>
+    <use href="#fir" transform="translate(239 147) scale(.64)"/>
+    <use href="#fir" transform="translate(375 123) scale(.85)"/>
+    <use href="#fir" transform="translate(387 102) scale(1.25)"/>
+    <use href="#fir" transform="translate(406 76) scale(1.95)"/>
+    <use href="#fir" transform="translate(420 64) scale(2.6)"/>
+    <!-- Кот на скале -->
+    <path d="M303 149Q301 146 305 144L306 127Q303 119 308 112L308 108Q302 106 302 102L299 99 303 97 305 93 305 84Q310 87 312 91L317 92 323 85 322 98Q325 106 318 110Q321 113 322 117Q334 125 334 138Q334 146 329 150Z"/>
+    <path d="M326 145C343 148 361 138 355 129Q352 125 349 128" stroke="#100d1c" stroke-linecap="round" stroke-width="5"/>
+  </g>
+  <path d="M307 131 307 143Q309 142 309 135Z" fill="#f9a4c5"/>
+  <path d="M0 142h420v54H0z" fill="url(#haze)"/>
+  <path fill="url(#night)" d="M0 0h420v196H0z"/>
+  <g fill="#ffedfc">
+    <path stroke="#ffebff" stroke-linecap="round" stroke-width="1.5" d="M25 73h.1M48 68h.1M71 83h.1M91 70h.1M117 82h.1M138 61h.1M145 132h.1M175 71h.1M151 101h.1M176 114h.1M204 95h.1M230 80h.1M233 53h.1M255 101h.1M265 42h.1M242 26h.1M288 56h.1M343 67h.1M371 48h.1M395 75h.1M384 87h.1M356 109h.1M407 62h.1M194 46h.1M207 15h.1M312 27h.1"/>
+    <path stroke="#ffedff" stroke-linecap="round" opacity=".6" d="M15 112h.1M29 65h.1M143 79h.1M148 86h.1M155 112h.1M166 84h.1M173 76h.1M183 97h.1M196 61h.1M215 83h.1M220 69h.1M205 26h.1M225 33h.1M227 37h.1M227 16h.1M252 55h.1M263 15h.1M272 28h.1M273 71h.1M270 91h.1M291 38h.1M295 67h.1M307 53h.1M325 64h.1M343 91h.1M362 70h.1M380 90h.1M340 57h.1M412 81h.1"/>
+    <use href="#spark" transform="translate(155 78) scale(.82)"/>
+    <use href="#spark" transform="translate(201 67) scale(.48)"/>
+    <use href="#spark" transform="translate(243 89) scale(.85)"/>
+    <use href="#spark" transform="translate(275 50) scale(.74)"/>
+    <use href="#spark" transform="translate(345 78) scale(.53)"/>
+    <use href="#spark" transform="translate(372 93) scale(.96)"/>
+    <use href="#spark" transform="translate(225 55) scale(.68)"/>
+  </g>
+</svg>

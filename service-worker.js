@@ -8,7 +8,7 @@
 //
 // VERSION зависит от содержимого сборки — так посетители получают новую версию.
 
-const VERSION = '82d3a2726ff64ce60b2e';
+const VERSION = '63c09a1cf2db26e8d25b';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
@@ -16,7 +16,7 @@ const PRECACHE = [
   '/fonts/Witchery-Ink.woff2', '/fonts/Witchery-Fracture.woff2',
   '/style.css', '/style-moon-rec.css', '/icons.css', '/pages.css', '/404.html',
   '/config.js', '/script.js', '/metrika.js', '/chatbot.js', '/moon-astro.js', '/moon-calendar.js', '/recommendations-engine.js',
-  '/manifest.json', '/icons/logo.png', '/icons/favicon-32x32.png', '/icons/android-chrome-192x192.png'
+  '/manifest.json', '/icons/logo.png', '/icons/northern-night.svg', '/icons/favicon-32x32.png', '/icons/android-chrome-192x192.png'
 ];
 
 

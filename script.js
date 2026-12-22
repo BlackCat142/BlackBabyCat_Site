@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function() {
     let savedTheme = 'dark';
     try { if (localStorage.getItem('theme') === 'light') savedTheme = 'light'; } catch { /* приватный режим */ }
     document.body.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
     
     // Переключение темы
     const themeToggle = document.getElementById('themeToggle');
@@ -41,47 +40,288 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelector('.events-list').append(note);
     }
 
-    function initMenu(buttonId, panelId, mobile) {
-        const button = document.getElementById(buttonId);
-        const panel = document.getElementById(panelId);
-        if (!button || !panel) return;
-        button.setAttribute('aria-controls', panelId);
-        function toggle(open) {
-            button.setAttribute('aria-expanded', String(open));
-            panel.classList.toggle('active', open);
-            if (mobile) {
-                button.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-                const icon = button.querySelector('i');
-                icon?.classList.toggle('fa-bars', !open);
-                icon?.classList.toggle('fa-times', open);
-            } else button.classList.toggle('active', open);
+    // Обе версии навигации используют одни и те же разделы, иконки и обложку.
+    function initNavigation() {
+        const mobile = matchMedia('(max-width: 60rem)');
+        function onLayoutChange(fn) {
+            if (mobile.addEventListener) mobile.addEventListener('change', fn);
+            else mobile.addListener(fn);
         }
-        toggle(false);
-        if (!mobile) {
-            const parent = button.closest('.dropdown-menu-item');
-            parent?.addEventListener('pointerenter', e => {
-                if (e.pointerType === 'mouse') toggle(true);
-            });
-            parent?.addEventListener('pointerleave', () => {
-                if (!panel.contains(document.activeElement)) toggle(false);
-            });
-        }
-        button.addEventListener('click', e => {
-            if (!mobile && e.detail && button.matches(':hover') && matchMedia('(hover: hover)').matches) toggle(true);
-            else toggle(!panel.classList.contains('active'));
-        });
-        document.addEventListener('click', e => {
-            if (!button.contains(e.target) && (!panel.contains(e.target) || e.target.closest('a'))) toggle(false);
-        });
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && panel.classList.contains('active')) {
-                toggle(false);
-                button.focus();
+        const primary = [
+            ['Главная', '/#главная', 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z'],
+            ['Обо мне', '/#обо-мне', 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1'],
+            ['События', '/#события', 'M7 2v5M17 2v5M3 10h18M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3ZM8 14h1m4 0h2m-7 3h1'],
+            ['Контакты', '/#контакты', 'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM3 7l8 6q1 1 2 0l8-6']
+        ];
+        const music = [
+            ['Дискография', '/discography', 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM14.5 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM6 11a6 6 0 0 1 5-5m7 7a6 6 0 0 1-5 5'],
+            ['Тексты песен', '/textpesen', 'M5 5h8M5 10h5M5 15h2m11 2V4l4 2m-4 11a3.5 3 0 1 1-7 0 3.5 3 0 0 1 7 0Z'],
+            ['Портфолио', '/#портфолио', 'M3 10v4m4-8v12M12 3v18m5-14v10m4-8v6'],
+            ['Медиа', '/#медиа', 'M6 4h12q4 0 4 4v8q0 4-4 4H6q-4 0-4-4V8q0-4 4-4Zm4 4 6 4-6 4Z']
+        ];
+        const press = ['Пресса', '/#пресса', 'M6 6H2v12q0 3 3 3h13q3 0 3-3V3H6v15q0 3-2 3M10 7h7v4h-7Zm0 8h7m-7 3h4'];
+        const questions = ['Вопросы', '/#вопросы', 'M3 21l1.4-5A9.4 9.4 0 1 1 8 19.6ZM9 9a3 3 0 1 1 4 2.8q-1 .3-1 1.7m0 3h.01'];
+        const extras = [
+            ['Приложения', '/apps', 'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z'],
+            ['Лунный календарь', '/moon/', 'M20.5 14A9.2 9.2 0 1 1 10 3.5 8 8 0 0 0 20.5 14ZM17 3v5m-2.5-2.5h5m.5 4h1'],
+            ['Полярная ночь', '/polyarnaya-noch-norilsk', 'M2 16h20M6 16a6 6 0 0 1 12 0M12 4v2m-8 1 2 2m14-2-2 2M6 20h12'],
+            ['Северное сияние', '/severnoe-siyanie-norilsk', 'M2 14c4 0 4-10 9-10s5 10 11 5M2 18c5 0 6-10 9-10s4 10 11 5M4 21c5-2 5-9 7-9s5 10 11 5']
+        ];
+        // Строки SVG задаются только в этом файле. Данные релиза добавляются через DOM.
+        const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+        const normal = path => path.replace(/(?:\/index)?\.html$/, '').replace(/\/$/, '') || '/';
+        function currentLink() {
+            const page = normal(location.pathname);
+            if (page.startsWith('/releases/')) return '/discography';
+            if (page === '/moon' || page.startsWith('/moon/')) return '/moon/';
+            if (page.startsWith('/sun/')) return '/polyarnaya-noch-norilsk';
+            if (page.startsWith('/msa-')) return '/apps';
+            if (page !== '/') return page;
+            let active = '/#главная';
+            for (const section of document.querySelectorAll('body > section[id]')) {
+                if (section.getClientRects().length && section.getBoundingClientRect().top <= innerHeight * .33)
+                    active = section.id === 'приложение' ? '/apps' : '/#' + section.id;
             }
-        });
+            return active;
+        }
+
+        function markCurrent(links) {
+            const active = currentLink();
+            for (const a of links) {
+                const href = a.getAttribute('href');
+                const current = (href === '/' ? '/#главная' : href) === active;
+                if (current && !a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'location');
+                else if (!current && a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
+            }
+        }
+
+        function groupMarkup([heading, links]) {
+            return `${heading ? `<h3>${heading}</h3>` : ''}
+                <ul>${links.map(([title, url, path]) =>
+                    `<li><a href="${url}">${icon(path)}<span>${title}</span></a></li>`
+                ).join('')}</ul>`;
+        }
+
+        function featuredTrack(host) {
+            if (typeof CONFIG === 'undefined' || !CONFIG.hero?.badgeRelease) return;
+            const track = CONFIG.releases?.find(r => r.slug === CONFIG.hero.badgeRelease);
+            if (!track || !/^[a-z0-9-]+$/.test(track.slug) || !/^images\/[\w.-]+\.(?:jpe?g|png|webp)$/i.test(track.image)) return;
+            const link = document.createElement('a');
+            link.className = 'menu-track';
+            link.href = '/releases/' + track.slug;
+            link.innerHTML = `<img width="58" height="58" alt="">
+                <span><small></small><strong></strong></span>
+                <svg class="menu-wave" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M2 19v2m4-5v8m4-10v12m4-7v2m4-12v22m4-18v14m4-11v8m4-16v24m4-27v30m4-18v6m4-10v14m4-11v8m4-5v2m4-10v18m4-24v30m4-32v34m4-27v20m4-17v14m4-9v4m4-11v18m4-22v26m4-19v12m4-9v6m4-8v10m4-6v2"/>
+                </svg>
+                <span class="menu-track-arrow">${icon('M5 19 18 6M6 6h12v12')}</span>`;
+            link.querySelector('img').src = '/' + track.image;
+            link.querySelector('small').textContent = /^новый трек/i.test(CONFIG.hero.badge) ? 'Новый трек' : 'Релиз';
+            link.querySelector('strong').textContent = (track.shortTitle || track.title).trim();
+            host.append(link);
+        }
+
+        const themeIcons = icon('M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z') +
+            icon('M21 14A9.3 9.3 0 1 1 10 3a8.3 8.3 0 0 0 11 11Z');
+        if (themeToggle) themeToggle.innerHTML = themeIcons;
+
+        function initDrawer() {
+            const trigger = document.getElementById('mobileMenuToggle');
+            const original = document.getElementById('mobileMenu');
+            if (!trigger || !original) return;
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.setAttribute('aria-haspopup', 'dialog');
+            const dialog = document.createElement('dialog');
+            dialog.id = original.id;
+            dialog.className = 'mobile-menu menu-surface';
+            dialog.setAttribute('aria-labelledby', 'mobileMenuTitle');
+            document.body.append(dialog);
+            original.remove();
+            const nativeDialog = typeof dialog.showModal === 'function';
+            if (!nativeDialog) {
+                dialog.setAttribute('role', 'dialog');
+                dialog.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+            }
+
+            function render() {
+                const groups = [
+                    ['', primary],
+                    ['Музыка и медиа', music],
+                    ['Ещё на сайте', [press, questions, ...extras]]
+                ];
+                dialog.innerHTML = `
+                    <div class="menu-bar">
+                        <a class="logo" href="/" aria-label="TheWitcheryCat — главная">
+                            <img class="logo-icon" src="/icons/logo.png" alt="" width="40" height="40">
+                            <span class="logo-text">TheWitcheryCat</span>
+                        </a>
+                        <button class="menu-close" type="button" aria-label="Закрыть меню" autofocus>
+                            ${icon('M5 5l14 14M19 5 5 19')}
+                        </button>
+                    </div>
+                    <h2 id="mobileMenuTitle">Меню</h2>
+                    <nav class="menu-body" aria-label="Разделы сайта">
+                        ${groups.map(groupMarkup).join('')}
+                    </nav>`;
+                const exit = dialog.querySelector('.menu-close');
+                if (mobileThemeToggle) {
+                    mobileThemeToggle.setAttribute('aria-label', 'Переключить тему');
+                    mobileThemeToggle.innerHTML = themeIcons;
+                    exit.before(mobileThemeToggle);
+                }
+                featuredTrack(dialog.querySelector('.menu-body'));
+            }
+
+            function close() {
+                if (!dialog.hasAttribute('open')) return;
+                if (nativeDialog) dialog.close();
+                else {
+                    dialog.removeAttribute('open');
+                    trigger.focus();
+                }
+                trigger.setAttribute('aria-expanded', 'false');
+                document.documentElement.classList.remove('menu-open');
+            }
+            trigger.addEventListener('click', () => {
+                if (!mobile.matches || dialog.hasAttribute('open')) return;
+                if (!dialog.firstElementChild) render();
+                markCurrent(dialog.querySelectorAll('li a'));
+                trigger.setAttribute('aria-expanded', 'true');
+                document.documentElement.classList.add('menu-open');
+                if (nativeDialog) dialog.showModal();
+                else {
+                    dialog.setAttribute('open', '');
+                    dialog.querySelector('.menu-close').focus();
+                }
+                dialog.scrollTop = 0;
+            });
+            dialog.addEventListener('click', e => {
+                if (e.target.closest('a, .menu-close') ||
+                    (e.target === dialog && e.clientX < dialog.getBoundingClientRect().left)) close();
+            });
+            dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
+            dialog.addEventListener('scroll', () => {
+                dialog.classList.toggle('menu-scrolled', dialog.scrollTop > 8);
+            }, {passive:true});
+            onLayoutChange(close);
+            window.addEventListener('pagehide', close);
+        }
+
+        function initDesktopMenu() {
+            const nav = document.getElementById('mainNav');
+            const list = nav?.querySelector('ul');
+            const header = nav?.closest('.header');
+            if (!list || !header) return;
+
+            // У внутренних страниц есть быстрые ссылки, но нет выпадающего меню.
+            const item = list.querySelector('.dropdown-menu-item') || document.createElement('li');
+            item.className = 'dropdown-menu-item';
+            item.innerHTML = `<button type="button" class="dropdown-toggle" id="dropdownToggle"
+                    aria-controls="dropdownContent" aria-expanded="false">
+                    Меню <span class="menu-lines" aria-hidden="true"></span>
+                </button>
+                <div id="dropdownContent" class="dropdown-content menu-surface" hidden></div>`;
+            list.insertBefore(item, list.querySelector('.theme-toggle-li'));
+            const button = item.querySelector('button');
+            const panel = item.querySelector('#dropdownContent');
+            const shortcuts = list.querySelectorAll(':scope > li > a');
+            let delay, pinned = false;
+            function renderPanel() {
+                const sections = [
+                    ['Основное', [...primary, questions]],
+                    ['Музыка и медиа', [...music, press]],
+                    ['Ещё на сайте', extras]
+                ];
+                panel.innerHTML = `
+                    <div class="menu-feature">
+                        <h2>Меню</h2>
+                    </div>
+                    <div class="menu-body">
+                        ${sections.map(group => `<div class="menu-group">${groupMarkup(group)}</div>`).join('')}
+                    </div>`;
+                featuredTrack(panel.querySelector('.menu-feature'));
+            }
+            function open(pin) {
+                clearTimeout(delay);
+                if (mobile.matches) return;
+                pinned = pin;
+                button.classList.toggle('is-pinned', pinned);
+                if (!panel.hidden) return;
+                if (!panel.firstElementChild) renderPanel();
+                markCurrent(panel.querySelectorAll('.menu-group a'));
+                header.classList.add('menu-expanded');
+                button.setAttribute('aria-expanded', 'true');
+                panel.hidden = false;
+                panel.scrollTop = 0;
+            }
+            function close() {
+                clearTimeout(delay);
+                if (panel.hidden) return;
+                pinned = false;
+                button.classList.remove('is-pinned');
+                panel.hidden = true;
+                header.classList.remove('menu-expanded');
+                button.setAttribute('aria-expanded', 'false');
+            }
+            // Движение мышью между кнопкой и панелью не должно закрывать меню.
+            item.addEventListener('pointerenter', e => {
+                clearTimeout(delay);
+                if (panel.hidden && e.pointerType === 'mouse' && matchMedia('(hover: hover)').matches)
+                    delay = setTimeout(() => open(false), 160);
+            });
+            item.addEventListener('pointerleave', () => {
+                clearTimeout(delay);
+                if (!pinned && !panel.contains(document.activeElement))
+                    delay = setTimeout(close, 230);
+            });
+            button.addEventListener('click', () => {
+                if (panel.hidden || !pinned) open(true);
+                else close();
+            });
+            button.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowDown') return;
+                e.preventDefault();
+                open(true);
+                panel.querySelector('.menu-group a')?.focus();
+            });
+            document.addEventListener('click', e => {
+                if (pinned && themeToggle?.contains(e.target)) return;
+                if (!item.contains(e.target) || e.target.closest('a')) close();
+            });
+            document.addEventListener('focusin', e => {
+                if (!item.contains(e.target) && e.target !== themeToggle) close();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && !panel.hidden) {
+                    close();
+                    button.focus({preventScroll:true});
+                }
+            });
+            onLayoutChange(close);
+            window.addEventListener('pagehide', close);
+
+            // На главной выделяем раздел, который сейчас виден при прокрутке.
+            let scheduled = false;
+            function syncShortcuts() {
+                if (scheduled || mobile.matches) return;
+                scheduled = true;
+                requestAnimationFrame(() => {
+                    scheduled = false;
+                    markCurrent(shortcuts);
+                });
+            }
+            if (normal(location.pathname) === '/') {
+                window.addEventListener('scroll', syncShortcuts, {passive:true});
+                window.addEventListener('resize', syncShortcuts);
+            }
+            onLayoutChange(syncShortcuts);
+            window.addEventListener('pageshow', syncShortcuts);
+            syncShortcuts();
+        }
+        initDesktopMenu();
+        initDrawer();
     }
-    initMenu('mobileMenuToggle', 'mobileMenu', true);
-    initMenu('dropdownToggle', 'dropdownContent', false);
+    initNavigation();
 
     // Вкладки "Медиа"
     const tabButtons = document.querySelectorAll('.tab-btn');
@@ -261,7 +501,6 @@ function toggleTheme() {
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     document.body.setAttribute('data-theme', newTheme);
     try { localStorage.setItem('theme', newTheme); } catch { /* тема действует до перезагрузки */ }
-    updateThemeIcon(newTheme);
     updateMetaThemeColor(newTheme);
     
     // Добавляем анимацию переключения
@@ -269,20 +508,6 @@ function toggleTheme() {
     setTimeout(() => {
         document.body.classList.remove('theme-transition');
     }, 300);
-}
-
-// Обновление иконки темы
-function updateThemeIcon(theme) {
-    const themeIcons = document.querySelectorAll('#themeIcon, #mobileThemeIcon');
-    themeIcons.forEach(icon => {
-        if (theme === 'light') {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        } else {
-            icon.classList.remove('fa-sun');
-            icon.classList.add('fa-moon');
-        }
-    });
 }
 
 // Обновление мета-тега для цвета темы в браузере
