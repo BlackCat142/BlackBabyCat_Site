@@ -109,7 +109,7 @@ const CONFIG = {
       "feat": "",
       "year": "2026",
       "description": "Мрачный индустриальный хип-хоп о выгорании, северной вьюге и внутреннем преодолении. Трек-манифест человека, который находит силы забрать контроль над собственной судьбой. ",
-      "link": "https://band.link/tldtn",
+      "link": "https://band.link/Z6r8G",
       "image": "images/thewitcherycat-mw1x6g31.jpg",
       "duration": "2:46",
       "slug": "norilsk",
