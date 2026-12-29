@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
             ['Портфолио', '/#портфолио', 'M3 10v4m4-8v12M12 3v18m5-14v10m4-8v6'],
             ['Медиа', '/#медиа', 'M6 4h12q4 0 4 4v8q0 4-4 4H6q-4 0-4-4V8q0-4 4-4Zm4 4 6 4-6 4Z']
         ];
-        const press = ['Пресса', '/#пресса', 'M6 6H2v12q0 3 3 3h13q3 0 3-3V3H6v15q0 3-2 3M10 7h7v4h-7Zm0 8h7m-7 3h4'];
+        const press = ['Пресса', '/press/', 'M6 6H2v12q0 3 3 3h13q3 0 3-3V3H6v15q0 3-2 3M10 7h7v4h-7Zm0 8h7m-7 3h4'];
         const questions = ['Вопросы', '/#вопросы', 'M3 21l1.4-5A9.4 9.4 0 1 1 8 19.6ZM9 9a3 3 0 1 1 4 2.8q-1 .3-1 1.7m0 3h.01'];
         const extras = [
             ['Приложения', '/apps', 'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z'],
@@ -199,6 +199,8 @@ document.addEventListener('DOMContentLoaded', function() {
         function currentLink() {
             const page = normal(location.pathname);
             if (page.startsWith('/releases/')) return '/discography';
+            if (page === '/press' || page.startsWith('/press/')) return '/press/';
+            if (page === '/artist-norilsk') return '/#обо-мне';
             if (page === '/moon' || page.startsWith('/moon/')) return '/moon/';
             if (page.startsWith('/sun/')) return '/polyarnaya-noch-norilsk';
             if (page.startsWith('/msa-')) return '/apps';
@@ -208,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (section.getClientRects().length && section.getBoundingClientRect().top <= innerHeight * .33)
                     active = section.id === 'приложение' ? '/apps' : '/#' + section.id;
             }
-            return active;
+            return active === '/#пресса' ? '/press/' : active;
         }
 
         function markCurrent(links) {
