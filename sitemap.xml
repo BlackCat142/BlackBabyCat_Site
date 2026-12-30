@@ -247,6 +247,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thewitcherycat.ru/press/p-ee5bdbd77afb47499e256a942a5c68ca</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/images/upload-cc0219bb-2ed5-4af9-8142-98304ea5178c.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/images/upload-9086bb0d-14f4-4159-abfe-8cacab137905.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/images/upload-da9d204f-e6c4-4f43-8237-3aded92e0510.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://thewitcherycat.ru/press/p-5483110</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
