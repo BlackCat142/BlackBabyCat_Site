@@ -8,7 +8,7 @@
 //
 // VERSION зависит от содержимого сборки — так посетители получают новую версию.
 
-const VERSION = '9c1e65a7e9e11e9c35f4';
+const VERSION = '15c86e05d61b102299d4';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
