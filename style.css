@@ -1844,3 +1844,122 @@ body .offline #retryPage { background: var(--action); color: var(--action-ink); 
 .privacy-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
 .video-notice { margin:0 0 1rem; line-height:1.5; color:var(--text-light); }
 #loadAurora { margin-top:1rem; }
+
+/* Сезонные акценты. Иллюстрации находятся в панораме, под навигацией. */
+body[data-holiday="winter"] {
+  --art: url("icons/holiday-winter.svg"); --ice: #94edff; --spark: #ffe2a3;
+  --shade: #104368; --deep: #075d7a; --hue: -57deg;
+}
+body[data-holiday="love"] {
+  --art: url("icons/holiday-love.svg"); --ice: #ffadcf; --spark: #ffdab0;
+  --shade: #72244a; --deep: #a01d58; --hue: 33deg;
+}
+body[data-holiday="spring"] {
+  --art: url("icons/holiday-spring.svg"); --ice: #9cf2d6; --spark: #ffc3da;
+  --shade: #265456; --deep: #116557; --hue: 14deg;
+}
+body[data-holiday="space"] {
+  --art: url("icons/holiday-space.svg"); --ice: #b0c5ff; --spark: #a5fcff;
+  --shade: #34419a; --deep: #4048a8; --hue: -28deg;
+}
+body[data-holiday="music"] {
+  --art: url("icons/holiday-music.svg"); --ice: #77f6d1; --spark: #f7bcff;
+  --shade: #13515f; --deep: #06616c; --hue: -72deg;
+}
+body[data-holiday="halloween"] {
+  --art: url("icons/holiday-halloween.svg"); --ice: #ffc075; --spark: #e3afff;
+  --shade: #73371d; --deep: #933e15; --hue: 48deg;
+}
+body[data-holiday] {
+  --purple: var(--ice); --purple-light: var(--ice); --pink: var(--spark);
+  --action: var(--ice); --action-ink: #161326;
+  --border: color-mix(in srgb, var(--purple) 20%, transparent);
+  --accent-border: color-mix(in srgb, var(--purple) 37%, transparent);
+  --accent-bg: color-mix(in srgb, var(--purple) 10%, transparent);
+  --panel: linear-gradient(116deg, var(--accent-bg), transparent 80%), var(--card-bg);
+  --gradient-primary: linear-gradient(110deg, var(--purple), var(--pink));
+}
+body[data-holiday][data-theme="light"] {
+  --purple: var(--deep); --purple-light: var(--deep); --pink: #883465;
+  --action: var(--deep); --action-ink: white;
+}
+body[data-holiday] .header {
+  --header-accent: var(--purple);
+  --header-stroke: var(--accent-border);
+  --header-action: var(--accent-bg);
+  --header-hover: color-mix(in srgb, var(--purple) 17%, transparent);
+  border-color: var(--accent-border);
+  background: linear-gradient(108deg, var(--accent-bg), transparent 67%), var(--bg);
+}
+body[data-holiday] .header .logo-text { background-image: var(--gradient-primary); }
+body[data-holiday] .mobile-menu-toggle {
+  color: var(--purple); border-color: var(--accent-border); background: var(--accent-bg);
+}
+body[data-holiday] .menu-surface {
+  --menu-line: var(--border); --menu-accent: var(--purple); --menu-current: var(--accent-bg);
+}
+body[data-holiday] .menu-bar .logo-text {
+  background-image: linear-gradient(110deg,var(--ice),var(--spark));
+}
+body[data-holiday] :is(.menu-feature h2,#mobileMenuTitle) { position: relative; }
+body[data-holiday] :is(.menu-feature h2,#mobileMenuTitle)::after {
+  content: ""; position: absolute; pointer-events: none;
+  inset: 0 0 auto auto; width: 76%; height: 100%;
+  background: var(--art) top right / contain no-repeat;
+}
+body[data-holiday] #mobileMenuTitle::after {
+  top: -13px; width: 62%; height: calc(37% + 13px);
+  background-position: top center;
+}
+body[data-holiday] .menu-track-arrow { color: #21172d; background: var(--ice); }
+body[data-holiday] .hero::before { filter: hue-rotate(var(--hue)); }
+body[data-holiday] .hero-avatar { border-color: var(--ice); }
+body[data-holiday] .hero-location, body[data-holiday] .feature-track small { color: var(--spark); }
+body[data-holiday] .hero-location::before { background: var(--spark); }
+body[data-holiday] .hero-title { text-shadow: 0 3px 26px var(--shade); }
+body[data-holiday] :is(.hero-badge,.menu-track) {
+  background: radial-gradient(ellipse at 99% 145%,var(--shade),transparent 68%),
+              linear-gradient(113deg,#201c37,var(--shade) 150%);
+  border-color: color-mix(in srgb, var(--ice) 42%, transparent);
+}
+body[data-holiday] :is(.feature-wave,.menu-track .menu-wave) { color: var(--ice); }
+body[data-holiday] .hero-badge .feature-play { background: var(--ice); color:#18122b; }
+body[data-holiday] .hero-badge .feature-play:hover { background: var(--spark); }
+.holiday-scene {
+  position: absolute; inset: 76px max(0px,50% - 634px) 104px auto;
+  width: min(53%, 660px); pointer-events: none; user-select: none;
+  container-type: size; overflow: hidden; background: var(--art) top center / contain no-repeat;
+}
+@media (max-width: 700px) {
+  .holiday-scene { inset: 76px 0 auto; height: clamp(190px,49vw,260px); width: 100%; }
+}
+.holiday-scene i { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-scene i {
+    display: block; position: absolute; top: 0; width: 4px; height: 4px; opacity: 0;
+    border-radius: 50%; background: #fff; box-shadow: 0 0 7px var(--ice);
+    animation: holiday-drift linear infinite;
+  }
+  .holiday-scene i:nth-child(3n) { width: 2px; height: 2px; }
+  .holiday-scene i:nth-child(5n) { animation-direction: alternate; width: 5px; height: 5px; }
+  [data-holiday="winter"] .holiday-scene i { animation-direction: normal; }
+  [data-holiday="spring"] .holiday-scene i { background: #ffcee1; width: 10px; height: 6px; border-radius: 8px 1px; }
+  [data-holiday="love"] .holiday-scene i { background: #ffaccb; animation-direction: reverse; }
+  [data-holiday="halloween"] .holiday-scene i { background: #ffbe65; animation-direction: reverse; }
+  [data-holiday="space"] .holiday-scene i, [data-holiday="music"] .holiday-scene i {
+    animation-name: holiday-star; top: 76%; background: var(--spark);
+  }
+  .holiday-scene i:nth-child(2n) { --elevation: -90px; }
+  .holiday-scene i:nth-child(3n) { --elevation: -44px; }
+  @media (max-width:700px) { .holiday-scene i:nth-child(n+15) { display: none; } }
+}
+@keyframes holiday-drift {
+  0% { transform: translate(-10px,-10px) rotate(0deg); opacity: 0; }
+  18%,65% { opacity: .8; }
+  52% { transform: translate(12px,52cqh) rotate(160deg); }
+  100% { transform: translate(-5px,100cqh) rotate(275deg); opacity: 0; }
+}
+@keyframes holiday-star {
+  0%,100% { opacity: 0; transform: translateY(var(--elevation,0)) scale(.4); }
+  55% { opacity: .94; transform: translateY(var(--elevation,0)) scale(1.35); }
+}

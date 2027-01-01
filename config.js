@@ -693,7 +693,44 @@ const CONFIG = {
       "q": "Как связаться с TheWitcheryCat?",
       "a": "По почте Cat@TheWitcheryCat.ru или в сообществе ВКонтакте vk.com/TheWitcheryCat - по сотрудничеству, выступлениям и фитам."
     }
-  ]
+  ],
+  "decorations": {
+    "mode": "auto",
+    "theme": "winter",
+    "motion": true,
+    "calendar": {
+      "winter": {
+        "enabled": true,
+        "start": "12-15",
+        "end": "01-10"
+      },
+      "love": {
+        "enabled": true,
+        "start": "02-13",
+        "end": "02-14"
+      },
+      "spring": {
+        "enabled": true,
+        "start": "03-07",
+        "end": "03-09"
+      },
+      "space": {
+        "enabled": true,
+        "start": "04-12",
+        "end": "04-12"
+      },
+      "music": {
+        "enabled": true,
+        "start": "10-01",
+        "end": "10-01"
+      },
+      "halloween": {
+        "enabled": true,
+        "start": "10-25",
+        "end": "10-31"
+      }
+    }
+  }
 };
 
 // Экспорт для Node.js (используется админкой)

@@ -31,6 +31,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const norilskTime = () => Date.now() + 7 * 3600000;
     const dateKey = time => new Date(time).toISOString().slice(0, 10);
     const today = dateKey(norilskTime());
+    if (typeof CONFIG !== 'undefined' && CONFIG.decorations) {
+        initHolidays(CONFIG.decorations, norilskTime);
+    }
     document.querySelectorAll('[data-sun-date]').forEach(row => {
         row.classList.toggle('today', row.dataset.sunDate === today);
     });
@@ -622,6 +625,66 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 });
+
+// Номер месяца и дня берём из местного времени Норильска. Интервал
+// с концом до начала захватывает и декабрь, и январь следующего года.
+function holidayOnDate(settings, day) {
+    if (settings.mode === 'manual') return settings.theme;
+    if (settings.mode !== 'auto') return '';
+    return Object.keys(settings.calendar).find(key => {
+        const {enabled, start, end} = settings.calendar[key];
+        return enabled && (start <= end ? day >= start && day <= end : day >= start || day <= end);
+    }) || '';
+}
+
+function initHolidays(settings, clock) {
+    // Локальный предпросмотр не меняет опубликованный сайт и не запоминает выбор.
+    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+        const params = new URLSearchParams(location.search);
+        const theme = params.get('holiday');
+        if (theme === 'off' || Object.hasOwn(settings.calendar, theme)) {
+            settings = {...settings, theme, mode: theme === 'off' ? 'off' : 'manual', motion: params.get('motion') !== '0'};
+        }
+    }
+    const body = document.body;
+    const hero = document.querySelector('.hero');
+    let timer, scene;
+    function refresh() {
+        clearTimeout(timer);
+        const now = clock();
+        const key = holidayOnDate(settings, new Date(now).toISOString().slice(5,10));
+        if (settings.mode === 'auto') timer = setTimeout(refresh, 86400000 - now % 86400000);
+        if ((body.dataset.holiday || '') === key) return;
+        if (scene) scene.remove();
+        if (!key) {
+            delete body.dataset.holiday;
+            return;
+        }
+        body.dataset.holiday = key;
+        if (!hero) return;
+        scene = document.createElement('div');
+        scene.className = 'holiday-scene';
+        scene.setAttribute('aria-hidden','true');
+        if (settings.motion) {
+            // Один слой внутри панорамы. Не перекрывает кнопки и текст при прокрутке.
+            for (let i=0; i<24; i++) {
+                const particle = document.createElement('i');
+                particle.style.left = (3 + i * 37 % 94) + '%';
+                particle.style.animationDuration = (7 + i % 7) + 's';
+                particle.style.animationDelay = -(i * 2.73) + 's';
+                scene.append(particle);
+            }
+        }
+        hero.prepend(scene);
+    }
+    refresh();
+    if (settings.mode === 'auto') {
+        window.addEventListener('pageshow',refresh);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) refresh();
+        });
+    }
+}
 
 // Функция переключения темы
 function toggleTheme() {

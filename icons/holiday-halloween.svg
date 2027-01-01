@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" fill="none">
+  <title>Летучие мыши и фонарь на Хэллоуин</title>
+  <defs>
+    <linearGradient id="silk" x1="0" x2=".8" y2="1"><stop stop-color="#fff1ba"/><stop offset=".45" stop-color="#ffb452"/><stop offset="1" stop-color="#f3661c"/></linearGradient>
+    <radialGradient id="glass" cx=".32" cy=".25" r=".8"><stop stop-color="#fff1ba"/><stop offset=".2" stop-color="#ffb452"/><stop offset=".62" stop-color="#f3661c"/><stop offset="1" stop-color="#832248"/></radialGradient>
+    <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fffde0"/><stop offset=".44" stop-color="#ffdf97"/><stop offset=".78" stop-color="#e49548"/><stop offset="1" stop-color="#ffedbe"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#ffb452" stop-opacity=".85"/><stop offset=".4" stop-color="#ffb452" stop-opacity=".29"/><stop offset="1" stop-color="#f3661c" stop-opacity="0"/></radialGradient>
+    <g id="flare"><circle r="26" fill="url(#aura)"/><path d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#fff1ba"/></g>
+    <path id="bat" d="M0-2l-4-6-1 6c-7-7-20-11-31-6 8 1 10 6 11 12q8-4 12 4 8-3 13 8 5-11 13-8 4-8 12-4 1-10 11-12C25-13 12-9 5-2L4-8Z" fill="#170f29" stroke="#ef9c55" stroke-width=".9"/>
+    <g id="pumpkin">
+      <path d="M-9-29q8-7 7-19l12-3q-5 10 1 19" fill="#6b7b4f" stroke="#d9ac53" stroke-width="2"/>
+      <ellipse cx="-21" rx="22" ry="30.65" fill="url(#glass)" stroke="#ba4b28"/>
+      <ellipse cx="-12" rx="22" ry="33.8" fill="url(#glass)" stroke="#ba4b28"/>
+      <ellipse cx="0" rx="22" ry="38" fill="url(#glass)" stroke="#ba4b28"/>
+      <ellipse cx="12" rx="22" ry="33.8" fill="url(#glass)" stroke="#ba4b28"/>
+      <ellipse cx="21" rx="22" ry="30.65" fill="url(#glass)" stroke="#ba4b28"/>
+      <path d="M-30-5-17-20-7-4Z M30-5 17-20 7-4Z M-5 4 0-4 5 4Z M-31 6Q-23 12-14 13l1 6 6 1 1-6 15 0 1 4 5-1 1-5Q25 10 31 5Q23 26 4 27L3 21H-4L-5 27Q-24 24-31 6" fill="#351431" stroke="#ffcd63" stroke-width="1.4" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <g stroke="#d4adf8" stroke-width="1.3" opacity=".72">
+      <path d="M580-4 401 41M580-4 468 88M580-4 527 114M580-4 590 96M580-4 522 0M437 32q38 1 37 51 19-8 49 21 26-33 66-20M472 23q28 4 29 38 17-9 42 19 12-27 44-23M515 12q18 3 17 24 10-4 24 13 9-20 28-14"/>
+    </g>
+    <circle cx="180" cy="72" r="100" fill="url(#aura)" opacity=".58"/>
+    <path d="M198 23A47 47 0 1 0 221 91 42 42 0 0 1 198 23Z" fill="url(#gold)"/>
+    <use href="#bat" transform="translate(80 96) rotate(22) scale(.66)"/>
+    <use href="#bat" transform="translate(211 54) rotate(-15) scale(.72)"/>
+    <use href="#bat" transform="translate(296 93) rotate(-12) scale(1.25)"/>
+    <use href="#bat" transform="translate(365 40) rotate(14) scale(.77)"/>
+    <path d="M473 1v71" stroke="#e9b479" stroke-dasharray="3 2"/>
+    <use href="#pumpkin" transform="translate(473 116) rotate(11) scale(.99)"/>
+    <path d="M555 38v71m-17 6q3-8 14 0m-16 6q6-6 16-2m-14 9q2-8 14-6m20-7q-3-8-14 0m16 6q-6-6-16-2m14 9q-2-8-14-6" stroke="#d4adf8" stroke-width="1.5"/><ellipse cx="555" cy="117" rx="7" ry="10" fill="#22152d" stroke="#d4adf8"/><path d="M552 120h2m2 0h2" stroke="#ffc147" stroke-width="2"/>
+  <use href="#flare" transform="translate(43 58) scale(0.6)"/>
+  <use href="#flare" transform="translate(116 55) scale(0.8)"/>
+  <use href="#flare" transform="translate(252 129) scale(0.5)"/>
+  <use href="#flare" transform="translate(348 120) scale(0.8)"/>
+  <use href="#flare" transform="translate(404 81) scale(0.6)"/>
+  <use href="#flare" transform="translate(218 142) scale(0.4)"/>
+  <use href="#flare" transform="translate(278 25) scale(0.7)"/>
+  <use href="#flare" transform="translate(513 137) scale(0.4)"/>
+</svg>

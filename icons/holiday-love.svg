@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" fill="none">
+  <title>Созвездие сердец</title>
+  <defs>
+    <linearGradient id="silk" x1="0" x2=".8" y2="1"><stop stop-color="#fff3dc"/><stop offset=".45" stop-color="#ffabc2"/><stop offset="1" stop-color="#ef508f"/></linearGradient>
+    <radialGradient id="glass" cx=".32" cy=".25" r=".8"><stop stop-color="#fff3dc"/><stop offset=".2" stop-color="#ffabc2"/><stop offset=".62" stop-color="#ef508f"/><stop offset="1" stop-color="#961650"/></radialGradient>
+    <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fffde0"/><stop offset=".44" stop-color="#ffdf97"/><stop offset=".78" stop-color="#e49548"/><stop offset="1" stop-color="#ffedbe"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#ffabc2" stop-opacity=".85"/><stop offset=".4" stop-color="#ffabc2" stop-opacity=".29"/><stop offset="1" stop-color="#ef508f" stop-opacity="0"/></radialGradient>
+    <g id="flare"><circle r="26" fill="url(#aura)"/><path d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#fff3dc"/></g>
+    <g id="heart">
+      <path d="M0 37C-5 31-44 8-40-15Q-37-38-14-30Q-6-27 0-18 9-36 25-31C60-19 28 16 0 37Z" fill="url(#glass)" stroke="#ffcfdb" stroke-width="1.6"/>
+      <path d="M-32-12Q-29-26-17-24" stroke="#fff9ef" opacity=".92" stroke-linecap="round" stroke-width="4"/>
+      <path d="M6 23Q28 6 33-8" stroke="#ffacd8" fill="none" stroke-width="1.7"/>
+    </g>
+  </defs>
+  <path d="M50 70Q156 150 260 63T550 47" stroke="#ffdabb" stroke-dasharray="2 7" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M161 39C239 1 329 158 446 102S529 4 594 28" stroke="#ff8eaf" opacity=".62" stroke-width="1.4"/>
+    <use href="#heart" transform="translate(116 88) rotate(-18) scale(.59)"/>
+    <use href="#heart" transform="translate(217 79) rotate(14) scale(.35)"/>
+    <circle cx="351" cy="91" r="96" fill="url(#aura)" opacity=".48"/>
+    <use href="#heart" transform="translate(377 83) rotate(16) scale(1.06)"/>
+    <use href="#heart" transform="translate(315 100) rotate(-16) scale(1.1)"/>
+    <path d="M235 144 453 47M235 144l-17-3 13-6 17 3m-13 6-9 16 14-6 8-16M453 47l-21 1 6 14Z" stroke="url(#gold)" stroke-width="3" fill="#ffde93" stroke-linejoin="round"/>
+    <use href="#heart" transform="translate(511 60) rotate(19) scale(.51)"/>
+    <use href="#heart" transform="translate(472 134) rotate(-10) scale(.27)"/>
+  <use href="#flare" transform="translate(62 113) scale(0.6)"/>
+  <use href="#flare" transform="translate(156 43) scale(0.9)"/>
+  <use href="#flare" transform="translate(203 124) scale(0.6)"/>
+  <use href="#flare" transform="translate(271 32) scale(0.6)"/>
+  <use href="#flare" transform="translate(339 38) scale(1)"/>
+  <use href="#flare" transform="translate(431 119) scale(0.9)"/>
+  <use href="#flare" transform="translate(547 90) scale(0.8)"/>
+  <use href="#flare" transform="translate(292 78) scale(0.9)"/>
+  <use href="#flare" transform="translate(397 134) scale(0.4)"/>
+  <use href="#flare" transform="translate(178 92) scale(0.6)"/>
+</svg>

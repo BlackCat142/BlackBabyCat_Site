@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" fill="none">
+  <title>Цветущие ветви к 8 Марта</title>
+  <defs>
+    <linearGradient id="silk" x1="0" x2=".8" y2="1"><stop stop-color="#fffacf"/><stop offset=".45" stop-color="#ffc6df"/><stop offset="1" stop-color="#ed669d"/></linearGradient>
+    <radialGradient id="glass" cx=".32" cy=".25" r=".8"><stop stop-color="#fffacf"/><stop offset=".2" stop-color="#ffc6df"/><stop offset=".62" stop-color="#ed669d"/><stop offset="1" stop-color="#a42f80"/></radialGradient>
+    <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fffde0"/><stop offset=".44" stop-color="#ffdf97"/><stop offset=".78" stop-color="#e49548"/><stop offset="1" stop-color="#ffedbe"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#ffc6df" stop-opacity=".85"/><stop offset=".4" stop-color="#ffc6df" stop-opacity=".29"/><stop offset="1" stop-color="#ed669d" stop-opacity="0"/></radialGradient>
+    <g id="flare"><circle r="26" fill="url(#aura)"/><path d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#fffacf"/></g>
+    <path id="petal" d="M0 1Q-24-14-11-29Q-6-34-1-29Q8-37 12-25Q17-11 0 1" fill="url(#silk)" stroke="#ffdbdf" stroke-width=".7"/>
+    <g id="blossom"><use href="#petal" transform="rotate(0)"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><path d="M0 0v-15m0 15 12-10M0 0l13 6M0 0l-5 14M0 0-14 2" stroke="#fff9ce" stroke-width="1.5" stroke-linecap="round"/><circle r="5" fill="#ffda73" stroke="#fff4e3" stroke-width="1.5"/></g>
+    <path id="leaf" d="M0 0Q-5-27 35-28Q25 3 0 0" fill="#77d6ba" stroke="#bef2b2"/>
+  </defs>
+  <path d="M580-7C473 61 423 61 363 81S255 73 197 101Q125 128 64 103M396 71Q339 23 278 23M300 87Q245 25 181 74M542 15Q520 141 397 93M191 104 157 70" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+    <g opacity=".92"><use href="#leaf" transform="translate(213 93) scale(-.6 .65)"/><use href="#leaf" transform="translate(145 114) rotate(72) scale(.62)"/><use href="#leaf" transform="translate(349 71) rotate(200)"/><use href="#leaf" transform="translate(400 61) rotate(-24) scale(.8)"/><use href="#leaf" transform="translate(516 41) rotate(180)"/><use href="#leaf" transform="translate(489 91) rotate(121) scale(.8)"/><use href="#leaf" transform="translate(301 28) rotate(200) scale(.62)"/></g>
+    <use href="#blossom" transform="translate(113 114) rotate(41) scale(0.57)"/>
+  <use href="#blossom" transform="translate(193 72) rotate(49) scale(0.43)"/>
+  <use href="#blossom" transform="translate(279 104) rotate(63) scale(0.82)"/>
+  <use href="#blossom" transform="translate(332 39) rotate(44) scale(0.7)"/>
+  <use href="#blossom" transform="translate(385 90) rotate(25) scale(1.14)"/>
+  <use href="#blossom" transform="translate(440 67) rotate(8) scale(0.65)"/>
+  <use href="#blossom" transform="translate(490 107) rotate(58) scale(0.83)"/>
+  <use href="#blossom" transform="translate(544 39) rotate(40) scale(1.1)"/>
+  <use href="#blossom" transform="translate(238 43) rotate(22) scale(0.39)"/>
+  <use href="#blossom" transform="translate(359 128) rotate(71) scale(0.38)"/>
+    <use href="#petal" transform="translate(196 127) scale(.5) rotate(-121)"/><use href="#petal" transform="translate(427 143) scale(.42) rotate(152)"/><use href="#petal" transform="translate(557 116) scale(.37) rotate(130)"/>
+  <use href="#flare" transform="translate(62 64) scale(0.7)"/>
+  <use href="#flare" transform="translate(153 51) scale(0.6)"/>
+  <use href="#flare" transform="translate(245 120) scale(0.8)"/>
+  <use href="#flare" transform="translate(291 53) scale(0.5)"/>
+  <use href="#flare" transform="translate(326 145) scale(0.8)"/>
+  <use href="#flare" transform="translate(434 107) scale(0.6)"/>
+  <use href="#flare" transform="translate(488 45) scale(0.9)"/>
+  <use href="#flare" transform="translate(540 135) scale(0.8)"/>
+  <use href="#flare" transform="translate(388 85) scale(0.4)"/>
+</svg>

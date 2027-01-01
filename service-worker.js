@@ -8,10 +8,12 @@
 //
 // VERSION зависит от содержимого сборки — так посетители получают новую версию.
 
-const VERSION = '15c86e05d61b102299d4';
+const VERSION = '6c3d7bffd2ee7c72a895';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
+  '/icons/holiday-winter.svg', '/icons/holiday-love.svg', '/icons/holiday-spring.svg',
+  '/icons/holiday-space.svg', '/icons/holiday-music.svg', '/icons/holiday-halloween.svg',
   '/press/', '/press.css', '/press.js', '/artist-norilsk',
   '/', '/index.html', '/moon.html', '/moon/', '/textpesen.html', '/privacy-policy.html', '/offline.html',
   '/fonts/Witchery-Ink.woff2', '/fonts/Witchery-Fracture.woff2',
