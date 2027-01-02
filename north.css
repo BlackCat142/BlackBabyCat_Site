@@ -11,26 +11,6 @@ body[data-sky=day] .hero::before {filter:hue-rotate(-56deg) saturate(1.35) brigh
 body[data-sky=dusk] .hero::before {filter:hue-rotate(39deg) saturate(1.22)}
 body[data-sky=day] .north-lights {background:radial-gradient(ellipse at 77% 16%,#7acfff9c,transparent 53%)}
 body[data-sky=dusk] .north-lights {background:radial-gradient(ellipse at 78% 40%,#f79c575c,transparent 48%)}
-.north-cat {display:grid;place-items:center;color:inherit;width:58px;height:50px;position:relative;isolation:isolate;flex:none;border-radius:50%}
-.north-cat svg {display:block;width:100%;overflow:visible;transition:transform .25s}
-.nc-tail {transform-origin:38px 50px}
-.nc-eyes {transform-origin:31px 23px}
-.north-cat:is(:hover,:focus-visible) svg {transform:translateY(-4px) rotate(6deg)}
-.north-cat:after {content:attr(title);position:absolute;pointer-events:none;white-space:nowrap;background:#241834;color:#fff;border:1px solid #dcbeff5c;bottom:100%;padding:6px 12px;border-radius:14px;font-size:.92rem;opacity:0;transition:opacity .25s}
-.north-cat:is(:hover,:focus-visible):after {opacity:1}
-@keyframes ncTail {50% {transform:rotate(-17deg)}}
-@keyframes ncBlink {0%,40%,44%,85%,89%,100% {transform:scaleY(1)}42%,87% {transform:scaleY(.02)}}
-@media (prefers-reduced-motion:no-preference) {
-  .north-motion .nc-tail {animation:ncTail 3.6s ease-in-out infinite}
-  .north-motion .nc-eyes {animation:ncBlink 8s linear infinite}
-}
 @media(max-width:700px) {
   .hero .north-lights {height:clamp(244px,70vw,335px)}
-  .hero-identity .north-cat {width:46px;height:44px}
-  .hero-identity .north-cat:after {right:-6px}
-  .hero-identity:has(.north-cat) {gap:9px;font-size:clamp(.86rem,3.65vw,1rem)}
-}
-@media(max-width:365px) {
-  .hero-identity:has(.north-cat), .hero-identity:has(.north-cat) .hero-location {gap:6px}
-  .hero-identity .north-cat {width:40px}
 }

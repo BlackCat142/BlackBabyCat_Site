@@ -1,0 +1,79 @@
+/* Коту оставлена своя дорожка вне кнопок и ссылок. */
+.cat-rail {position:relative;height:91px;min-width:0;isolation:isolate;z-index:3;text-align:left;color:#fff}
+.cat-rail+.hero-badge,.cat-rail+.hub-feature {margin-top:0}
+.hub-profile>.cat-rail {height:81px}
+.orbit-rail .cat-rail {height:100%}
+.disco-sky {display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 18px}
+.disco-sky .cat-rail {flex:1;height:76px}
+.disco-sky .disco-more {margin-bottom:6px}
+.cat-walk {position:absolute;bottom:0;width:102px;height:90px;z-index:2;will-change:left}
+.hub-profile .cat-walk,.orbit-rail .cat-walk,.disco-sky .cat-walk {width:92px;height:81px}
+button.north-cat,.universe button.north-cat {padding:0;display:block;background:none;border:none;cursor:pointer;touch-action:manipulation;position:relative;width:100%;height:100%;border-radius:48%;line-height:1}
+.north-cat .cat-drawing,.universe .north-cat svg.cat-drawing {width:100%;height:100%;display:block;overflow:visible;stroke:none;fill:initial}
+.cat-drawing .fur,.cat-drawing .leg {fill:url(#fur);stroke:#c1b3e4;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.cat-drawing .far {fill:#0b0719;stroke:#756a94}
+.cat-drawing .cat-facing {transform-origin:62px 55px}
+.cat-drawing .cat-tail {transform-origin:43px 92px}
+.cat-drawing .cat-neck {transform-origin:62px 60px}
+.cat-drawing .cat-head {transform-origin:63px 65px;transform:rotate(var(--tilt,0deg));transition:transform .25s}
+.cat-drawing .cat-pupils {transform:translate(var(--eye-x,0),var(--eye-y,0));transition:transform .14s}
+.cat-night .cat-stare {filter:drop-shadow(0 0 3.5px #9fffd0)}
+.cat-drawing .cat-stare {transform-origin:62px 46px}
+.cat-drawing :is(.cat-stride,.cat-dream,.cat-shut,.sleep-marks,.cat-wash,.cat-tongue) {display:none}
+[data-action=walk] .cat-sitting,[data-action=sleep] .cat-awake,[data-action=happy] .cat-stare,[data-action=sleep] .cat-stare,[data-action=wash] .cat-stare {display:none}
+[data-action=walk] .cat-stride,[data-action=sleep] :is(.cat-dream,.cat-shut,.sleep-marks),[data-action=happy] .cat-shut,[data-action=wash] :is(.cat-shut,.cat-wash,.cat-tongue) {display:inline}
+[data-action=walk][data-facing=left] .cat-facing {transform:scaleX(-1)}
+[data-action=walk] .cat-neck {transform:translate(21px,10px) rotate(7deg)}
+[data-action=walk] .cat-tail {transform:rotate(28deg)}
+[data-action=sleep] .cat-neck {transform:translate(9px,32px) rotate(11deg) scale(.9)}
+[data-action=sleep] .cat-head {transform:none}
+[data-action=wash] .cat-neck {transform:translateY(3px) rotate(-13deg)}
+.cat-print {position:absolute;display:block;width:10px;height:8px;border-radius:65% 65% 40% 40%;background:#bc95ff;animation:paw-fade 2.4s both;pointer-events:none}
+.cat-print::before {content:"";position:absolute;left:-2px;top:-3px;width:3px;height:4px;background:inherit;border-radius:50%;box-shadow:4px -2px #bc95ff,8px -2px #bc95ff,12px 0 #bc95ff}
+.cat-heart {position:absolute;left:47%;top:6%;pointer-events:none;font-size:22px;line-height:1;color:#ffa0ce;text-shadow:0 0 8px #ff52af;animation:cat-love 1.6s both}
+.cat-rail button {-webkit-tap-highlight-color:transparent}
+.cat-rail #catBubble {position:absolute;bottom:calc(100% + 9px);z-index:4;max-width:100%;width:294px;padding:12px 14px 14px;background:linear-gradient(145deg,#32244d,#171129);border:1px solid #c9acff80;border-radius:19px;box-shadow:0 14px 44px #08041570;color:#fff}
+#catBubble[hidden] {display:none!important}
+.cat-caption,.cat-treats {display:flex;gap:7px;align-items:center;justify-content:space-between;line-height:1.15}
+.cat-treats button {flex:auto;text-wrap:balance}
+.cat-caption strong {font-size:1.08rem;font-weight:400}
+.cat-rail #catBubble button {font-family:inherit;cursor:pointer;border-radius:22px;border:1px solid #cfafff52;color:#fff;background:#a277ec1a;min-height:39px;font-size:.96rem;line-height:1.1;padding:6px 11px}
+.cat-rail #catBubble .cat-close {background:none;border:0;font-size:1.6rem;line-height:1;min-height:32px;padding:0 6px}
+.cat-rail #catBubble button:hover {background:#ffffff22}
+.cat-rail #catBubble .cat-choice {display:block;color:#c7ebff;text-decoration:none;margin:6px 0 12px;overflow-wrap:anywhere;line-height:1.25;font-size:1.13rem;max-height:3.75em;overflow:auto}
+.cat-rail #catBubble .cat-choice:hover {text-decoration:underline}
+@keyframes paw-fade {0%{opacity:.65}100%{opacity:0}}
+@keyframes cat-love {0%{opacity:0;transform:translateY(5px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-46px) scale(1.4)}}
+@keyframes cat-tail {50%{transform:rotate(-14deg)}}
+@keyframes cat-blink {0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.02)}}
+@keyframes cat-breathe {50%{transform:translateY(1.7px) scaleY(.975)}}
+@keyframes cat-snooze {50%{transform:translateY(-6px);opacity:.46}}
+@keyframes cat-step {0%,100%{transform:rotate(18deg)}25%{transform:translateY(-5px) rotate(-4deg)}50%{transform:rotate(-20deg)}75%{transform:rotate(-1deg)}}
+@keyframes cat-bob {50%{transform:translate(21px,7px) rotate(4deg)}}
+@keyframes cat-wipe {50%{transform:translate(4px,-13px) rotate(13deg)}}
+@keyframes cat-lick {50%{transform:translateY(-4px)}}
+@keyframes cat-rub {25%{transform:translate(-5px,-3px) rotate(-12deg)}75%{transform:translate(5px,-2px) rotate(12deg)}}
+@media(prefers-reduced-motion:no-preference) {
+  .cat-moving [data-action=sit] .cat-tail,.cat-moving [data-action=happy] .cat-tail {animation:cat-tail 2.9s ease-in-out infinite}
+  .cat-moving [data-action=sit] .cat-neck {animation:cat-breathe 3.4s ease-in-out infinite}
+  .cat-moving .cat-stare {animation:cat-blink 5.8s linear infinite}
+  .cat-moving .sleep-marks {animation:cat-snooze 2.1s ease-in-out infinite}
+  .cat-moving [data-action=walk] .leg {transform-box:fill-box;transform-origin:center top;animation:cat-step .64s linear infinite}
+  .cat-moving [data-action=walk] :is(.leg-back.near,.leg-front.far) {animation-delay:-.32s}
+  .cat-moving [data-action=walk] .cat-neck {animation:cat-bob .32s ease-in-out infinite}
+  .cat-moving .cat-wash {transform-origin:54px 82px;animation:cat-wipe 1.05s ease-in-out infinite}
+  .cat-moving .cat-tongue {animation:cat-lick .53s ease-in-out infinite}
+  .cat-moving [data-action=happy] .cat-head {animation:cat-rub .67s ease-in-out 2}
+}
+@media(max-width:700px) {
+  .cat-rail,.hub-profile>.cat-rail {height:70px}
+  .cat-rail .cat-walk,.hub-profile .cat-walk,.disco-sky .cat-walk {width:78px;height:69px}
+  .orbit-rail .cat-walk {width:74px;height:65px}
+  .disco-sky {flex-wrap:wrap;gap:0}
+  .disco-sky .cat-rail {flex-basis:100%;height:65px}
+  .disco-sky .disco-more {margin:12px 0 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .cat-drawing .cat-head,.cat-drawing .cat-pupils {transition:none}
+  .cat-print,.cat-heart {display:none}
+}

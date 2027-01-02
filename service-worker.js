@@ -8,7 +8,7 @@
 //
 // VERSION зависит от содержимого сборки — так посетители получают новую версию.
 
-const VERSION = 'e28ad9a2b601f38d57b5';
+const VERSION = 'cc06e894d3a476e534ad';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
@@ -17,6 +17,7 @@ const PRECACHE = [
   '/press/', '/press.css', '/press.js', '/artist-norilsk',
   '/media/', '/media/kit.css', '/media/kit.js',
   '/links/', '/links/hub.css', '/north.css', '/north.js', '/sun-astro.js',
+  '/universe/', '/universe/sky.css', '/universe/map.js', '/companion.css', '/companion.js',
   '/', '/index.html', '/moon.html', '/moon/', '/textpesen.html', '/privacy-policy.html', '/offline.html',
   '/fonts/Witchery-Ink.woff2', '/fonts/Witchery-Fracture.woff2',
   '/style.css', '/style-moon-rec.css', '/icons.css', '/pages.css', '/404.html',

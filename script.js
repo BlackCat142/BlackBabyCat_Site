@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
             ['Контакты', '/#контакты', 'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM3 7l8 6q1 1 2 0l8-6']
         ];
         const music = [
+            ['Вселенная', '/universe/', 'M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2ZM4 3v4M2 5h4M19 17v4m-2-2h4'],
             ['Дискография', '/discography', 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM14.5 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM6 11a6 6 0 0 1 5-5m7 7a6 6 0 0 1-5 5'],
             ['Тексты песен', '/textpesen', 'M5 5h8M5 10h5M5 15h2m11 2V4l4 2m-4 11a3.5 3 0 1 1-7 0 3.5 3 0 0 1 7 0Z'],
             ['Портфолио', '/#портфолио', 'M3 10v4m4-8v12M12 3v18m5-14v10m4-8v6'],
@@ -208,6 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (page === '/press' || page.startsWith('/press/')) return '/press/';
             if (page === '/media') return '/media/';
             if (page === '/links') return '/links/';
+            if (page === '/universe') return '/universe/';
             if (page === '/artist-norilsk') return '/#обо-мне';
             if (page === '/moon' || page.startsWith('/moon/')) return '/moon/';
             if (page.startsWith('/sun/')) return '/polyarnaya-noch-norilsk';

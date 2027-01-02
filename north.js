@@ -8,7 +8,7 @@
   const params=new URLSearchParams(location.search);
   if(['127.0.0.1','localhost'].includes(location.hostname)){
     if(['off','auto','day','night','aurora','dusk'].includes(params.get('sky')))prefs.mode=params.get('sky');
-    for(const k of ['motion','cat'])if(params.has(k))prefs[k]=params.get(k)==='1';
+    if(params.has('motion'))prefs.motion=params.get('motion')==='1';
   }
   const body=document.body;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,40 +93,9 @@
     refresh();
   }
 
-  function cat(){
-    const frame=document.querySelector('.hub-avatar,.hero-identity');
-    if(!frame)return;
-    const link=document.createElement('a');
-    link.className='north-cat';
-    link.title='Кот выбирает трек';
-    link.setAttribute('aria-label','Открыть случайный трек по выбору кота');
-    // Векторная фигурка с отдельными хвостом, ушами и глазами.
-    link.innerHTML=`<svg viewBox="0 0 76 62" aria-hidden="true" focusable="false">
-      <g fill="none" stroke-linecap="round" class="nc-tail">
-        <path d="M37 51C64 60 72 31 61 30Q55 29 55 36" stroke="#d6b6ff" stroke-width="8"/>
-        <path d="M37 51C64 60 72 31 61 30Q55 29 55 36" stroke="#130f20" stroke-width="5"/>
-      </g>
-      <path d="M20 31Q13 27 15 19L13 5L26 12Q32 10 38 12L50 5L48 20Q50 28 42 32C46 38 54 53 44 55H20Q13 54 18 43Z" fill="#130f20" stroke="#d6b6ff" stroke-width="1.9" stroke-linejoin="round"/>
-      <path d="M17 11L18 17L22 14M46 11L45 17L41 14" fill="#eb86bf"/>
-      <path d="M26 36Q31 39 37 36" fill="none" stroke="#d8a5ff" stroke-width="2"/>
-      <circle cx="32" cy="40" r="2" fill="#ffe497"/>
-      <g class="nc-eyes" fill="#acffdf"><path d="M20 21Q28 20 28 25Q21 27 20 21M43 21Q36 20 35 25Q42 27 43 21"/></g>
-      <path d="M30 27h3l-1.5 1.5Z" fill="#ffacca"/>
-    </svg>`;
-    function choose(){
-      const available=CONFIG.releases.filter(r=>r.slug && (!r.releaseDate ||
-        Date.parse(r.releaseDate+'T'+(r.releaseTime||'00:00')+':00+03:00')<=Date.now()));
-      const track=available[Math.floor(Math.random()*available.length)];
-      link.href=track?'/releases/'+track.slug+(track.slug==='psiholog'?'/':''):'/discography';
-    }
-    choose();
-    window.addEventListener('pageshow',choose);
-    frame.append(link);
-  }
   if(prefs.mode && prefs.mode!=='off'){
     if(prefs.motion)body.classList.add('north-motion');
     mountSky();
-    if(prefs.cat)cat();
   }
   if(!hub)return;
   const url=document.querySelector('link[rel="canonical"]').href;

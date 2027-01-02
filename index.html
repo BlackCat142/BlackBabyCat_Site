@@ -60,6 +60,8 @@
   <!-- Конфигурационный файл со всеми ссылками -->
   <script src="config.js"></script>
   <link rel="stylesheet" href="/north.css">
+  <link rel="stylesheet" href="/companion.css">
+  <script defer src="/companion.js"></script>
   <!-- Умный чат-бот (загружается асинхронно) -->
   <script src="chatbot.js" defer></script>
 </head>
@@ -84,6 +86,7 @@
             <div class="dropdown-content" id="dropdownContent">
               <a href="/#медиа">Медиа</a>
               <a href="/discography">Дискография</a>
+              <a href="/universe/">Музыкальная вселенная</a>
               <a href="/textpesen">Тексты песен</a>
               <a href="/moon/">Лунный календарь</a>
               <a href="/polyarnaya-noch-norilsk">Полярная ночь</a>
@@ -116,6 +119,7 @@
         <li class="mobile-menu-divider">— Другие разделы —</li>
         <li><a href="/#медиа">Медиа</a></li>
         <li><a href="/discography">Дискография</a></li>
+        <li><a href="/universe/">Музыкальная вселенная</a></li>
         <li><a href="/textpesen">Тексты песен</a></li>
         <li><a href="/moon/">Лунный календарь</a></li>
         <li><a href="/polyarnaya-noch-norilsk">Полярная ночь</a></li>
@@ -184,7 +188,10 @@
     <div class="container">
       <div class="portfolio-heading">
         <h2 class="section-title">Избранные работы</h2>
-        <a class="disco-more" href="/discography">Вся дискография <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <div class="portfolio-routes">
+          <a href="/universe/" class="disco-more">✦ Вселенная</a>
+          <a class="disco-more" href="/discography">Вся дискография <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
       </div>
       <div class="portfolio-grid">
 <!-- ADMIN:portfolio -->

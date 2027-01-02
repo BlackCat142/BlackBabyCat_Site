@@ -1016,6 +1016,13 @@ dialog.mobile-menu {
 .portfolio { padding-top: clamp(40px, 4vw, 70px); }
 .portfolio-heading { display: flex; align-items: center; gap: 22px; margin-bottom: 28px; }
 .portfolio-heading h2 { flex: 1; }
+.portfolio-routes { display: flex; gap: 12px; align-items: center; }
+@media (max-width: 850px) {
+  .portfolio-heading { flex-wrap: wrap; }
+  .portfolio-heading .section-title { flex: 1 0 100%; }
+  .portfolio-routes { width: 100%; justify-content: space-between; }
+  .portfolio-routes .disco-more { max-width: none; }
+}
 .portfolio-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; }
 .portfolio-item { position: relative; min-width: 0; }
 .portfolio-open { display: block; text-decoration: none; color: var(--text); border-radius: 20px; }

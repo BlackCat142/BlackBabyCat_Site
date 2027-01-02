@@ -796,6 +796,11 @@ const CONFIG = {
         "enabled": true
       },
       {
+        "key": "universe",
+        "label": "Музыкальная вселенная",
+        "enabled": true
+      },
+      {
         "key": "media",
         "label": "Для СМИ",
         "enabled": true
@@ -834,13 +839,21 @@ const CONFIG = {
     "sky": {
       "mode": "auto",
       "motion": true,
-      "cat": true
+      "cat": true,
+      "walk": true,
+      "paws": true,
+      "outfits": true
     },
     "premiere": {
       "mode": "auto",
       "before": 14,
       "after": 3,
       "celebrate": true
+    },
+    "universe": {
+      "palette": "violet",
+      "motion": true,
+      "labels": true
     }
   }
 };
