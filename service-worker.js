@@ -8,13 +8,14 @@
 //
 // VERSION зависит от содержимого сборки — так посетители получают новую версию.
 
-const VERSION = '59b094583e0667fd80ec';
+const VERSION = '0df1af525775e42c3e13';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
   '/icons/holiday-winter.svg', '/icons/holiday-love.svg', '/icons/holiday-spring.svg',
   '/icons/holiday-space.svg', '/icons/holiday-music.svg', '/icons/holiday-halloween.svg',
   '/press/', '/press.css', '/press.js', '/artist-norilsk',
+  '/media/', '/media/kit.css', '/media/kit.js',
   '/', '/index.html', '/moon.html', '/moon/', '/textpesen.html', '/privacy-policy.html', '/offline.html',
   '/fonts/Witchery-Ink.woff2', '/fonts/Witchery-Fracture.woff2',
   '/style.css', '/style-moon-rec.css', '/icons.css', '/pages.css', '/404.html',
@@ -74,7 +75,9 @@ self.addEventListener('fetch', event => {
 
   if (url.search || /^(?:\/admin|\/api)(?:\/|$)/i.test(url.pathname)) return;
   if (url.origin === self.location.origin) {
-    if (request.mode === 'navigate' || request.destination === 'document') {
+    if (url.pathname === '/media/TheWitcheryCat-press-kit.zip' || url.pathname.startsWith('/media/texts/')) {
+      event.respondWith(networkFirst(request, false, event));
+    } else if (request.mode === 'navigate' || request.destination === 'document') {
       event.respondWith(networkFirst(request, true, event));
     } else if (['script', 'style', 'manifest'].includes(request.destination)) {
       event.respondWith(networkFirst(request, false, event));

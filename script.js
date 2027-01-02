@@ -190,6 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
         ];
         const press = ['Пресса', '/press/', 'M6 6H2v12q0 3 3 3h13q3 0 3-3V3H6v15q0 3-2 3M10 7h7v4h-7Zm0 8h7m-7 3h4'];
         const questions = ['Вопросы', '/#вопросы', 'M3 21l1.4-5A9.4 9.4 0 1 1 8 19.6ZM9 9a3 3 0 1 1 4 2.8q-1 .3-1 1.7m0 3h.01'];
+        const mediaKit = ['Для СМИ', '/media/', 'M12 3v12m-5-5 5 5 5-5M3 14v5q0 2 2 2h14q2 0 2-2v-5'];
         const extras = [
             ['Приложения', '/apps', 'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z'],
             ['Лунный календарь', '/moon/', 'M20.5 14A9.2 9.2 0 1 1 10 3.5 8 8 0 0 0 20.5 14ZM17 3v5m-2.5-2.5h5m.5 4h1'],
@@ -203,6 +204,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const page = normal(location.pathname);
             if (page.startsWith('/releases/')) return '/discography';
             if (page === '/press' || page.startsWith('/press/')) return '/press/';
+            if (page === '/media') return '/media/';
             if (page === '/artist-norilsk') return '/#обо-мне';
             if (page === '/moon' || page.startsWith('/moon/')) return '/moon/';
             if (page.startsWith('/sun/')) return '/polyarnaya-noch-norilsk';
@@ -278,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const groups = [
                     ['', primary],
                     ['Музыка и медиа', music],
-                    ['Ещё на сайте', [press, questions, ...extras]]
+                    ['Ещё на сайте', [press, mediaKit, questions, ...extras]]
                 ];
                 dialog.innerHTML = `
                     <div class="menu-bar">
@@ -360,7 +362,7 @@ document.addEventListener('DOMContentLoaded', function() {
             function renderPanel() {
                 const sections = [
                     ['Основное', [...primary, questions]],
-                    ['Музыка и медиа', [...music, press]],
+                    ['Музыка и медиа', [...music, press, mediaKit]],
                     ['Ещё на сайте', extras]
                 ];
                 panel.innerHTML = `

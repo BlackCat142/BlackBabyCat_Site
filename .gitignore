@@ -49,6 +49,7 @@ htmlcov/
 
 # Compressed files
 *.zip
+!/media/TheWitcheryCat-press-kit.zip
 *.gz
 *.tar
 *.tgz

@@ -242,6 +242,29 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thewitcherycat.ru/media/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/media/photos/TheWitcheryCat-portrait.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/media/photos/TheWitcheryCat-backstage.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/media/photos/TheWitcheryCat-red.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/media/photos/TheWitcheryCat-studio.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/media/photos/TheWitcheryCat-mechta.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thewitcherycat.ru/media/photos/TheWitcheryCat-silhouette.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://thewitcherycat.ru/artist-norilsk</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

@@ -1302,6 +1302,7 @@ html:has(.report-viewer[open]) { overflow: hidden; }
 .press-intro {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 24px;color:var(--text-light);font-size:1.08rem}
 .press-intro a {padding:6px 16px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:22px}
 .press-intro a span {color:var(--text);margin-inline:6px}
+.press-intro p {margin-right:auto}
 .press-headlines {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
 .press-headlines a {display:flex;flex-direction:column;gap:16px;border-radius:22px;background:var(--panel);padding:22px;color:var(--text);border:1px solid var(--border);text-decoration:none;overflow-wrap:anywhere}
 .press-headlines a:hover {border-color:var(--purple)}
