@@ -44,12 +44,12 @@ const CONFIG = {
   },
   "hero": {
     "avatar": "images/upload-9d35bc7e-2c3d-4633-b632-6b0a2e9f587b.jpg",
-    "badge": "НОВЫЙ ТРЕК: \"Баламут 18.12.2026\"",
+    "badge": "НОВЫЙ ТРЕК: \"Корпорация 01.01.2027\"",
     "shareImage": "images/og-card.jpg",
-    "badgeRelease": "balamut"
+    "badgeRelease": "korporatsiya"
   },
   "images": {
-    "aboutPhoto": "images/photo-mw1xg5g2.jpg",
+    "aboutPhoto": "images/upload-cc3695a7-1453-4dfd-904e-f459d02712f7.png",
     "gallery": [
       {
         "src": "images/jpg-mw1xguv4.jpg",
@@ -574,6 +574,11 @@ const CONFIG = {
       "youtubeId": "gxgsn3TbuGM",
       "title": "TheWitcheryCat - Психолог",
       "duration": "3:01"
+    },
+    {
+      "youtubeId": "gw_ZXBk0EFM",
+      "title": " TheWitcheryCat - Норильск (Официальный клип)",
+      "duration": "02:46"
     }
   ],
   "apps": {
