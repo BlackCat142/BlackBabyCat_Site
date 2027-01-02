@@ -811,6 +811,15 @@ dialog.mobile-menu {
   flex-shrink: 0;
 }
 .social-links a { font-size: 1.25rem; }
+.vk-video-icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 1.3em; height: .92em; border-radius: .29em;
+  background: linear-gradient(122deg,#087dff 0 42%,#ef3049 44% 100%);
+}
+.vk-video-icon::before {
+  content: ""; margin-left: .09em;
+  border-left: .41em solid white; border-block: .25em solid transparent;
+}
 .hero-actions a, .feature-go {
   border-color: #dfcaff50;
   background: #f1daff10;
@@ -920,9 +929,11 @@ dialog.mobile-menu {
 }
 @media (max-width: 460px) {
   .feature-wave path { transform: scaleX(5); }
+  .hero-actions:has(.vk-video-icon) .donate-btn { font-size: 0; gap: 0; width: 44px; padding: 0; }
+  .hero-actions:has(.vk-video-icon) .donate-btn .fa-heart { font-size: 1.05rem; }
 }
 @media (max-width: 389px) {
-  .hero-actions, .hero-actions .social-links { gap: 5px; }
+  .hero-actions, .hero-actions .social-links { gap: 4px; }
   .hero-actions .donate-btn { padding-inline: 10px; }
   .hero-badge { padding-inline: 9px; }
   .feature-wave { display: none; }
@@ -1227,6 +1238,19 @@ html:has(.report-viewer[open]) { overflow: hidden; }
 }
 
 /* Медиатека */
+.media-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+}
+.media-toolbar .media-tabs { margin-bottom: 0; }
+.vk-video-channel .vk-video-icon { font-size: 1.2rem; }
+@media (max-width: 740px) {
+  .media-toolbar { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .media-toolbar > * { width: 100%; }
+  .media-toolbar .vk-video-channel { padding-inline: 9px; }
+}
 .media-tabs {
   display: inline-flex; max-width: 100%; gap: 2px; padding: 4px;
   background: var(--card-bg); border: 1px solid var(--border);

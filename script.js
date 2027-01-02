@@ -819,6 +819,22 @@ function initConfigLinks() {
         return path.split('.').reduce((obj, key) => obj && obj[key] !== undefined ? obj[key] : null, CONFIG);
     }
     
+    // В контактах и подвале помещаем канал рядом с YouTube.
+    if (CONFIG.social?.vkVideo) {
+        document.querySelectorAll('.contact-social, .footer-social, .footer-social-simple').forEach(group => {
+            const youtube = group.querySelector('a[href*="youtube.com"]');
+            if (!youtube || group.querySelector('[data-config-link="social.vkVideo"]')) return;
+            const channel = document.createElement('a');
+            channel.dataset.configLink = 'social.vkVideo';
+            channel.target = '_blank';
+            channel.rel = 'noopener noreferrer';
+            channel.title = 'VK Видео';
+            channel.setAttribute('aria-label', 'Канал TheWitcheryCat в VK Видео');
+            channel.innerHTML = '<span class="vk-video-icon" aria-hidden="true"></span>';
+            youtube.before(channel);
+        });
+    }
+
     // Обновляем все ссылки с атрибутом data-config-link
     document.querySelectorAll('[data-config-link]').forEach(el => {
         const path = el.getAttribute('data-config-link');

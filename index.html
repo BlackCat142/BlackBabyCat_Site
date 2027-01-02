@@ -147,6 +147,11 @@
           <a href="https://t.me/TheWitcheryCat" target="_blank" aria-label="Telegram" data-config-link="social.telegram">
             <i class="fab fa-telegram"></i>
           </a>
+<!-- ADMIN:vk-video-icon -->
+          <a href="https://vkvideo.ru/@thewitcherycat" target="_blank" rel="noopener noreferrer" data-config-link="social.vkVideo" aria-label="Канал TheWitcheryCat в VK Видео" title="VK Видео">
+            <span class="vk-video-icon" aria-hidden="true"></span>
+          </a>
+<!-- /ADMIN:vk-video-icon -->
           <a href="https://www.youtube.com/@TheWitcheryCat" target="_blank" aria-label="YouTube" data-config-link="social.youtube">
             <i class="fab fa-youtube"></i>
           </a>
@@ -179,6 +184,14 @@
       <div class="portfolio-grid">
 <!-- ADMIN:portfolio -->
         <article class="portfolio-item">
+          <a class="portfolio-open" href="/releases/korporatsiya">
+            <img src="images/upload-7e195c2e-3fc3-4d09-a154-c9ef5dc43ad7.png" alt="" width="600" height="600" loading="lazy" />
+            <h3>Корпорация</h3>
+            <span>TheWitcheryCat · 2027</span>
+          </a>
+          <a href="https://band.link/CI9hK" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Корпорация"><span aria-hidden="true"></span></a>
+        </article>
+        <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/balamut">
             <img src="images/ym-45276203.jpg" alt="" width="600" height="600" loading="lazy" />
             <h3>Баламут</h3>
@@ -190,7 +203,7 @@
           <a class="portfolio-open" href="/releases/lyubov-kak-yad">
             <img src="images/love-mw1wtsi1.jpg" alt="" width="600" height="600" loading="lazy" />
             <h3>Любовь как яд</h3>
-            <span>TheWitcheryCat, MIKKY · 2026</span>
+            <span>TheWitcheryCat · 2026</span>
           </a>
           <a href="https://band.link/lv6bP" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Любовь как яд"><span aria-hidden="true"></span></a>
         </article>
@@ -418,15 +431,30 @@
       <h2 class="section-title">Творческие выражения</h2>
       <p class="section-subtitle">Исследуйте аудиоэксперименты, визуальные путешествия и запечатленные моменты TheWitcheryCat</p>
       <div class="media-container">
-        <div class="media-tabs">
-          <button class="tab-btn active" data-tab="audio"><i class="fas fa-music"></i> Аудио</button>
-          <button class="tab-btn" data-tab="video"><i class="fas fa-video"></i> Видео</button>
-          <button class="tab-btn" data-tab="photos"><i class="fas fa-image"></i> Фото</button>
+        <div class="media-toolbar">
+          <div class="media-tabs">
+            <button class="tab-btn active" data-tab="audio"><i class="fas fa-music"></i> Аудио</button>
+            <button class="tab-btn" data-tab="video"><i class="fas fa-video"></i> Видео</button>
+            <button class="tab-btn" data-tab="photos"><i class="fas fa-image"></i> Фото</button>
+          </div>
+<!-- ADMIN:vk-video-channel -->
+          <a class="btn vk-video-channel" href="https://vkvideo.ru/@thewitcherycat" target="_blank" rel="noopener noreferrer" data-config-link="social.vkVideo">
+            <span class="vk-video-icon" aria-hidden="true"></span> Канал TheWitcheryCat в VK Видео
+          </a>
+<!-- /ADMIN:vk-video-channel -->
         </div>
         <div class="media-content">
           <div class="tab-pane active" id="audio">
             <div class="media-list">
 <!-- ADMIN:audio -->
+              <div class="media-item">
+                <a href="https://band.link/CI9hK" target="_blank" rel="noopener" class="media-link">
+                  <img src="images/upload-7e195c2e-3fc3-4d09-a154-c9ef5dc43ad7.png" width="56" height="56" loading="lazy" alt="">
+                  <span>Корпорация<small>TheWitcheryCat</small></span>
+                  <small>2:56</small>
+                  <i class="fas fa-play-circle" aria-hidden="true"></i>
+                </a>
+              </div>
               <div class="media-item">
                 <a href="https://music.yandex.ru/album/45276203" target="_blank" rel="noopener" class="media-link">
                   <img src="images/ym-45276203.jpg" width="56" height="56" loading="lazy" alt="">
@@ -438,7 +466,7 @@
               <div class="media-item">
                 <a href="https://band.link/lv6bP" target="_blank" rel="noopener" class="media-link">
                   <img src="images/love-mw1wtsi1.jpg" width="56" height="56" loading="lazy" alt="">
-                  <span>Любовь как яд<small>TheWitcheryCat, MIKKY</small></span>
+                  <span>Любовь как яд<small>TheWitcheryCat</small></span>
                   <small>3:00</small>
                   <i class="fas fa-play-circle" aria-hidden="true"></i>
                 </a>
@@ -822,6 +850,7 @@
       "sameAs": [
         "https://vk.com/TheWitcheryCat",
         "https://vk.com/artist/thewitcherycat",
+        "https://vkvideo.ru/@thewitcherycat",
         "https://t.me/TheWitcheryCat",
         "https://www.youtube.com/@TheWitcheryCat",
         "https://music.yandex.ru/artist/25682569",
@@ -829,6 +858,15 @@
         "https://music.yandex.ru/artist/16564725"
       ],
       "track": [
+        {
+          "@type": "MusicRecording",
+          "name": "TheWitcheryCat - Корпорация",
+          "url": "https://band.link/CI9hK",
+          "byArtist": {
+            "@id": "https://thewitcherycat.ru/#artist"
+          },
+          "duration": "PT2M56S"
+        },
         {
           "@type": "MusicRecording",
           "name": "TheWitcheryCat - Баламут",
@@ -937,6 +975,7 @@
       "sameAs": [
         "https://vk.com/TheWitcheryCat",
         "https://vk.com/artist/thewitcherycat",
+        "https://vkvideo.ru/@thewitcherycat",
         "https://t.me/TheWitcheryCat",
         "https://www.youtube.com/@TheWitcheryCat",
         "https://music.yandex.ru/artist/25682569",
