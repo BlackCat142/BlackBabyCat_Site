@@ -756,6 +756,92 @@ const CONFIG = {
         "end": "10-31"
       }
     }
+  },
+  "showcase": {
+    "bio": "Данил Епанчин · Музыкант из Норильска",
+    "links": [
+      {
+        "key": "yandexMusic",
+        "label": "Яндекс Музыка",
+        "enabled": true
+      },
+      {
+        "key": "vkArtist",
+        "label": "VK Музыка",
+        "enabled": true
+      },
+      {
+        "key": "vkVideo",
+        "label": "VK Видео",
+        "enabled": true
+      },
+      {
+        "key": "telegram",
+        "label": "Telegram",
+        "enabled": true
+      },
+      {
+        "key": "vk",
+        "label": "ВКонтакте",
+        "enabled": true
+      },
+      {
+        "key": "youtube",
+        "label": "YouTube",
+        "enabled": true
+      },
+      {
+        "key": "discography",
+        "label": "Дискография",
+        "enabled": true
+      },
+      {
+        "key": "media",
+        "label": "Для СМИ",
+        "enabled": true
+      },
+      {
+        "key": "apps",
+        "label": "Приложения",
+        "enabled": true
+      },
+      {
+        "key": "contact",
+        "label": "Связаться",
+        "enabled": true
+      },
+      {
+        "key": "donate",
+        "label": "Поддержать",
+        "enabled": true
+      },
+      {
+        "key": "genius",
+        "label": "Genius",
+        "enabled": true
+      },
+      {
+        "key": "events",
+        "label": "Выступления",
+        "enabled": true
+      },
+      {
+        "key": "press",
+        "label": "Пресса",
+        "enabled": true
+      }
+    ],
+    "sky": {
+      "mode": "auto",
+      "motion": true,
+      "cat": true
+    },
+    "premiere": {
+      "mode": "auto",
+      "before": 14,
+      "after": 3,
+      "celebrate": true
+    }
   }
 };
 

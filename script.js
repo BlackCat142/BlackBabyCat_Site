@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const norilskTime = () => Date.now() + 7 * 3600000;
     const dateKey = time => new Date(time).toISOString().slice(0, 10);
     const today = dateKey(norilskTime());
+    const updateFeatured = typeof CONFIG!=='undefined' ? startPremieres(CONFIG) : null;
     if (typeof CONFIG !== 'undefined' && CONFIG.decorations) {
         initHolidays(CONFIG.decorations, norilskTime);
     }
@@ -178,6 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         const primary = [
             ['Главная', '/#главная', 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z'],
+            ['Все ссылки', '/links/', 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2'],
             ['Обо мне', '/#обо-мне', 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1'],
             ['События', '/#события', 'M7 2v5M17 2v5M3 10h18M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3ZM8 14h1m4 0h2m-7 3h1'],
             ['Контакты', '/#контакты', 'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM3 7l8 6q1 1 2 0l8-6']
@@ -205,6 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (page.startsWith('/releases/')) return '/discography';
             if (page === '/press' || page.startsWith('/press/')) return '/press/';
             if (page === '/media') return '/media/';
+            if (page === '/links') return '/links/';
             if (page === '/artist-norilsk') return '/#обо-мне';
             if (page === '/moon' || page.startsWith('/moon/')) return '/moon/';
             if (page.startsWith('/sun/')) return '/polyarnaya-noch-norilsk';
@@ -236,8 +239,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function featuredTrack(host) {
-            if (typeof CONFIG === 'undefined' || !CONFIG.hero?.badgeRelease) return;
-            const track = CONFIG.releases?.find(r => r.slug === CONFIG.hero.badgeRelease);
+            if (typeof CONFIG === 'undefined' || CONFIG.showcase?.premiere.mode==='off') return;
+            const track = CONFIG.releases?.find(r => r.slug === CONFIG.hero.badgeRelease) || CONFIG.releases?.[0];
             if (!track || !/^[a-z0-9-]+$/.test(track.slug) || !/^images\/[\w.-]+\.(?:jpe?g|png|webp)$/i.test(track.image)) return;
             const link = document.createElement('a');
             link.className = 'menu-track';
@@ -252,6 +255,7 @@ document.addEventListener('DOMContentLoaded', function() {
             link.querySelector('small').textContent = /^новый трек/i.test(CONFIG.hero.badge) ? 'Новый трек' : 'Релиз';
             link.querySelector('strong').textContent = (track.shortTitle || track.title).trim();
             host.append(link);
+            if(updateFeatured)updateFeatured(link);
         }
 
         const themeIcons = icon('M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z') +
@@ -630,6 +634,142 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Номер месяца и дня берём из местного времени Норильска. Интервал
 // с концом до начала захватывает и декабрь, и январь следующего года.
+function releaseAt(r) {
+  return r.releaseDate ? Date.parse(r.releaseDate+'T'+(r.releaseTime||'00:00')+':00+03:00') : NaN;
+}
+function selectPremiere(c,now=Date.now()) {
+  const p=c.showcase.premiere;
+  const pinned=c.releases.find(r=>r.slug===c.hero.badgeRelease);
+  if(p.mode==='off') return null;
+  if(p.mode==='manual') return pinned;
+  const songs=c.releases.filter(r=>r.showOnHome!==false && r.releaseDate)
+    .map(r=>({r,at:releaseAt(r)})).sort((a,b)=>a.at-b.at);
+  const latest=songs.filter(s=>s.at<=now).at(-1);
+  const next=songs.find(s=>s.at>now);
+  if(latest && now-latest.at<p.after*86400000) return latest.r;
+  if(next && next.at-now<=p.before*86400000) return next.r;
+  return latest?.r || (pinned && pinned.showOnHome!==false && !pinned.releaseDate ? pinned : null);
+}
+
+// Время выхода на всех площадках сайта задано по Москве, независимо от часового пояса гостя.
+function startPremieres(c) {
+  if(!c?.showcase) return null;
+  const cfg=c.showcase.premiere;
+  const local=location.hostname==='127.0.0.1'||location.hostname==='localhost';
+  const demo=local && new URLSearchParams(location.search).get('stage');
+  const fake=demo==='soon'||demo==='live';
+  const demoTime=Date.now()+(demo==='soon'?12000:-1000);
+  const surfaces=document.querySelectorAll('.hero-badge,.hub-feature');
+  const tracks=new Map(c.releases.map(r=>[r.slug,r]));
+  const releaseUrl=r=>'/releases/'+r.slug+(r.slug==='psiholog'?'/':'');
+  const title=r=>(r.shortTitle||r.title).trim();
+  let timer,previous='',active=null;
+  const showMenu=link=>{
+    link.hidden=!active;
+    if(!active)return;
+    const {r,label}=active;
+    link.href=releaseUrl(r);
+    link.querySelector('img').src='/'+(r.image||c.hero.avatar);
+    link.querySelector('small').textContent=label;
+    link.querySelector('strong').textContent=title(r);
+  };
+  function paint(box) {
+    const card=box.querySelector('.feature-track');
+    if(!card)return;
+    box.hidden=!active;
+    if(!active)return;
+    const {r,label,soon,live,when}=active;
+    const url=releaseUrl(r);
+    box.dataset.stage=soon?'soon':live?'live':'regular';
+    box.classList.toggle('premiere-flash',live && cfg.celebrate);
+    card.href=url;
+    card.setAttribute('aria-label',title(r)+' — страница релиза');
+    card.querySelector('img').src='/'+(r.image||c.hero.avatar);
+    const date=r.releaseDate?.split('-').reverse().join('.');
+    const info=cfg.mode==='manual'&&!soon&&!live&&c.hero.badge&&!/^новый трек/i.test(c.hero.badge)?c.hero.badge:label+(date?' · '+date:'');
+    card.querySelector('small').textContent=fake?'Демо · '+label:info+(soon?' · '+(r.releaseTime||'00:00')+' МСК':'');
+    card.querySelector('strong').textContent=title(r);
+    const play=box.querySelector('.feature-play');
+    const action=soon?'Пре-сейв':'Слушать';
+    play.href=soon?r.presaveLink||r.link:r.link;
+    play.target='_blank';
+    play.rel='noopener noreferrer';
+    play.classList.toggle('release-presave',soon);
+    play.classList.toggle('release-listen',!soon);
+    play.setAttribute('aria-label',action+' — '+title(r));
+    const symbol=document.createElement('span');
+    symbol.setAttribute('aria-hidden','true');
+    play.replaceChildren(symbol,action);
+    const arrow=box.querySelector('.feature-go');
+    if(arrow){arrow.href=url;arrow.setAttribute('aria-label','О треке '+title(r));}
+    card.querySelector('.premiere-timer')?.remove();
+    if(soon) {
+      const counter=document.createElement('time');
+      counter.className='premiere-timer';
+      counter.dateTime=new Date(when).toISOString();
+      counter.setAttribute('aria-label','До премьеры');
+      card.querySelector('strong').after(counter);
+    }
+  }
+  function refresh() {
+    clearTimeout(timer);
+    if(document.hidden)return;
+    const now=Date.now();
+    const r=selectPremiere(c,now);
+    const when=fake?demoTime:r?releaseAt(r):NaN;
+    const soon=now<when;
+    const live=!!r && !soon && now-when<(fake?1:cfg.after)*86400000;
+    active=r?{r,when,soon,live,label:soon?'Скоро премьера':live?'Премьера':'Новый трек'}:null;
+    const id=[r?.slug,soon,live].join(':');
+    if(previous!==id){
+      previous=id;
+      for(const box of surfaces)paint(box);
+      document.querySelectorAll('.menu-track').forEach(showMenu);
+    }
+    if(soon && surfaces.length){
+      const s=Math.ceil((when-now)/1000);
+      const day=Math.floor(s/86400);
+      const clock=[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+      for(const el of document.querySelectorAll('.premiere-timer'))el.textContent=(day?day+' д. ':'')+clock;
+    }
+    for(const el of document.querySelectorAll('[data-song]')){
+      const song=tracks.get(el.dataset.song);
+      if(!song)continue;
+      const before=releaseAt(song)>now;
+      if(el.dataset.soon===String(before))continue;
+      el.dataset.soon=String(before);
+      el.href=before?song.presaveLink||song.link:song.link;
+      el.classList.toggle('release-presave',before);
+      el.setAttribute('aria-label',(before?'Пре-сейв':'Слушать')+' — '+title(song));
+      const icon=el.querySelector('i');
+      if(icon)icon.className=before?'fas fa-bell':'fas fa-play-circle';
+    }
+    const release=document.querySelector('.page-release #countdown');
+    if(release){
+      const elapsed=now-Date.parse(release.dataset.release);
+      const page=release.closest('.page-release');
+      const premiered=cfg.mode!=='off' && elapsed>=0 && elapsed<cfg.after*86400000;
+      page.classList.toggle('premiere-flash',premiered && cfg.celebrate);
+      const label=page.querySelector('.release-kicker');
+      if(label && elapsed>=0)label.textContent=label.textContent.replace(/^(Скоро релиз|Сингл|Премьера)/,premiered?'Премьера':'Сингл');
+      if(elapsed>=0) {
+        release.hidden=true;
+        page.querySelector('.release-presave').hidden=true;
+        page.querySelector('.release-listen').hidden=false;
+        page.querySelector('.release-platforms').hidden=false;
+      }
+    }
+    // Даты и интервалы кратны минуте. Обновляемся и при возвращении к спящей вкладке.
+    const delay=soon && surfaces.length?1000:60000;
+    const until=fake && soon?Math.min(1000,when-now):delay-now%delay;
+    timer=setTimeout(refresh,Math.max(20,until));
+  }
+  refresh();
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('pageshow',refresh);
+  return showMenu;
+}
+
 function holidayOnDate(settings, day) {
     if (settings.mode === 'manual') return settings.theme;
     if (settings.mode !== 'auto') return '';

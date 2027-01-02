@@ -59,6 +59,7 @@
   </script>
   <!-- Конфигурационный файл со всеми ссылками -->
   <script src="config.js"></script>
+  <link rel="stylesheet" href="/north.css">
   <!-- Умный чат-бот (загружается асинхронно) -->
   <script src="chatbot.js" defer></script>
 </head>
@@ -90,6 +91,7 @@
               <a href="/apps">Приложения</a>
               <a href="/press/">Пресса</a>
               <a href="/media/">Для СМИ</a>
+              <a href="/links/">Все ссылки</a>
               <a href="/#вопросы">Вопросы</a>
               <a href="/#события">События</a>
             </div>
@@ -121,6 +123,7 @@
         <li><a href="/apps">Приложения</a></li>
         <li><a href="/press/">Пресса</a></li>
         <li><a href="/media/">Для СМИ</a></li>
+        <li><a href="/links/">Все ссылки</a></li>
         <li><a href="/#вопросы">Вопросы</a></li>
         <li><a href="/#контакты">Контакты</a></li>
         <li class="theme-toggle-li">
@@ -166,12 +169,12 @@
         </a>
       </div>
       <div class="hero-badge"><!-- ADMIN:hero-badge -->
-        <a class="feature-track" href="/releases/korporatsiya" aria-label="НОВЫЙ ТРЕК: &quot;Корпорация 01.01.2027&quot; — страница релиза">
+        <a class="feature-track" href="/releases/korporatsiya" aria-label="Корпорация — страница релиза">
           <img src="images/upload-7e195c2e-3fc3-4d09-a154-c9ef5dc43ad7.png" width="76" height="76" alt="">
           <span><small>Новый трек · 01.01.2027</small><strong>Корпорация</strong></span>
         </a>
         <svg class="feature-wave" aria-hidden="true" viewBox="0 0 315 40" preserveAspectRatio="none"><path d="M2 18v4M7 16v8M12 13v14M17 15.5v9M22 11v18M27 2.5v35M32 14v12M37 17v6M42 12.5v15M47 7.5v25M52 3.5v33M57 13v14M62 15v10M67 17.5v5M72 14v12M77 8v24M82 0.5v39M87 10v20M92 15.5v9M97 13.5v13M102 6.5v27M107 13v14M112 17.5v5M117 15.5v9M122 18v4M127 17v6M132 13.5v13M137 4.5v31M142 10.5v19M147 14.5v11M152 12v16M157 6v28M162 2v36M167 12v16M172 17.5v5M177 13v14M182 15.5v9M187 9v22M192 12.5v15M197 15v10M202 10.5v19M207 4v32M212 11v18M217 16v8M222 12v16M227 8.5v23M232 13.5v13M237 17v6M242 15.5v9M247 13.5v13M252 6v28M257 11v18M262 9.5v21M267 4.5v31M272 14.5v11M277 17v6M282 10.5v19M287 7v26M292 13v14M297 9v22M302 14.5v11M307 17v6M312 18v4"/></svg>
-        <a href="https://band.link/CI9hK" target="_blank" rel="noopener" class="btn feature-play release-listen" aria-label="Слушать Корпорация"><span aria-hidden="true"></span>Слушать</a>
+        <a href="https://band.link/CI9hK" target="_blank" rel="noopener" class="btn feature-play release-listen"><span aria-hidden="true"></span>Слушать</a>
         <a href="/releases/korporatsiya" class="feature-go" aria-label="О треке Корпорация"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       <!-- /ADMIN:hero-badge --></div>
     </div>
@@ -191,7 +194,7 @@
             <h3>Корпорация</h3>
             <span>TheWitcheryCat · 2027</span>
           </a>
-          <a href="https://band.link/CI9hK" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Корпорация"><span aria-hidden="true"></span></a>
+          <a data-song="korporatsiya" href="https://band.link/CI9hK" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Корпорация"><span aria-hidden="true"></span></a>
         </article>
         <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/balamut">
@@ -199,7 +202,7 @@
             <h3>Баламут</h3>
             <span>TheWitcheryCat · 2026</span>
           </a>
-          <a href="https://music.yandex.ru/album/45276203" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Баламут"><span aria-hidden="true"></span></a>
+          <a data-song="balamut" href="https://music.yandex.ru/album/45276203" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Баламут"><span aria-hidden="true"></span></a>
         </article>
         <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/lyubov-kak-yad">
@@ -207,7 +210,7 @@
             <h3>Любовь как яд</h3>
             <span>TheWitcheryCat · 2026</span>
           </a>
-          <a href="https://band.link/lv6bP" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Любовь как яд"><span aria-hidden="true"></span></a>
+          <a data-song="lyubov-kak-yad" href="https://band.link/lv6bP" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Любовь как яд"><span aria-hidden="true"></span></a>
         </article>
         <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/psiholog/">
@@ -215,7 +218,7 @@
             <h3>Психолог</h3>
             <span>TheWitcheryCat · 2026</span>
           </a>
-          <a href="https://band.link/k5YR8" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Психолог"><span aria-hidden="true"></span></a>
+          <a data-song="psiholog" href="https://band.link/k5YR8" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Психолог"><span aria-hidden="true"></span></a>
         </article>
         <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/norilsk">
@@ -223,7 +226,7 @@
             <h3>Норильск</h3>
             <span>TheWitcheryCat · 2026</span>
           </a>
-          <a href="https://band.link/Z6r8G" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Норильск"><span aria-hidden="true"></span></a>
+          <a data-song="norilsk" href="https://band.link/Z6r8G" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Норильск"><span aria-hidden="true"></span></a>
         </article>
         <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/lyubov">
@@ -231,7 +234,7 @@
             <h3>Любовь</h3>
             <span>TheWitcheryCat · 2026</span>
           </a>
-          <a href="https://music.yandex.ru/album/43264629" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Любовь"><span aria-hidden="true"></span></a>
+          <a data-song="lyubov" href="https://music.yandex.ru/album/43264629" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Любовь"><span aria-hidden="true"></span></a>
         </article>
         <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/mechta">
@@ -239,7 +242,7 @@
             <h3>Мечта</h3>
             <span>TheWitcheryCat · 2026</span>
           </a>
-          <a href="https://music.yandex.ru/album/41813077" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Мечта"><span aria-hidden="true"></span></a>
+          <a data-song="mechta" href="https://music.yandex.ru/album/41813077" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Мечта"><span aria-hidden="true"></span></a>
         </article>
         <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/anti-trend">
@@ -247,7 +250,7 @@
             <h3>АНТИ-ТРЕНД</h3>
             <span>TheWitcheryCat · 2026</span>
           </a>
-          <a href="https://music.yandex.ru/album/40318352" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать АНТИ-ТРЕНД"><span aria-hidden="true"></span></a>
+          <a data-song="anti-trend" href="https://music.yandex.ru/album/40318352" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать АНТИ-ТРЕНД"><span aria-hidden="true"></span></a>
         </article>
         <article class="portfolio-item">
           <a class="portfolio-open" href="/releases/krik-v-nikuda">
@@ -255,7 +258,7 @@
             <h3>Крик в никуда</h3>
             <span>TheWitcheryCat · 2025</span>
           </a>
-          <a href="https://music.yandex.ru/album/38183079" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Крик в никуда"><span aria-hidden="true"></span></a>
+          <a data-song="krik-v-nikuda" href="https://music.yandex.ru/album/38183079" target="_blank" rel="noopener" class="release-listen" aria-label="Слушать Крик в никуда"><span aria-hidden="true"></span></a>
         </article>
 <!-- /ADMIN:portfolio -->
 
@@ -450,7 +453,7 @@
             <div class="media-list">
 <!-- ADMIN:audio -->
               <div class="media-item">
-                <a href="https://band.link/CI9hK" target="_blank" rel="noopener" class="media-link">
+                <a data-song="korporatsiya" href="https://band.link/CI9hK" target="_blank" rel="noopener" class="media-link">
                   <img src="images/upload-7e195c2e-3fc3-4d09-a154-c9ef5dc43ad7.png" width="56" height="56" loading="lazy" alt="">
                   <span>Корпорация<small>TheWitcheryCat</small></span>
                   <small>2:56</small>
@@ -458,7 +461,7 @@
                 </a>
               </div>
               <div class="media-item">
-                <a href="https://music.yandex.ru/album/45276203" target="_blank" rel="noopener" class="media-link">
+                <a data-song="balamut" href="https://music.yandex.ru/album/45276203" target="_blank" rel="noopener" class="media-link">
                   <img src="images/ym-45276203.jpg" width="56" height="56" loading="lazy" alt="">
                   <span>Баламут<small>TheWitcheryCat</small></span>
                   <small>1:50</small>
@@ -466,7 +469,7 @@
                 </a>
               </div>
               <div class="media-item">
-                <a href="https://band.link/lv6bP" target="_blank" rel="noopener" class="media-link">
+                <a data-song="lyubov-kak-yad" href="https://band.link/lv6bP" target="_blank" rel="noopener" class="media-link">
                   <img src="images/love-mw1wtsi1.jpg" width="56" height="56" loading="lazy" alt="">
                   <span>Любовь как яд<small>TheWitcheryCat</small></span>
                   <small>3:00</small>
@@ -474,7 +477,7 @@
                 </a>
               </div>
               <div class="media-item">
-                <a href="https://band.link/k5YR8" target="_blank" rel="noopener" class="media-link">
+                <a data-song="psiholog" href="https://band.link/k5YR8" target="_blank" rel="noopener" class="media-link">
                   <img src="images/photo-mw1x4uj4.jpg" width="56" height="56" loading="lazy" alt="">
                   <span>Психолог<small>TheWitcheryCat</small></span>
                   <small>3:02</small>
@@ -482,7 +485,7 @@
                 </a>
               </div>
               <div class="media-item">
-                <a href="https://band.link/Z6r8G" target="_blank" rel="noopener" class="media-link">
+                <a data-song="norilsk" href="https://band.link/Z6r8G" target="_blank" rel="noopener" class="media-link">
                   <img src="images/thewitcherycat-mw1x6g31.jpg" width="56" height="56" loading="lazy" alt="">
                   <span>Норильск<small>TheWitcheryCat</small></span>
                   <small>2:46</small>
@@ -490,7 +493,7 @@
                 </a>
               </div>
               <div class="media-item">
-                <a href="https://music.yandex.ru/album/43264629" target="_blank" rel="noopener" class="media-link">
+                <a data-song="lyubov" href="https://music.yandex.ru/album/43264629" target="_blank" rel="noopener" class="media-link">
                   <img src="images/ym-43264629.jpg" width="56" height="56" loading="lazy" alt="">
                   <span>Любовь<small>TheWitcheryCat</small></span>
                   <small>2:05</small>
@@ -498,7 +501,7 @@
                 </a>
               </div>
               <div class="media-item">
-                <a href="https://music.yandex.ru/album/41813077" target="_blank" rel="noopener" class="media-link">
+                <a data-song="mechta" href="https://music.yandex.ru/album/41813077" target="_blank" rel="noopener" class="media-link">
                   <img src="images/ym-41813077.jpg" width="56" height="56" loading="lazy" alt="">
                   <span>Мечта<small>TheWitcheryCat</small></span>
                   <small>3:16</small>
@@ -506,7 +509,7 @@
                 </a>
               </div>
               <div class="media-item">
-                <a href="https://music.yandex.ru/album/40318352" target="_blank" rel="noopener" class="media-link">
+                <a data-song="anti-trend" href="https://music.yandex.ru/album/40318352" target="_blank" rel="noopener" class="media-link">
                   <img src="images/ym-40318352.jpg" width="56" height="56" loading="lazy" alt="">
                   <span>АНТИ-ТРЕНД<small>TheWitcheryCat</small></span>
                   <small>2:16</small>
@@ -514,7 +517,7 @@
                 </a>
               </div>
               <div class="media-item">
-                <a href="https://music.yandex.ru/album/38183079" target="_blank" rel="noopener" class="media-link">
+                <a data-song="krik-v-nikuda" href="https://music.yandex.ru/album/38183079" target="_blank" rel="noopener" class="media-link">
                   <img src="images/ym-38183079.jpg" width="56" height="56" loading="lazy" alt="">
                   <span>Крик в никуда<small>TheWitcheryCat</small></span>
                   <small>2:16</small>
@@ -754,7 +757,7 @@
             <i class="fas fa-music"></i>
             <div>
               <h3>Музыкальные площадки</h3>
-              <p>Доступно на всех стриминговых платформах</p>
+              <a href="/links/">Все ссылки на музыку и соцсети →</a>
             </div>
           </div>
           <div class="contact-card">
@@ -814,6 +817,8 @@
       <a href="/privacy-policy#analytics" data-privacy-settings>Настройки аналитики</a>
     </nav>
   </footer>
+  <script src="/sun-astro.js"></script>
+  <script src="/north.js"></script>
   <script src="script.js"></script>
 <!-- ADMIN:jsonld -->
   <!-- Структурированные данные для SEO (собираются админкой из config.js) -->

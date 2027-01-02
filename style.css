@@ -417,7 +417,7 @@ dialog.mobile-menu {
   background: linear-gradient(#100d1c,transparent 36%), #100d1c url("icons/northern-night.svg") right bottom / max(100%, 364px) auto no-repeat;
   pointer-events: none;
 }
-.menu-surface svg, .nav .theme-toggle-btn svg {
+.menu-surface svg, .nav .theme-toggle-btn svg, .hub-head .theme-toggle-btn svg {
   flex: none;
   width: 21px;
   height: 21px;
@@ -1988,3 +1988,27 @@ body[data-holiday] .hero-badge .feature-play:hover { background: var(--spark); }
   0%,100% { opacity: 0; transform: translateY(var(--elevation,0)) scale(.4); }
   55% { opacity: .94; transform: translateY(var(--elevation,0)) scale(1.35); }
 }
+
+/* Анонс и премьера */
+.hero-badge[hidden],.menu-track[hidden],.release-countdown[hidden],.release-actions [hidden],.release-platforms[hidden] {display:none!important}
+.premiere-timer {display:block;font-size:1.15rem;letter-spacing:.06em;color:#ffedca;font-variant-numeric:tabular-nums}
+.hero-badge[data-stage=soon] .feature-track {max-width:60%;flex:1}
+.hero-badge[data-stage=soon] .feature-wave {max-width:18%}
+.hero-badge[data-stage=soon] .feature-play span,.portfolio-item .release-presave span {clip-path:polygon(43% 0,57% 0,59% 12%,74% 20%,83% 42%,84% 61%,98% 76%,98% 81%,2% 81%,2% 76%,16% 61%,17% 42%,26% 20%,41% 12%,43% 0,43% 81%,60% 81%,60% 94%,50% 100%,40% 94%,40% 81%)}
+@media(max-width:700px) {
+  .hero-badge[data-stage=soon] .feature-track {max-width:none;gap:8px}
+  .hero-badge[data-stage=soon] .feature-wave {display:none}
+  .hero-badge[data-stage=soon] .feature-play {font-size:.95rem;width:auto;min-width:46px;padding:0 11px}
+  .hero-badge[data-stage=soon] .feature-play span {display:none}
+  .hero-badge[data-stage=soon] .feature-track small {font-size:.87rem}
+}
+@media(max-width:440px) {
+  .hero-badge[data-stage=soon] .feature-track img {width:44px;height:44px}
+  .hero-badge[data-stage=soon] .feature-go {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hero-badge.premiere-flash,.hub-feature.premiere-flash,.page-release.premiere-flash .release-cover {
+    animation:premiereGlow 2.6s ease-in-out 2;
+  }
+}
+@keyframes premiereGlow {0%,100%{box-shadow:var(--shadow-md)}50%{box-shadow:0 0 0 1px #dbb5ffab,0 0 45px #ad74ff80,0 0 75px #4ae5ed44}}

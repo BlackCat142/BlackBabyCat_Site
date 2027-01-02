@@ -1,0 +1,110 @@
+/* Отдельная компактная страница для профилей и соцсетей */
+.links-page {min-height:100svh;display:flex;flex-direction:column;isolation:isolate;background:#100d1c;color:#fff8ff;--hub-glass:#201a33de;--hub-line:#d8bcff3b;--hub-hint:#d8c7ee}
+.links-page [hidden]{display:none!important}
+.links-page[data-theme=light] {background:#f0eafb;color:#27173b;--hub-glass:#ffffffed;--hub-line:#6c468936;--hub-hint:#503a68}
+.links-page :where(a,button){text-decoration:none;color:inherit}
+.links-page button {cursor:pointer;font:inherit}
+.hub-art,.hub-art::before,.hub-art::after {position:absolute;inset:0;pointer-events:none;z-index:-1}
+.hub-art {position:fixed;isolation:isolate;overflow:hidden;background:#100d1c}
+.hub-art::before {content:'';background:url('/icons/northern-night.svg') 65% 50% / cover no-repeat;transform:scaleX(-1)}
+.hub-art::after {content:'';z-index:1;background:linear-gradient(0deg,#100d1c 2%,transparent 63%),linear-gradient(90deg,#160c206b 0%,#150f2766 40%,#100d1cda 84%)}
+.hub-art .north-lights {z-index:0;opacity:.94;mask-image:linear-gradient(#000 26%,transparent 78%)}
+[data-sky=day] .hub-art::before {filter:hue-rotate(-55deg) brightness(1.2)}
+[data-sky=dusk] .hub-art::before {filter:hue-rotate(38deg)}
+[data-theme=light] .hub-art {background:#e8dcfc}
+[data-theme=light] .hub-art::after {background:linear-gradient(0deg,#ede8fb 0%,#f2e8fa78 64%,#efe2ff55 100%),linear-gradient(90deg,#ede5fe91 10%,#ebe6ff70 70%)}
+.hub-head,.hub,.hub-bottom {margin-inline:auto;width:min(1070px,92%)}
+.hub-head,.hub-head>div,.hub-head :is(a,button),.hub-bottom {display:flex;align-items:center;gap:10px}
+.hub-head {justify-content:space-between;padding-block:clamp(16px,4vh,40px)}
+.hub-head :is(a,button) {font-size:1.05rem;line-height:1.2;border:1px solid var(--hub-line);background:var(--hub-glass);border-radius:32px;min-height:46px;padding:6px 16px;justify-content:center}
+.hub-head>a {padding-left:6px}
+.hub-head button:is(:has(i:only-child):not(#hubShare),#themeToggle) {min-width:46px}
+.hub-head #themeToggle {height:46px;width:46px;color:inherit;padding:0}
+.hub-head a img {border-radius:50%;width:32px;height:32px}
+.hub-head i{pointer-events:none}
+.hub {margin-block:auto;display:grid;gap:clamp(32px,6vw,94px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-block:16px}
+.hub-profile {position:sticky;top:15vh;text-align:center;min-width:0}
+.hub-avatar {position:relative;display:inline-block}
+.hub-avatar>img {display:block;width:clamp(128px,13vw,160px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;padding:5px;border:2px solid #eecaffba;background:#1a122ae0;box-shadow:0 12px 48px #11091d66,0 0 32px #bc8aff36}
+.hub-avatar .north-cat {position:absolute;bottom:0;right:-12px;width:62px}
+.hub-profile h1:not(.hero-title) {font:400 clamp(2.55rem,4.5vw,4.2rem)/1.1 'Witchery Ink',Georgia,serif;letter-spacing:-.035em;color:inherit;overflow-wrap:normal;margin:16px 0 8px}
+.hub-profile p {font-size:1.24rem;line-height:1.34;text-wrap:balance;overflow-wrap:anywhere}
+.hub-profile h1,.hub-profile p {text-shadow:0 1px 10px #1b092c}
+[data-theme=light] .hub-profile :is(h1,p){text-shadow:0 1px 8px #fff}
+.hub-feature {margin:34px auto 0;display:flex;color:#fff;align-items:center;gap:10px;justify-content:space-between;text-align:left;padding:12px 18px 12px 12px;border-radius:24px;background:radial-gradient(ellipse at 100% 120%,#b5507e85,transparent 60%),linear-gradient(110deg,#221d38fa,#4d2d6afa);border:1px solid #e7cfff52;box-shadow:0 16px 50px #100a242e}
+.hub-feature .feature-track {flex:1;gap:14px;max-width:none;min-width:0}
+.hub-feature .feature-track small {font-size:.98rem;color:#edd8ff}
+.hub-feature .feature-track strong {font-size:1.42rem;line-height:1.2}
+.hub-feature .feature-play {display:flex;align-items:center;justify-content:center;gap:7px;flex:none;font-size:1.06rem;line-height:1.15;min-height:46px;padding:10px 18px;border-radius:30px;background:#efd9ff;color:#251332;transition:background .22s}
+.hub-feature .feature-play:hover {background:#fff}
+.hub-feature .feature-play span {width:11px;height:13px}
+.hub-feature .release-presave span {display:none}
+.hub-buttons {display:grid;gap:10px;min-width:0}
+.hub-link {border-radius:19px;min-height:62px;display:flex;align-items:center;gap:16px;padding:9px 20px 9px 12px;background:var(--hub-glass);border:1px solid var(--hub-line);font-size:1.22rem;line-height:1.2;box-shadow:0 6px 18px #140b2314;backdrop-filter:blur(18px);transition:transform .18s,border-color .18s}
+.hub-link>span:nth-child(2){overflow-wrap:anywhere}
+.hub-link svg {stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.hub-link>svg {margin-left:auto;flex:none;color:var(--hub-hint)}
+.hub-symbol {width:42px;height:42px;display:grid;place-items:center;border-radius:14px;flex:none;background:var(--accent-bg);color:var(--action)}
+.hub-symbol i {font-size:1.22rem}
+[data-service=yandexMusic] .hub-symbol {background:#ffda64;color:#261520}
+[data-service=vkArtist] .hub-symbol,[data-service=vk] .hub-symbol {background:#1477ee;color:white}
+[data-service=vkVideo] .hub-symbol {background:linear-gradient(130deg,#146cdf 47%,#ef4057 54%);color:white}
+[data-service=telegram] .hub-symbol {background:#198fcc;color:white}
+[data-service=youtube] .hub-symbol {background:#e23545;color:white}
+.hub-link:is(:hover,:focus-visible),.hub-head :is(button,a):hover {border-color:var(--action)}
+.hub-bottom {justify-content:center;flex-wrap:wrap;color:var(--hub-hint);gap:6px 24px;font-size:.94rem;line-height:1.3;padding:34px 0 26px}
+.hub-bottom a:hover{text-decoration:underline}
+#hubStatus:not(:empty) {position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--action);color:var(--action-ink);padding:12px 22px;border-radius:40px;z-index:3;text-align:center}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+  .hub-link:hover {transform:translateX(4px)}
+}
+@media(max-width:920px) {
+  .hub {gap:32px}
+  .hub-feature {padding:10px;gap:8px}
+  .hub-feature .feature-play {padding:9px 13px}
+  .hub-feature .feature-track {gap:10px}
+  .hub-feature .feature-track img {width:56px;height:56px}
+  .hub-feature .feature-track strong {font-size:1.2rem}
+}
+@media(max-width:760px) {
+  .hub-art {position:absolute;height:680px}
+  .hub-art::before {background-position:85% 0;background-size:auto clamp(415px,98vw,600px);transform:none}
+  .hub-art::after {background:linear-gradient(0deg,#100d1c 30%,#100d1cbb 52%,transparent 86%)}
+  [data-theme=light] .hub-art::after {background:linear-gradient(0deg,#f0eafb 30%,#f0eafbd6 58%,#eee5ff48 96%)}
+  .hub-art .north-lights {height:430px}
+  .hub-head,.hub,.hub-bottom {width:min(92%,510px)}
+  .hub-head {padding-block:16px 8px}
+  .hub-head :is(a,button){min-height:42px;gap:7px;font-size:1rem;padding:6px 11px}
+  .hub-head a {padding-left:6px}
+  .hub-head a img {width:27px;height:27px}
+  .hub-head #themeToggle {height:42px;width:42px;min-width:42px}
+  .hub-head>div {gap:6px}
+  .hub {display:flex;flex-direction:column;gap:16px;align-items:stretch;padding-block:14px 0}
+  .hub-profile {position:relative;top:0}
+  .hub-avatar>img {width:110px}
+  .hub-avatar .north-cat {width:48px;bottom:-5px}
+  .hub-profile h1:not(.hero-title) {font-size:clamp(2.34rem,11vw,3.1rem);margin-top:9px}
+  .hub-profile p {font-size:1.07rem}
+  .hub-feature {margin-top:22px;border-radius:20px}
+  .hub-buttons {gap:9px}
+  .hub-link {font-size:1.14rem;min-height:58px;padding:8px 16px 8px 10px;gap:12px;border-radius:17px}
+  .hub-symbol {height:39px;width:39px;border-radius:13px}
+  .hub-bottom {gap:10px 17px}
+}
+@media(max-width:380px) {
+  .hub-head :is(a,button) {font-size:.88rem;padding:5px 8px;gap:4px}
+  .hub-head #themeToggle {min-width:37px;width:37px}
+  .hub-head #hubCopy {min-width:37px}
+  .hub-head>div {gap:4px}
+  .hub-feature .feature-track img {width:44px;height:44px}
+  .hub-feature .feature-track small {font-size:.86rem}
+  .hub-feature .feature-play {padding:7px 10px;font-size:.94rem}
+  .hub-feature .feature-play span {display:none}
+}
+@media(max-width:360px) {
+  .hub-head>a {white-space:nowrap;flex:none}
+  .hub-head #hubShare i {display:none}
+  .hub-head #hubCopy {font-size:0;gap:0;width:38px}
+  .hub-head #hubCopy i {font-size:1rem}
+  .hub-head #themeToggle {width:38px;padding:0}
+}

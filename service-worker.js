@@ -8,7 +8,7 @@
 //
 // VERSION зависит от содержимого сборки — так посетители получают новую версию.
 
-const VERSION = '0df1af525775e42c3e13';
+const VERSION = 'e28ad9a2b601f38d57b5';
 const CACHE = `twc-${VERSION}`;
 
 const PRECACHE = [
@@ -16,6 +16,7 @@ const PRECACHE = [
   '/icons/holiday-space.svg', '/icons/holiday-music.svg', '/icons/holiday-halloween.svg',
   '/press/', '/press.css', '/press.js', '/artist-norilsk',
   '/media/', '/media/kit.css', '/media/kit.js',
+  '/links/', '/links/hub.css', '/north.css', '/north.js', '/sun-astro.js',
   '/', '/index.html', '/moon.html', '/moon/', '/textpesen.html', '/privacy-policy.html', '/offline.html',
   '/fonts/Witchery-Ink.woff2', '/fonts/Witchery-Fracture.woff2',
   '/style.css', '/style-moon-rec.css', '/icons.css', '/pages.css', '/404.html',
